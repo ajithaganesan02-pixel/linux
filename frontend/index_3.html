@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizMaster – Learn. Quiz. Grow.</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc; color: #1e293b; }
+
+    /* ── GUEST TOPBAR ── */
+    .guest-topbar {
+      width: 100%; height: 64px;
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+      box-shadow: 0 1px 8px rgba(79,70,229,0.07);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      position: sticky; top: 0; z-index: 1000;
+    }
+    .guest-topbar .site-name {
+      font-size: 1.5rem; font-weight: 800;
+      color: #4f46e5; text-decoration: none; letter-spacing: -0.02em;
+    }
+    .guest-topbar .site-name span { color: #7c3aed; }
+    .guest-topbar .auth-links { display: flex; align-items: center; gap: 0.75rem; }
+    .btn-ghost {
+      padding: 0.45rem 1.2rem; border-radius: 7px;
+      border: 2px solid #4f46e5; background: transparent;
+      color: #4f46e5; font-weight: 700; font-size: 0.875rem;
+      text-decoration: none; cursor: pointer; transition: all 0.18s;
+    }
+    .btn-ghost:hover { background: #4f46e5; color: #fff; }
+    .btn-solid {
+      padding: 0.45rem 1.2rem; border-radius: 7px; border: none;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; font-weight: 700; font-size: 0.875rem;
+      text-decoration: none; cursor: pointer; transition: opacity 0.18s;
+    }
+    .btn-solid:hover { opacity: 0.88; }
+
+    /* ── HERO ── */
+    .guest-body { width: 100%; min-height: calc(100vh - 64px); }
+    .hero-section {
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #faf5ff 100%);
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+    }
+    .hero-section h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900;
+      color: #1e1b4b; letter-spacing: -0.03em; margin-bottom: 1rem;
+    }
+    .hero-section .subtitle {
+      font-size: 1.1rem; color: #64748b; max-width: 520px; margin: 0 auto 2.5rem;
+    }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary-lg {
+      padding: 0.8rem 2rem; border-radius: 9px; border: none;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; font-weight: 800; font-size: 1rem;
+      text-decoration: none; cursor: pointer; transition: opacity 0.18s;
+      box-shadow: 0 4px 14px rgba(79,70,229,0.3);
+    }
+    .btn-primary-lg:hover { opacity: 0.88; }
+    .btn-secondary-lg {
+      padding: 0.8rem 2rem; border-radius: 9px;
+      border: 2px solid #4f46e5; background: transparent;
+      color: #4f46e5; font-weight: 800; font-size: 1rem;
+      text-decoration: none; cursor: pointer; transition: all 0.18s;
+    }
+    .btn-secondary-lg:hover { background: #4f46e5; color: #fff; }
+
+    /* ── FEATURES ── */
+    .features-section { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .features-section h2 { text-align: center; font-size: 1.8rem; font-weight: 800;
+      color: #1e1b4b; margin-bottom: 2.5rem; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+    .feature-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 1.5rem; text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 6px 24px rgba(79,70,229,0.1); transform: translateY(-3px); }
+    .feature-card .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 0.4rem; }
+    .feature-card p { font-size: 0.83rem; color: #64748b; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1e1b4b; color: rgba(255,255,255,0.55);
+      text-align: center; padding: 1.5rem 1rem; font-size: 0.83rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="guest-topbar">
+    <a class="site-name" href="/">🎓 Quiz<span>Master</span></a>
+    <div class="auth-links">
+      <a class="btn-ghost" href="/login">Login</a>
+      <a class="btn-solid" href="/register">Register</a>
+    </div>
+  </nav>
+
+  <div class="guest-body">
+    <div class="hero-section">
+      <div style="max-width:700px;margin:0 auto;">
+        <h1>Welcome to QuizMaster</h1>
+        <p class="subtitle">Test Your Knowledge, Challenge Yourself, Learn More!</p>
+        <div class="cta-buttons">
+          <a href="/register" class="btn-primary-lg">Get Started Free</a>
+          <a href="/login"    class="btn-secondary-lg">Login</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="features-section">
+      <h2>Everything You Need to Excel</h2>
+      <div class="features">
+        <div class="feature-card"><div class="icon">📝</div><h3>Interactive Quizzes</h3><p>Engage with multiple-choice questions across various topics</p></div>
+        <div class="feature-card"><div class="icon">💻</div><h3>Technical Skills</h3><p>Master programming, DSA, databases, and computer science fundamentals</p></div>
+        <div class="feature-card"><div class="icon">🎯</div><h3>Mock Interviews</h3><p>Practice technical interviews with randomly shuffled questions</p></div>
+        <div class="feature-card"><div class="icon">📚</div><h3>Study Mode</h3><p>Learn with instant feedback and detailed explanations</p></div>
+        <div class="feature-card"><div class="icon">⏱️</div><h3>Timed Challenges</h3><p>Test your speed and accuracy with timer-based quizzes</p></div>
+        <div class="feature-card"><div class="icon">🏆</div><h3>Leaderboard</h3><p>Compete with others and climb to the top</p></div>
+        <div class="feature-card"><div class="icon">📊</div><h3>Instant Results</h3><p>Get immediate feedback and track your progress</p></div>
+        <div class="feature-card"><div class="icon">🔄</div><h3>Randomized Questions</h3><p>Questions are shuffled every time – no pattern prediction</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 QuizMaster. All rights reserved. | Engineering Students Technical Hub</p>
+    </footer>
+  </div>
+
+</body>
+</html>

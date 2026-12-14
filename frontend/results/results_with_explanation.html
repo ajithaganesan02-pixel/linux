@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - QuizMaster</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .results-container { max-width: 900px; margin: 2rem auto; padding: 0 20px; }
+        .results-header { background: white; border-radius: 15px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        .score-circle-large { width:150px; height:150px; border-radius:50%; background:linear-gradient(135deg,#667eea,#764ba2); display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; color:#fff; font-size:2.5rem; font-weight:bold; }
+        .results-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-top:1.5rem; }
+        .summary-item { padding:1rem; background:#f7fafc; border-radius:10px; text-align:center; }
+        .summary-value { font-size:1.8rem; font-weight:bold; color:#667eea; }
+        .summary-label { font-size:0.9rem; color:#666; margin-top:0.5rem; }
+        .question-card { background:white; border-radius:15px; padding:1.5rem; margin-bottom:1.5rem; box-shadow:0 2px 4px rgba(0,0,0,0.1); border-left:5px solid #667eea; }
+        .question-card.correct { border-left-color:#48bb78; }
+        .question-card.incorrect { border-left-color:#f56565; }
+        .question-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; }
+        .question-number { font-weight:bold; color:#667eea; }
+        .result-badge { padding:0.3rem 0.8rem; border-radius:20px; font-size:0.85rem; font-weight:bold; }
+        .result-badge.correct { background:#c6f6d5; color:#22543d; }
+        .result-badge.incorrect { background:#fed7d7; color:#742a2a; }
+        .question-text { font-size:1.1rem; margin:1rem 0; font-weight:500; }
+        .answer-row { display:grid; grid-template-columns:auto 1fr; gap:0.8rem; padding:0.8rem; margin:0.5rem 0; border-radius:8px; }
+        .answer-row.user-answer { background:#e6fffa; border:2px solid #81e6d9; }
+        .answer-row.correct-answer { background:#c6f6d5; border:2px solid #48bb78; }
+        .answer-row.wrong-answer { background:#fed7d7; border:2px solid #fc8181; }
+        .answer-label { font-weight:bold; min-width:120px; }
+        .explanation-section { margin-top:1.5rem; padding:1.2rem; background:#ebf4ff; border-radius:10px; border-left:4px solid #4299e1; }
+        .explanation-title { font-weight:bold; color:#2b6cb0; margin-bottom:0.8rem; }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <h1 class="logo">🎓 QuizMaster</h1>
+        <div class="nav-links">
+            <a href="/quiz">Quiz</a>
+            <a href="/profile">Profile</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+</nav> 
+
+<div class="results-container">
+    <div class="results-header">
+        <h1>Quiz Results</h1>
+        <div class="score-circle-large" id="scoreCircle">0/0</div>
+        <div class="performance-message" id="performanceMessage"></div>
+
+        <div class="results-summary">
+            <div class="summary-item"><div class="summary-value" id="percentageValue">0%</div><div class="summary-label">Percentage</div></div>
+            <div class="summary-item"><div class="summary-value" id="correctValue">0</div><div class="summary-label">Correct</div></div>
+            <div class="summary-item"><div class="summary-value" id="incorrectValue">0</div><div class="summary-label">Incorrect</div></div>
+            <div class="summary-item"><div class="summary-value" id="timeValue">0:00</div><div class="summary-label">Time Taken</div></div>
+        </div>
+    </div>
+
+    <div class="questions-review" id="questionsReview">
+        <h2 style="text-align:center;color:#667eea;">📝 Detailed Review with Explanations</h2>
+    </div>
+</div>
+
+<script>
+const pathParts = window.location.pathname.split('/');
+const attemptId = pathParts[pathParts.length - 1] || null;
+
+async function loadResults() {
+    if (!attemptId) return;
+
+    try {
+        const response = await fetch(`/api/results/${attemptId}`);
+        if (!response.ok) throw new Error("Invalid response");
+
+        const data = await response.json();
+        if (!data || !data.attempt) throw new Error("No data");
+
+        displayResults(data);
+    } catch (err) {
+        console.error(err);
+        alert("Unable to load quiz results");
+    }
+}
+
+function displayResults(data) {
+    const { attempt, results } = data;
+
+    document.getElementById("scoreCircle").textContent = `${attempt.score}/${attempt.total_questions}`;
+    document.getElementById("percentageValue").textContent = `${attempt.percentage}%`;
+    document.getElementById("correctValue").textContent = attempt.score;
+    document.getElementById("incorrectValue").textContent = attempt.total_questions - attempt.score;
+
+    const minutes = Math.floor((attempt.time_taken || 0) / 60);
+    const seconds = (attempt.time_taken || 0) % 60;
+    document.getElementById("timeValue").textContent = `${minutes}:${String(seconds).padStart(2,'0')}`;
+
+    displayQuestionReview(results || []);
+}
+
+function displayQuestionReview(results) {
+    const container = document.getElementById("questionsReview");
+    results.forEach((r,i)=>{
+        const card=document.createElement("div");
+        card.className=`question-card ${r.is_correct?'correct':'incorrect'}`;
+        card.innerHTML=`<div class="question-number">Question ${i+1}</div><div class="question-text">${r.question_text||''}</div>`;
+        container.appendChild(card);
+    });
+}
+
+loadResults();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Categories - QuizMaster</title>
+   
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🎓 QuizMaster</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/admin">Admin</a>
+                <a href="/quiz">Quiz</a>
+                <a href="/technical">Technical</a>
+                <a href="/leaderboard">Leaderboard</a>
+                <a href="/profile">Profile</a>
+                <a href="/login">login</a>    
+                <a href="/register">register</a>
+                <a href="/logout">logout</a></a>
+                
+
+            </div>
+        </div>
+    </nav> 
+
+
+    <!-- ORIGINAL CATEGORIES SCREEN - KEPT AS IS -->
+    <div id="categoriesScreen" class="categories-container">
+        <div class="container">
+            <h1>📚 Quiz Categories</h1>
+            <p class="subtitle">Choose your favorite topic and start learning!</p>
+
+            <div class="categories-grid" id="categoriesGrid">
+                <div class="loading-message">Loading categories...</div>
+            </div>
+
+            <div class="custom-quiz-banner">
+                <h2>Want to customize your quiz?</h2>
+                <p>Select category, difficulty, and number of questions</p>
+                <a href="/quiz/custom" class="btn btn-primary btn-large">Create Custom Quiz</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: ENHANCED RESULTS SCREEN - ADDED -->
+    <div id="resultScreen" class="results-wrapper" style="display: none;">
+        <!-- Animated Background Elements -->
+        <div class="bg-decoration">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+        </div>
+
+        <!-- Main Results Container -->
+        <div class="results-container">
+            
+            <!-- Hero Section with Score -->
+            <div class="results-hero">
+                <div class="confetti-container" id="confettiContainer"></div>
+                
+                <div class="status-badge" id="statusBadge">
+                    <span class="badge-icon">🏆</span>
+                    <span class="badge-text">Excellent Performance!</span>
+                </div>
+
+                <h1 class="results-title">
+                    <span class="title-line-1">Quiz</span>
+                    <span class="title-line-2">Completed!</span>
+                </h1>
+
+                <!-- Circular Progress Score -->
+                <div class="score-showcase">
+                    <svg class="score-ring" viewBox="0 0 200 200">
+                        <defs>
+                            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea"/>
+                                <stop offset="100%" style="stop-color:#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="score-ring-bg" cx="100" cy="100" r="85"/>
+                        <circle class="score-ring-progress" id="scoreRing" cx="100" cy="100" r="85"/>
+                    </svg>
+                    <div class="score-content">
+                        <div class="score-number" id="scoreNumber">0</div>
+                        <div class="score-total">/ <span id="totalQuestions">10</span></div>
+                        <div class="score-percentage" id="scorePercentage">0%</div>
+                    </div>
+                </div>
+
+                <div class="performance-message" id="performanceMessage">
+                    <span class="message-emoji">🌟</span>
+                    <span class="message-text">Outstanding Achievement!</span>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card-1">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="timeTaken">0:00</div>
+                        <div class="stat-label">Time Taken</div>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card-2">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="correctAnswers">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card-3">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="accuracy">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card-4">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="categoryName">General</div>
+                        <div class="stat-label">Category</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Breakdown -->
+            <div class="breakdown-section">
+                <h2 class="section-title">
+                    <span class="title-icon">📝</span>
+                    Question Breakdown
+                </h2>
+                
+                <div class="questions-list" id="questionsList">
+                    <!-- Questions will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="/categories" class="action-btn btn-primary">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">Take Another Quiz</span>
+                </a>
+                
+                <a href="/leaderboard" class="action-btn btn-secondary">
+                    <span class="btn-icon">🏆</span>
+                    <span class="btn-text">View Leaderboard</span>
+                </a>
+                
+                <a href="/profile" class="action-btn btn-secondary">
+                    <span class="btn-icon">👤</span>
+                    <span class="btn-text">View Profile</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ORIGINAL CATEGORY DATA - KEPT AS IS
+        const categoryIcons = {
+            'Geography': '🌍',
+            'Science': '🔬',
+            'History': '📜',
+            'Literature': '📚',
+            'Mathematics': '🔢',
+            'Technology': '💻',
+            'Sports': '⚽',
+            'Art': '🎨',
+            'Music': '🎵',
+            'General': '🎯'
+        };
+
+        const categoryColors = {
+            'Geography': '#48bb78',
+            'Science': '#4299e1',
+            'History': '#ed8936',
+            'Literature': '#9f7aea',
+            'Mathematics': '#f56565',
+            'Technology': '#38b2ac',
+            'Sports': '#ed64a6',
+            'Art': '#ecc94b',
+            'Music': '#667eea',
+            'General': '#718096'
+        };
+
+        // ORIGINAL loadCategories FUNCTION - KEPT AS IS
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/categories');
+                const categories = await response.json();
+                
+                const grid = document.getElementById('categoriesGrid');
+                grid.innerHTML = '';
+                
+                if (categories.length === 0) {
+                    grid.innerHTML = '<p class="no-data">No categories available yet.</p>';
+                    return;
+                }
+                
+                categories.forEach(cat => {
+                    const icon = categoryIcons[cat.category] || '📝';
+                    const color = categoryColors[cat.category] || '#667eea';
+                    
+                    const card = document.createElement('div');
+                    card.className = 'category-card-large';
+                    card.style.borderColor = color;
+                    
+                    card.innerHTML = `
+                        <div class="category-icon" style="background: ${color}20; color: ${color}">
+                            ${icon}
+                        </div>
+                        <h3>${cat.category}</h3>
+                        <p class="question-count">${cat.question_count} Questions</p>
+                        <div class="difficulty-breakdown">
+                            <div class="diff-item">
+                                <span class="diff-dot easy"></span>
+                                <span>Easy: ${cat.easy_count}</span>
+                            </div>
+                            <div class="diff-item">
+                                <span class="diff-dot medium"></span>
+                                <span>Medium: ${cat.medium_count}</span>
+                            </div>
+                            <div class="diff-item">
+                                <span class="diff-dot hard"></span>
+                                <span>Hard: ${cat.hard_count}</span>
+                            </div>
+                        </div>
+                        <a href="/quiz/custom?category=${encodeURIComponent(cat.category)}" 
+                           class="btn btn-primary btn-full">
+                            Start Quiz
+                        </a>
+                    `;
+                    
+                    grid.appendChild(card);
+                });
+                
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                document.getElementById('categoriesGrid').innerHTML = 
+                    '<p class="error">Failed to load categories. Please try again.</p>';
+            }
+        }
+
+        // NEW: Check if we're showing results (from URL parameter or session storage)
+        function checkForResults() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const showResults = urlParams.get('results');
+            
+            // Check session storage for results data
+            const resultsData = sessionStorage.getItem('quizResults');
+            
+            if (showResults === 'true' && resultsData) {
+                try {
+                    const data = JSON.parse(resultsData);
+                    displayResults(data);
+                    // Clear session storage after displaying
+                    sessionStorage.removeItem('quizResults');
+                } catch (error) {
+                    console.error('Error parsing results data:', error);
+                }
+            }
+        }
+
+        // NEW: Display results function
+        function displayResults(resultsData) {
+            const { score, total, percentage, timeTaken, category, questions } = resultsData;
+
+            // Hide categories screen and show results screen
+            document.getElementById('categoriesScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+
+            // Update score display
+            document.getElementById('totalQuestions').textContent = total;
+            document.getElementById('correctAnswers').textContent = score;
+            document.getElementById('accuracy').textContent = percentage + '%';
+            document.getElementById('categoryName').textContent = category;
+
+            // Update time taken
+            const minutes = Math.floor(timeTaken / 60);
+            const seconds = timeTaken % 60;
+            document.getElementById('timeTaken').textContent = 
+                `${minutes}:${String(seconds).padStart(2, '0')}`;
+
+            // Update performance message and badge
+            updatePerformanceMessage(percentage);
+
+            // Animate score
+            animateScore(score, total, percentage);
+
+            // Display questions
+            if (questions && questions.length > 0) {
+                displayQuestions(questions);
+            }
+
+            // Create confetti for good scores
+            createConfetti(percentage);
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // NEW: Animate score function
+        function animateScore(score, total, percentage) {
+            const scoreNumberEl = document.getElementById('scoreNumber');
+            const scorePercentageEl = document.getElementById('scorePercentage');
+            const scoreRing = document.getElementById('scoreRing');
+
+            // Animate score number
+            let currentScore = 0;
+            const scoreInterval = setInterval(() => {
+                if (currentScore <= score) {
+                    scoreNumberEl.textContent = currentScore;
+                    currentScore++;
+                } else {
+                    clearInterval(scoreInterval);
+                }
+            }, 100);
+
+            // Animate percentage
+            let currentPercentage = 0;
+            const percentageInterval = setInterval(() => {
+                if (currentPercentage <= percentage) {
+                    scorePercentageEl.textContent = currentPercentage + '%';
+                    currentPercentage++;
+                } else {
+                    clearInterval(percentageInterval);
+                }
+            }, 20);
+
+            // Animate circular progress
+            const circumference = 2 * Math.PI * 85;
+            const offset = circumference - (percentage / 100) * circumference;
+            
+            setTimeout(() => {
+                scoreRing.style.strokeDashoffset = offset;
+            }, 300);
+        }
+
+        // NEW: Update performance message function
+        function updatePerformanceMessage(percentage) {
+            const messageEl = document.getElementById('performanceMessage');
+            const badgeEl = document.getElementById('statusBadge');
+            
+            let emoji, message, badgeText, badgeIcon;
+
+            if (percentage >= 90) {
+                emoji = '🌟';
+                message = 'Outstanding Achievement!';
+                badgeText = 'Exceptional!';
+                badgeIcon = '🏆';
+            } else if (percentage >= 75) {
+                emoji = '🎉';
+                message = 'Excellent Performance!';
+                badgeText = 'Great Job!';
+                badgeIcon = '⭐';
+            } else if (percentage >= 60) {
+                emoji = '👍';
+                message = 'Good Work!';
+                badgeText = 'Well Done!';
+                badgeIcon = '✨';
+            } else if (percentage >= 40) {
+                emoji = '💪';
+                message = 'Keep Practicing!';
+                badgeText = 'Nice Try!';
+                badgeIcon = '💪';
+            } else {
+                emoji = '📚';
+                message = 'Keep Learning!';
+                badgeText = 'Keep Going!';
+                badgeIcon = '📖';
+            }
+
+            messageEl.querySelector('.message-emoji').textContent = emoji;
+            messageEl.querySelector('.message-text').textContent = message;
+            badgeEl.querySelector('.badge-icon').textContent = badgeIcon;
+            badgeEl.querySelector('.badge-text').textContent = badgeText;
+        }
+
+        // NEW: Display questions breakdown function
+        function displayQuestions(questions) {
+            const container = document.getElementById('questionsList');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = `question-card ${q.isCorrect ? 'correct' : 'incorrect'}`;
+                questionCard.style.animationDelay = `${index * 0.1}s`;
+
+                questionCard.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Question ${index + 1}</div>
+                        <div class="question-badges">
+                            <span class="difficulty-badge ${q.difficulty}">${q.difficulty}</span>
+                            <span class="result-badge ${q.isCorrect ? 'correct' : 'incorrect'}">
+                                ${q.isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="question-text">${q.text}</div>
+                    <div class="answer-comparison">
+                        <div class="answer-item user-answer ${q.isCorrect ? 'correct' : 'incorrect'}">
+                            <div class="answer-label">Your Answer:</div>
+                            <div class="answer-value">${q.userAnswer || 'Not answered'}</div>
+                        </div>
+                        ${!q.isCorrect ? `
+                            <div class="answer-item correct-answer">
+                                <div class="answer-label">Correct Answer:</div>
+                                <div class="answer-value">${q.correctAnswer}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                    ${q.explanation ? `
+                        <div class="explanation" style="margin-top: 1rem; padding: 1rem; background: #f7fafc; border-left: 4px solid #667eea; border-radius: 5px;">
+                            <strong>💡 Explanation:</strong><br>
+                            ${q.explanation}
+                        </div>
+                    ` : ''}
+                `;
+
+                container.appendChild(questionCard);
+            });
+        }
+
+        // NEW: Create confetti function
+        function createConfetti(percentage) {
+            if (percentage < 60) return; // Only show confetti for good scores
+
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#667eea', '#764ba2', '#10b981', '#f59e0b', '#ef4444', '#3b82f6'];
+            const confettiCount = percentage >= 90 ? 50 : 30;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(confetti);
+            }
+
+            // Remove confetti after animation
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 6000);
+        }
+
+        // MODIFIED: Initialize on page load - check for results first, then load categories
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if we need to show results
+            checkForResults();
+            
+            // Load categories if not showing results
+            if (document.getElementById('categoriesScreen').style.display !== 'none') {
+                loadCategories();
+            }
+        });
+    </script>
+</body>
+</html>

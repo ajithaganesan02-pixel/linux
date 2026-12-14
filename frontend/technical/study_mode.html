@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Mode - QuizMaster</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <style>
+        .feedback-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            animation: fadeIn 0.3s;
+        }
+        
+        .feedback-box.correct {
+            background: #c6f6d5;
+            border: 2px solid #48bb78;
+            color: #22543d;
+        }
+        
+        .feedback-box.incorrect {
+            background: #fed7d7;
+            border: 2px solid #f56565;
+            color: #742a2a;
+        }
+        
+        .explanation {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .option.correct-highlight {
+            background: #c6f6d5 !important;
+            border-color: #48bb78 !important;
+        }
+        
+        .option.wrong-highlight {
+            background: #fed7d7 !important;
+            border-color: #f56565 !important;
+        }
+        
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .progress-tracker {
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .progress-item {
+            text-align: center;
+        }
+        
+        .progress-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .progress-correct {
+            color: #48bb78;
+        }
+        
+        .progress-incorrect {
+            color: #f56565;
+        }
+
+        .btn-warning { background: #f59e0b; color: #fff; border: none; border-radius: 8px; padding: .6rem 1.2rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: background .2s; }
+        .btn-warning:hover { background: #d97706; }
+        .error-message {
+            background: #fed7d7;
+            border: 2px solid #f56565;
+            color: #742a2a;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+ <body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🎓 QuizMaster</h1>
+            <div class="nav-links">
+                <a href="/technical">Back to Hub</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    </nav> 
+
+    <div class="quiz-container">
+        <!-- Setup Screen -->
+        <div id="setupScreen" class="quiz-setup">
+            <h2>📚 Study Mode Setup</h2>
+            <p class="subtitle">Choose your learning path</p>
+
+            <div id="errorContainer"></div>
+
+            <div class="setup-form">
+                <div class="form-group">
+                    <label for="category">📖 Select Topic</label>
+                    <select id="category" class="setup-select" required>
+                        <option value="">Loading topics...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">📊 Difficulty Level</label>
+                    <select id="difficulty" class="setup-select">
+                        <option value="all">All Levels (Mixed)</option>
+                        <option value="easy">Easy - Fundamentals</option>
+                        <option value="medium">Medium - Intermediate</option>
+                        <option value="hard">Hard - Advanced</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="questionCount">🔢 Number of Questions</label>
+                    <input type="number" id="questionCount" class="setup-input" 
+                           min="5" max="30" value="15">
+                    <small>Min: 5, Max: 30</small>
+                </div>
+
+                <div style="background: #e6f2ff; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <strong>📌 Study Mode Features:</strong>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                        <li>Instant feedback after each answer</li>
+                        <li>Detailed explanations for learning</li>
+                        <li>Track correct/incorrect as you go</li>
+                        <li>Perfect for focused learning</li>
+                    </ul>
+                </div>
+
+                <button onclick="startStudySession()" id="startButton" class="btn btn-success btn-large">
+                    Start Learning
+                </button>
+                <a href="/technical" class="btn btn-secondary btn-large">Back to Hub</a>
+            </div>
+        </div>
+
+        <!-- Study Screen -->
+        <div id="studyScreen" class="quiz-screen" style="display: none;">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <span class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">15</span></span>
+                    <span class="quiz-category" id="currentCategory"></span>
+                </div>
+                <div class="timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="timer">00:00</span>
+                </div>
+            </div>
+
+            <div class="progress-tracker">
+                <div class="progress-item">
+                    <div class="progress-number progress-correct">✓ <span id="correctCount">0</span></div>
+                    <div>Correct</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-number progress-incorrect">✗ <span id="incorrectCount">0</span></div>
+                    <div>Incorrect</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-number" style="color: #666;">📝 <span id="remainingCount">15</span></div>
+                    <div>Remaining</div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-difficulty" id="questionDifficulty"></div>
+                <h3 id="questionText">Loading question...</h3>
+                <div id="optionsContainer" class="options-container"></div>
+                <div id="feedbackContainer"></div>
+            </div>
+
+            <div class="quiz-controls">
+                <button id="prevBtn" onclick="prevQuestion()" class="btn btn-secondary" disabled>Previous</button>
+                <button id="nextBtn" onclick="nextQuestion()" class="btn btn-primary">Next</button>
+                <button id="finishBtn" onclick="finishStudy()" class="btn btn-success" style="display: none;">Finish Session</button>
+                <button id="testBtn" onclick="goToPracticeSession()" class="btn btn-warning" style="margin-left: auto;">💻 Test</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="results-wrapper" style="display: none;">
+            <!-- Animated Background Elements -->
+            <div class="bg-decoration">
+                <div class="floating-shape shape-1"></div>
+                <div class="floating-shape shape-2"></div>
+                <div class="floating-shape shape-3"></div>
+                <div class="floating-shape shape-4"></div>
+            </div>
+
+            <!-- Main Results Container -->
+            <div class="results-container">
+                
+                <!-- Hero Section with Score -->
+                <div class="results-hero">
+                    <div class="confetti-container" id="confettiContainer"></div>
+                    
+                    <div class="status-badge" id="statusBadge">
+                        <span class="badge-icon">🏆</span>
+                        <span class="badge-text">Excellent Performance!</span>
+                    </div>
+
+                    <h1 class="results-title">
+                        <span class="title-line-1">Study Session</span>
+                        <span class="title-line-2">Completed!</span>
+                    </h1>
+
+                    <!-- Circular Progress Score -->
+                    <div class="score-showcase">
+                        <svg class="score-ring" viewBox="0 0 200 200">
+                            <defs>
+                                <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#667eea"/>
+                                    <stop offset="100%" style="stop-color:#764ba2"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="score-ring-bg" cx="100" cy="100" r="85"/>
+                            <circle class="score-ring-progress" id="scoreRing" cx="100" cy="100" r="85"/>
+                        </svg>
+                        <div class="score-content">
+                            <div class="score-number" id="scoreNumber">0</div>
+                            <div class="score-total">/ <span id="totalQuestionsResult">10</span></div>
+                            <div class="score-percentage" id="scorePercentage">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="performance-message" id="performanceMessage">
+                        <span class="message-emoji">🌟</span>
+                        <span class="message-text">Outstanding Achievement!</span>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-card-1">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="timeTaken">0:00</div>
+                            <div class="stat-label">Time Taken</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-card-2">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="correctAnswers">0</div>
+                            <div class="stat-label">Correct Answers</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-card-3">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="accuracy">0%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-card-4">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="categoryName">General</div>
+                            <div class="stat-label">Category</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Breakdown -->
+                <div class="breakdown-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">📝</span>
+                        Question Breakdown
+                    </h2>
+                    
+                    <div class="questions-list" id="questionsList">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <a href="/technical/study" class="action-btn btn-primary">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">New Study Session</span>
+                    </a>
+                    
+                    <a href="/leaderboard" class="action-btn btn-secondary">
+                        <span class="btn-icon">🏆</span>
+                        <span class="btn-text">View Leaderboard</span>
+                    </a>
+                    
+                    <a href="/technical" class="action-btn btn-secondary">
+                        <span class="btn-icon">🏠</span>
+                        <span class="btn-text">Back to Hub</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let questionAnswered = {};
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let startTime;
+        let timerInterval;
+        let attemptId;
+
+        // Load categories on page load
+        async function loadCategories() {
+            console.log('Loading categories...');
+            try {
+                const response = await fetch('/api/technical/categories');
+                console.log('Categories response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const categories = await response.json();
+                console.log('Loaded categories:', categories);
+                
+                const select = document.getElementById('category');
+                select.innerHTML = '<option value="">Choose a topic...</option>';
+                
+                if (categories.length === 0) {
+                    select.innerHTML = '<option value="">No topics available</option>';
+                    showError('No technical topics available. Please contact administrator.');
+                    return;
+                }
+                
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.category;
+                    option.textContent = `${cat.category} (${cat.question_count} questions)`;
+                    select.appendChild(option);
+                });
+                
+                console.log('Categories loaded successfully');
+                
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                showError('Failed to load topics: ' + error.message);
+                const select = document.getElementById('category');
+                select.innerHTML = '<option value="">Error loading topics</option>';
+            }
+        }
+
+        // Start study session
+        async function startStudySession() {
+            console.log('Starting study session...');
+            
+            const category = document.getElementById('category').value;
+            const difficulty = document.getElementById('difficulty').value;
+            const limit = parseInt(document.getElementById('questionCount').value);
+
+            // Validation
+            if (!category) {
+                showError('Please select a topic');
+                return;
+            }
+
+            if (limit < 5 || limit > 30) {
+                showError('Please enter a number between 5 and 30');
+                return;
+            }
+
+            // Clear any previous errors
+            clearError();
+
+            // Disable start button and show loading
+            const startButton = document.getElementById('startButton');
+            startButton.disabled = true;
+            startButton.innerHTML = '<span class="loading-spinner"></span>Loading questions...';
+
+            try {
+                console.log('Requesting questions with params:', { category, difficulty, limit });
+                
+                const response = await fetch('/api/technical/study/questions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        category: category,
+                        difficulty: difficulty,
+                        limit: limit
+                    })
+                });
+
+                console.log('Questions response status:', response.status);
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || `HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                questions = await response.json();
+                console.log('Loaded questions:', questions.length);
+                console.log('First question:', questions[0]);
+
+                if (!questions || questions.length === 0) {
+                    throw new Error(`No questions available for ${category} with ${difficulty} difficulty`);
+                }
+
+                // Initialize session
+                currentQuestionIndex = 0;
+                userAnswers = {};
+                questionAnswered = {};
+                correctCount = 0;
+                incorrectCount = 0;
+
+                // Switch to study screen
+                document.getElementById('setupScreen').style.display = 'none';
+                document.getElementById('studyScreen').style.display = 'block';
+
+                // Start timer
+                startTime = Date.now();
+                startTimer();
+
+                // Update UI
+                document.getElementById('totalQuestions').textContent = questions.length;
+                document.getElementById('remainingCount').textContent = questions.length;
+
+                // Display first question
+                displayQuestion();
+
+                console.log('Study session started successfully');
+
+            } catch (error) {
+                console.error('Error starting study session:', error);
+                showError('Failed to load questions: ' + error.message);
+                
+                // Re-enable button
+                startButton.disabled = false;
+                startButton.innerHTML = 'Start Learning';
+            }
+        }
+
+        // Start timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('timer').textContent = 
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Display current question
+        function displayQuestion() {
+            const question = questions[currentQuestionIndex];
+            console.log('Displaying question:', currentQuestionIndex + 1, question);
+            
+            document.getElementById('questionText').textContent = question.question_text;
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQuestions').textContent = questions.length;
+            document.getElementById('currentCategory').textContent = question.category;
+            
+            const difficultyBadge = document.getElementById('questionDifficulty');
+            difficultyBadge.textContent = question.difficulty;
+            difficultyBadge.className = `question-difficulty ${question.difficulty}`;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            const isAnswered = questionAnswered[question.question_id];
+            const savedAnswer = userAnswers[question.question_id];
+            
+            ['A', 'B', 'C', 'D'].forEach(option => {
+                const optionKey = `option_${option.toLowerCase()}`;
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                
+                if (isAnswered) {
+                    optionDiv.classList.add('disabled');
+                    if (option === question.correct_answer) {
+                        optionDiv.classList.add('correct-highlight');
+                    }
+                    if (option === savedAnswer && option !== question.correct_answer) {
+                        optionDiv.classList.add('wrong-highlight');
+                    }
+                }
+                
+                if (savedAnswer === option) {
+                    optionDiv.classList.add('selected');
+                }
+                
+                optionDiv.innerHTML = `
+                    <input type="radio" name="answer" id="option${option}" value="${option}" 
+                           ${savedAnswer === option ? 'checked' : ''}
+                           ${isAnswered ? 'disabled' : ''}>
+                    <label for="option${option}">
+                        <span class="option-letter">${option}</span>
+                        <span class="option-text">${question[optionKey]}</span>
+                    </label>
+                `;
+                
+                if (!isAnswered) {
+                    optionDiv.addEventListener('click', () => selectOption(option, question));
+                }
+                
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Show feedback if already answered
+            if (isAnswered) {
+                showFeedback(question, savedAnswer);
+            } else {
+                document.getElementById('feedbackContainer').innerHTML = '';
+            }
+            
+            updateNavigationButtons();
+        }
+
+        // Select an option
+        function selectOption(option, question) {
+            if (questionAnswered[question.question_id]) return;
+            
+            console.log('Selected option:', option, 'Correct answer:', question.correct_answer);
+            
+            userAnswers[question.question_id] = option;
+            questionAnswered[question.question_id] = true;
+            
+            const isCorrect = option === question.correct_answer;
+            
+            if (isCorrect) {
+                correctCount++;
+            } else {
+                incorrectCount++;
+            }
+            
+            updateProgress();
+            
+            // Disable all options and highlight
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.add('disabled');
+                const optValue = opt.querySelector('input').value;
+                
+                if (optValue === question.correct_answer) {
+                    opt.classList.add('correct-highlight');
+                }
+                if (optValue === option && !isCorrect) {
+                    opt.classList.add('wrong-highlight');
+                }
+            });
+            
+            showFeedback(question, option);
+            
+            // Auto-advance after 3 seconds
+            setTimeout(() => {
+                if (currentQuestionIndex < questions.length - 1) {
+                    nextQuestion();
+                }
+            }, 3000);
+        }
+
+        // Show feedback
+        function showFeedback(question, userAnswer) {
+            const isCorrect = userAnswer === question.correct_answer;
+            const feedbackContainer = document.getElementById('feedbackContainer');
+            
+            feedbackContainer.innerHTML = `
+                <div class="feedback-box ${isCorrect ? 'correct' : 'incorrect'}">
+                    <h4>${isCorrect ? '✓ Correct!' : '✗ Incorrect'}</h4>
+                    ${!isCorrect ? `<p><strong>Your answer:</strong> ${userAnswer}</p>` : ''}
+                    <p><strong>Correct answer:</strong> ${question.correct_answer}</p>
+                    ${question.explanation ? `
+                        <div class="explanation">
+                            <strong>💡 Explanation:</strong><br>
+                            ${question.explanation}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Update progress tracker
+        function updateProgress() {
+            const remaining = questions.length - Object.keys(questionAnswered).length;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = incorrectCount;
+            document.getElementById('remainingCount').textContent = remaining;
+        }
+
+        // Update navigation buttons
+        function updateNavigationButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === questions.length - 1) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('finishBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('nextBtn').style.display = 'inline-block';
+                document.getElementById('finishBtn').style.display = 'none';
+            }
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            }
+        }
+
+        // Previous question
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        // Finish study session
+        // Navigate to Practice Session filtered to the current study topic
+        function goToPracticeSession() {
+            const topic = questions[currentQuestionIndex]?.category
+                       || document.getElementById('category')?.value
+                       || '';
+            const encoded = encodeURIComponent(topic);
+            window.location.href = `/practice?source=study&topic=${encoded}`;
+        }
+
+        async function finishStudy() {
+            clearInterval(timerInterval);
+            const timeTaken = Math.floor((Date.now() - startTime) / 1000);
+            
+            const finishBtn = document.getElementById('finishBtn');
+            finishBtn.disabled = true;
+            finishBtn.textContent = 'Saving results...';
+            
+            try {
+                console.log('Submitting study results...');
+                console.log('Answers:', userAnswers);
+                console.log('Time taken:', timeTaken);
+                
+                const response = await fetch('/api/submit-technical-quiz', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        answers: userAnswers,
+                        time_taken: timeTaken,
+                        quiz_mode: 'study',
+                        category: questions[0].category
+                    })
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Failed to save results');
+                }
+                
+                const result = await response.json();
+                console.log('Submit result:', result);
+                
+                attemptId = result.attempt_id;
+                
+                // Switch to result screen
+                document.getElementById('studyScreen').style.display = 'none';
+                document.getElementById('resultScreen').style.display = 'block';
+                
+                // Display results
+                displayResults(result, timeTaken);
+                
+                console.log('Study session completed successfully');
+                
+            } catch (error) {
+                console.error('Error finishing study:', error);
+                alert('Failed to save results: ' + error.message);
+                finishBtn.disabled = false;
+                finishBtn.textContent = 'Finish Session';
+                startTimer(); // Restart timer
+            }
+        }
+
+        // Display results
+        function displayResults(result, timeTaken) {
+            const { score, total, percentage } = result;
+
+            // Update score display
+            document.getElementById('totalQuestionsResult').textContent = total;
+            document.getElementById('correctAnswers').textContent = score;
+            document.getElementById('accuracy').textContent = percentage + '%';
+            document.getElementById('categoryName').textContent = questions[0].category;
+
+            // Update time taken
+            const minutes = Math.floor(timeTaken / 60);
+            const seconds = timeTaken % 60;
+            document.getElementById('timeTaken').textContent = 
+                `${minutes}:${String(seconds).padStart(2, '0')}`;
+
+            // Update performance message and badge
+            updatePerformanceMessage(percentage);
+
+            // Animate score
+            animateScore(score, total, percentage);
+
+            // Display questions breakdown
+            displayQuestionsBreakdown();
+
+            // Create confetti for good scores
+            createConfetti(percentage);
+        }
+
+        // Animate score
+        function animateScore(score, total, percentage) {
+            const scoreNumberEl = document.getElementById('scoreNumber');
+            const scorePercentageEl = document.getElementById('scorePercentage');
+            const scoreRing = document.getElementById('scoreRing');
+
+            // Animate score number
+            let currentScore = 0;
+            const scoreInterval = setInterval(() => {
+                if (currentScore <= score) {
+                    scoreNumberEl.textContent = currentScore;
+                    currentScore++;
+                } else {
+                    clearInterval(scoreInterval);
+                }
+            }, 100);
+
+            // Animate percentage
+            let currentPercentage = 0;
+            const percentageInterval = setInterval(() => {
+                if (currentPercentage <= percentage) {
+                    scorePercentageEl.textContent = currentPercentage + '%';
+                    currentPercentage++;
+                } else {
+                    clearInterval(percentageInterval);
+                }
+            }, 20);
+
+            // Animate circular progress
+            const circumference = 2 * Math.PI * 85;
+            const offset = circumference - (percentage / 100) * circumference;
+            
+            setTimeout(() => {
+                scoreRing.style.strokeDashoffset = offset;
+            }, 300);
+        }
+
+        // Update performance message
+        function updatePerformanceMessage(percentage) {
+            const messageEl = document.getElementById('performanceMessage');
+            const badgeEl = document.getElementById('statusBadge');
+            
+            let emoji, message, badgeText, badgeIcon;
+
+            if (percentage >= 90) {
+                emoji = '🌟';
+                message = 'Outstanding Achievement!';
+                badgeText = 'Exceptional!';
+                badgeIcon = '🏆';
+            } else if (percentage >= 75) {
+                emoji = '🎉';
+                message = 'Excellent Performance!';
+                badgeText = 'Great Job!';
+                badgeIcon = '⭐';
+            } else if (percentage >= 60) {
+                emoji = '👍';
+                message = 'Good Work!';
+                badgeText = 'Well Done!';
+                badgeIcon = '✨';
+            } else if (percentage >= 40) {
+                emoji = '💪';
+                message = 'Keep Practicing!';
+                badgeText = 'Nice Try!';
+                badgeIcon = '💪';
+            } else {
+                emoji = '📚';
+                message = 'Keep Learning!';
+                badgeText = 'Keep Going!';
+                badgeIcon = '📖';
+            }
+
+            messageEl.querySelector('.message-emoji').textContent = emoji;
+            messageEl.querySelector('.message-text').textContent = message;
+            badgeEl.querySelector('.badge-icon').textContent = badgeIcon;
+            badgeEl.querySelector('.badge-text').textContent = badgeText;
+        }
+
+        // Display questions breakdown
+        function displayQuestionsBreakdown() {
+            const container = document.getElementById('questionsList');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const userAnswer = userAnswers[q.question_id];
+                const isCorrect = userAnswer === q.correct_answer;
+
+                const questionCard = document.createElement('div');
+                questionCard.className = `question-card ${isCorrect ? 'correct' : 'incorrect'}`;
+                questionCard.style.animationDelay = `${index * 0.1}s`;
+
+                questionCard.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Question ${index + 1}</div>
+                        <div class="question-badges">
+                            <span class="difficulty-badge ${q.difficulty}">${q.difficulty}</span>
+                            <span class="result-badge ${isCorrect ? 'correct' : 'incorrect'}">
+                                ${isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="question-text">${q.question_text}</div>
+                    <div class="answer-comparison">
+                        <div class="answer-item user-answer ${isCorrect ? 'correct' : 'incorrect'}">
+                            <div class="answer-label">Your Answer:</div>
+                            <div class="answer-value">${userAnswer || 'Not answered'}</div>
+                        </div>
+                        ${!isCorrect ? `
+                            <div class="answer-item correct-answer">
+                                <div class="answer-label">Correct Answer:</div>
+                                <div class="answer-value">${q.correct_answer}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                    ${q.explanation ? `
+                        <div class="explanation">
+                            <strong>💡 Explanation:</strong><br>
+                            ${q.explanation}
+                        </div>
+                    ` : ''}
+                `;
+
+                container.appendChild(questionCard);
+            });
+        }
+
+        // Create confetti
+        function createConfetti(percentage) {
+            if (percentage < 60) return; // Only show confetti for good scores
+
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#667eea', '#764ba2', '#10b981', '#f59e0b', '#ef4444', '#3b82f6'];
+            const confettiCount = percentage >= 90 ? 50 : 30;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(confetti);
+            }
+
+            // Remove confetti after animation
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 6000);
+        }
+
+        // Error handling
+        function showError(message) {
+            const errorContainer = document.getElementById('errorContainer');
+            errorContainer.innerHTML = `
+                <div class="error-message">
+                    <strong>⚠️ Error:</strong> ${message}
+                </div>
+            `;
+        }
+
+        function clearError() {
+            document.getElementById('errorContainer').innerHTML = '';
+        }
+
+        // Initialize on page load
+        console.log('Study mode page loaded');
+        loadCategories();
+    </script>
+</body>
+</html>

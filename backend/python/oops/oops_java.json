@@ -1,0 +1,3536 @@
+[
+  {
+    "question_no": 1,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with attributes `brand` and `model` and a method to display them.",
+    "hint": "Use a method to print both attributes.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": false
+    },
+    "expected_function_signature": "public void displayDetails()"
+  },
+  {
+    "question_no": 2,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Rectangle` with attributes `length` and `breadth` and a method to calculate area.",
+    "hint": "Return the product of length and breadth.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": true
+    },
+    "expected_function_signature": "public int calculateArea()"
+  },
+  {
+    "question_no": 3,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with attributes `name` and `marks` and a method to check pass/fail (pass if marks >= 35).",
+    "hint": "Return true if marks >= 35, else false.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": true
+    },
+    "expected_function_signature": "public boolean isPassed()"
+  },
+  {
+    "question_no": 4,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Circle` with attribute `radius` and method to calculate circumference.",
+    "hint": "Use formula 2 * Math.PI * radius.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": true
+    },
+    "expected_function_signature": "public double calculateCircumference()"
+  },
+  {
+    "question_no": 5,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Employee` with attributes `name` and `salary` and a method to apply 10% bonus to salary.",
+    "hint": "Increase salary by 10% and update attribute.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": false
+    },
+    "expected_function_signature": "public void applyBonus()"
+  },
+  {
+    "question_no": 6,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Book` with attributes `title` and `author` and method to display book details.",
+    "hint": "Print title and author using a method.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": false
+    },
+    "expected_function_signature": "public void displayBook()"
+  },
+  {
+    "question_no": 7,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `BankAccount` with attributes `accountNumber` and `balance` and a method to deposit money.",
+    "hint": "Increase balance by deposit amount.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": false
+    },
+    "expected_function_signature": "public void deposit(double amount)"
+  },
+  {
+    "question_no": 8,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `BankAccount` with method to withdraw money if balance is sufficient.",
+    "hint": "Check balance >= amount before deducting.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": true
+    },
+    "expected_function_signature": "public boolean withdraw(double amount)"
+  },
+  {
+    "question_no": 9,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Time` with attributes `hours` and `minutes` and method to display time in HH:MM format.",
+    "hint": "Use string formatting to display.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": false
+    },
+    "expected_function_signature": "public void displayTime()"
+  },
+  {
+    "question_no": 10,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Lamp` with boolean attribute `isOn` and methods `turnOn` and `turnOff`.",
+    "hint": "Update `isOn` attribute inside methods.",
+    "rules": {
+      "class_required": true,
+      "attributes_required": true,
+      "method_required": true,
+      "return_required": false
+    },
+    "expected_function_signature": "public void turnOn(), public void turnOff()"
+  }
+]
+
+
+
+[
+  {
+    "question_no": 11,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with attributes `name`, `rollNumber` and method to display student info.",
+    "hint": "Print both attributes inside a method.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayInfo()"
+  },
+  {
+    "question_no": 12,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Circle` with `radius` attribute and method to calculate area.",
+    "hint": "Use formula Math.PI * radius * radius.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double calculateArea()"
+  },
+  {
+    "question_no": 13,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Employee` with `name` and `salary` and a method to increase salary by 500.",
+    "hint": "Add 500 to salary attribute.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void incrementSalary()"
+  },
+  {
+    "question_no": 14,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Book` with attributes `title` and `price` and method to apply 10% discount.",
+    "hint": "Reduce price by 10% inside method.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyDiscount()"
+  },
+  {
+    "question_no": 15,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Rectangle` with attributes `length` and `breadth` and method to calculate perimeter.",
+    "hint": "Use formula 2*(length + breadth).",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public int calculatePerimeter()"
+  },
+  {
+    "question_no": 16,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Lamp` with `isOn` attribute and method to toggle its state.",
+    "hint": "Change true to false or false to true.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void toggle()"
+  },
+  {
+    "question_no": 17,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `BankAccount` with `balance` and method `checkBalance` to return balance.",
+    "hint": "Return balance attribute.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double checkBalance()"
+  },
+  {
+    "question_no": 18,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with attributes `brand` and `speed` and method to increase speed by 10.",
+    "hint": "Add 10 to speed attribute.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void accelerate()"
+  },
+  {
+    "question_no": 19,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `brake` to decrease speed by 10.",
+    "hint": "Subtract 10 from speed attribute if speed > 0.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void brake()"
+  },
+  {
+    "question_no": 20,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with `marks` attribute and method to check if distinction (>75).",
+    "hint": "Return true if marks > 75, else false.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isDistinction()"
+  },
+  {
+    "question_no": 21,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Person` with `name` and `age` and method to display 'Adult' if age >=18 else 'Minor'.",
+    "hint": "Check age inside method and print.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayCategory()"
+  },
+  {
+    "question_no": 22,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Movie` with attributes `title` and `rating` and method to display if 'Hit' rating >=8 else 'Flop'.",
+    "hint": "Compare rating inside method.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayStatus()"
+  },
+  {
+    "question_no": 23,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Ticket` with attribute `price` and method to increase price by 20%.",
+    "hint": "Multiply price by 1.2 inside method.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increasePrice()"
+  },
+  {
+    "question_no": 24,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Light` with boolean attribute `isOn` and method to switch it off.",
+    "hint": "Set isOn = false.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void switchOff()"
+  },
+  {
+    "question_no": 25,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Light` with method `switchOn` to set isOn = true.",
+    "hint": "Set isOn = true inside method.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void switchOn()"
+  },
+  {
+    "question_no": 26,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Person` with method `celebrateBirthday` to increase age by 1.",
+    "hint": "Increment age inside method.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void celebrateBirthday()"
+  },
+  {
+    "question_no": 27,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Account` with attribute `balance` and method `depositInterest` to add 5% interest.",
+    "hint": "Multiply balance by 1.05.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void depositInterest()"
+  },
+  {
+    "question_no": 28,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Circle` with `radius` and method `doubleRadius` to double it.",
+    "hint": "radius *= 2 inside method.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void doubleRadius()"
+  },
+  {
+    "question_no": 29,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `addMarks` to add marks to attribute.",
+    "hint": "marks += newMarks inside method.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void addMarks(int newMarks)"
+  },
+  {
+    "question_no": 30,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Book` with method `applyDiscount` to reduce price by given percentage.",
+    "hint": "price *= (1 - discount/100.0).",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyDiscount(double discount)"
+  }
+]
+
+
+
+[
+  {
+    "question_no": 31,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Employee` with method `applyBonus` to increase salary by given amount.",
+    "hint": "salary += bonus;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyBonus(double bonus)"
+  },
+  {
+    "question_no": 32,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `setBrand` to update brand name.",
+    "hint": "brand = newBrand;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void setBrand(String newBrand)"
+  },
+  {
+    "question_no": 33,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Rectangle` with method `isSquare` to check if length == breadth.",
+    "hint": "return length == breadth;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isSquare()"
+  },
+  {
+    "question_no": 34,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Lamp` with method `isLampOn` to return the lamp status.",
+    "hint": "return isOn;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isLampOn()"
+  },
+  {
+    "question_no": 35,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Movie` with method `increaseRating` to add given value to rating.",
+    "hint": "rating += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseRating(double value)"
+  },
+  {
+    "question_no": 36,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `updateName` to change the student's name.",
+    "hint": "name = newName;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateName(String newName)"
+  },
+  {
+    "question_no": 37,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Account` with method `withdraw` to reduce balance by given amount if sufficient.",
+    "hint": "balance -= amount if balance >= amount;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void withdraw(double amount)"
+  },
+  {
+    "question_no": 38,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Circle` with method `increaseRadius` to increase radius by given value.",
+    "hint": "radius += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseRadius(double value)"
+  },
+  {
+    "question_no": 39,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Book` with method `printBookInfo` to display title and price.",
+    "hint": "Print attributes inside the method.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void printBookInfo()"
+  },
+  {
+    "question_no": 40,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Employee` with method `displaySalary` to print salary.",
+    "hint": "System.out.println(salary);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displaySalary()"
+  },
+  {
+    "question_no": 41,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `displaySpeed` to print current speed.",
+    "hint": "System.out.println(speed);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displaySpeed()"
+  },
+  {
+    "question_no": 42,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Person` with method `celebrateBirthday` to print 'Happy Birthday!' and increase age.",
+    "hint": "Print message and increment age.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void celebrateBirthday()"
+  },
+  {
+    "question_no": 43,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Lamp` with method `displayStatus` to print 'On' or 'Off' depending on isOn.",
+    "hint": "Check boolean and print accordingly.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayStatus()"
+  },
+  {
+    "question_no": 44,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Rectangle` with method `displayDimensions` to print length and breadth.",
+    "hint": "Print both attributes.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayDimensions()"
+  },
+  {
+    "question_no": 45,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Ticket` with method `displayPrice` to print current ticket price.",
+    "hint": "System.out.println(price);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayPrice()"
+  },
+  {
+    "question_no": 46,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Movie` with method `displayMovieInfo` to print title and rating.",
+    "hint": "Print both attributes.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayMovieInfo()"
+  },
+  {
+    "question_no": 47,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `resetMarks` to set marks to 0.",
+    "hint": "marks = 0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void resetMarks()"
+  },
+  {
+    "question_no": 48,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `resetSpeed` to set speed to 0.",
+    "hint": "speed = 0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void resetSpeed()"
+  },
+  {
+    "question_no": 49,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `BankAccount` with method `deposit` to add amount to balance.",
+    "hint": "balance += amount;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void deposit(double amount)"
+  },
+  {
+    "question_no": 50,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Circle` with method `displayRadius` to print radius.",
+    "hint": "System.out.println(radius);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayRadius()"
+  },
+  {
+    "question_no": 51,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Book` with method `increasePrice` to add given value to price.",
+    "hint": "price += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increasePrice(double value)"
+  },
+  {
+    "question_no": 52,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Employee` with method `displayName` to print employee's name.",
+    "hint": "System.out.println(name);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayName()"
+  },
+  {
+    "question_no": 53,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `isPass` to return true if marks >=40.",
+    "hint": "return marks >= 40;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isPass()"
+  },
+  {
+    "question_no": 54,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Rectangle` with method `calculateArea` to return length*breadth.",
+    "hint": "return length*breadth;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public int calculateArea()"
+  },
+  {
+    "question_no": 55,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Lamp` with method `switchToggle` to toggle lamp state.",
+    "hint": "isOn = !isOn;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void switchToggle()"
+  },
+  {
+    "question_no": 56,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `displayBrand` to print brand.",
+    "hint": "System.out.println(brand);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayBrand()"
+  },
+  {
+    "question_no": 57,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Movie` with method `isHit` to return true if rating >=8.",
+    "hint": "return rating >= 8;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isHit()"
+  },
+  {
+    "question_no": 58,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Ticket` with method `applyDiscount` to reduce price by 10%.",
+    "hint": "price *= 0.9;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyDiscount()"
+  },
+  {
+    "question_no": 59,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `displayDetails` to print name and marks.",
+    "hint": "Print both attributes.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayDetails()"
+  },
+  {
+    "question_no": 60,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `BankAccount` with method `displayBalance` to print balance.",
+    "hint": "System.out.println(balance);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayBalance()"
+  }
+]
+
+[
+  {
+    "question_no": 61,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `accelerate` to increase speed by given value.",
+    "hint": "speed += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void accelerate(int value)"
+  },
+  {
+    "question_no": 62,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Lamp` with method `turnOn` to set isOn = true.",
+    "hint": "isOn = true;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void turnOn()"
+  },
+  {
+    "question_no": 63,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Lamp` with method `turnOff` to set isOn = false.",
+    "hint": "isOn = false;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void turnOff()"
+  },
+  {
+    "question_no": 64,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `updateMarks` to add marks to existing marks.",
+    "hint": "marks += newMarks;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateMarks(int newMarks)"
+  },
+  {
+    "question_no": 65,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Rectangle` with method `increaseLength` to increase length by given value.",
+    "hint": "length += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseLength(int value)"
+  },
+  {
+    "question_no": 66,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Rectangle` with method `increaseBreadth` to increase breadth by given value.",
+    "hint": "breadth += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseBreadth(int value)"
+  },
+  {
+    "question_no": 67,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Book` with method `decreasePrice` to reduce price by given value.",
+    "hint": "price -= value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void decreasePrice(double value)"
+  },
+  {
+    "question_no": 68,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Employee` with method `increaseSalary` to add given amount to salary.",
+    "hint": "salary += amount;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseSalary(double amount)"
+  },
+  {
+    "question_no": 69,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Circle` with method `decreaseRadius` to reduce radius by given value.",
+    "hint": "radius -= value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void decreaseRadius(double value)"
+  },
+  {
+    "question_no": 70,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `displayInfo` to print brand and speed.",
+    "hint": "Print both attributes.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayInfo()"
+  },
+  {
+    "question_no": 71,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Ticket` with method `increasePrice` to add given value to price.",
+    "hint": "price += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increasePrice(double value)"
+  },
+  {
+    "question_no": 72,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `printName` to display the student's name.",
+    "hint": "System.out.println(name);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void printName()"
+  },
+  {
+    "question_no": 73,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Movie` with method `increaseRating` to add given value to rating.",
+    "hint": "rating += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseRating(double value)"
+  },
+  {
+    "question_no": 74,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Rectangle` with method `isSquare` to return true if length equals breadth.",
+    "hint": "return length == breadth;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isSquare()"
+  },
+  {
+    "question_no": 75,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Circle` with method `calculateDiameter` to return 2*radius.",
+    "hint": "return 2*radius;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double calculateDiameter()"
+  },
+  {
+    "question_no": 76,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Lamp` with method `toggleStatus` to switch isOn state.",
+    "hint": "isOn = !isOn;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void toggleStatus()"
+  },
+  {
+    "question_no": 77,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `BankAccount` with method `transfer` to subtract amount from this account and add to another.",
+    "hint": "this.balance -= amount; other.balance += amount;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void transfer(BankAccount other, double amount)"
+  },
+  {
+    "question_no": 78,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `hasPassed` to return true if marks >= 40.",
+    "hint": "return marks >= 40;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean hasPassed()"
+  },
+  {
+    "question_no": 79,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `isMoving` to return true if speed > 0.",
+    "hint": "return speed > 0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isMoving()"
+  },
+  {
+    "question_no": 80,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Book` with method `isExpensive` to return true if price > 1000.",
+    "hint": "return price > 1000;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isExpensive()"
+  },
+  {
+    "question_no": 81,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Movie` with method `displayTitle` to print movie title.",
+    "hint": "System.out.println(title);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayTitle()"
+  },
+  {
+    "question_no": 82,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Ticket` with method `displayDiscountedPrice` to print price after 10% discount.",
+    "hint": "System.out.println(price * 0.9);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayDiscountedPrice()"
+  },
+  {
+    "question_no": 83,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Employee` with method `displayDetails` to print name and salary.",
+    "hint": "Print both attributes.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayDetails()"
+  },
+  {
+    "question_no": 84,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `resetName` to set name as 'Unknown'.",
+    "hint": "name = 'Unknown';",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void resetName()"
+  },
+  {
+    "question_no": 85,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `stop` to set speed = 0.",
+    "hint": "speed = 0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void stop()"
+  },
+  {
+    "question_no": 86,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Circle` with method `displayArea` to print area = 3.14*radius*radius.",
+    "hint": "System.out.println(3.14 * radius * radius);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayArea()"
+  },
+  {
+    "question_no": 87,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Rectangle` with method `displayPerimeter` to print 2*(length+breadth).",
+    "hint": "System.out.println(2*(length+breadth));",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayPerimeter()"
+  },
+  {
+    "question_no": 88,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Book` with method `displayPriceCategory` to print 'Expensive' if price>1000 else 'Cheap'.",
+    "hint": "Use if-else to check price.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayPriceCategory()"
+  },
+  {
+    "question_no": 89,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `increaseMarksBy10` to add 10 to marks.",
+    "hint": "marks += 10;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseMarksBy10()"
+  },
+  {
+    "question_no": 90,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Employee` with method `isHighEarner` to return true if salary > 50000.",
+    "hint": "return salary > 50000;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isHighEarner()"
+  },
+  {
+    "question_no": 91,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Movie` with method `isLowRated` to return true if rating < 5.",
+    "hint": "return rating < 5;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isLowRated()"
+  },
+  {
+    "question_no": 92,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Lamp` with method `displaySwitchStatus` to print 'On' or 'Off'.",
+    "hint": "Use if(isOn) print On else Off",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displaySwitchStatus()"
+  },
+  {
+    "question_no": 93,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Ticket` with method `resetPrice` to set price = 0.",
+    "hint": "price = 0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void resetPrice()"
+  },
+  {
+    "question_no": 94,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `displayMarksCategory` to print 'Pass' if marks >=40 else 'Fail'.",
+    "hint": "Use if-else to check marks.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayMarksCategory()"
+  },
+  {
+    "question_no": 95,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Car` with method `displayStatus` to print 'Moving' if speed>0 else 'Stopped'.",
+    "hint": "Use if-else on speed.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayStatus()"
+  },
+  {
+    "question_no": 96,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Circle` with method `increaseRadiusBy5` to add 5 to radius.",
+    "hint": "radius += 5;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseRadiusBy5()"
+  },
+  {
+    "question_no": 97,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Book` with method `resetTitle` to set title = 'Untitled'.",
+    "hint": "title = 'Untitled';",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void resetTitle()"
+  },
+  {
+    "question_no": 98,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Employee` with method `increaseSalaryBy10Percent` to add 10% to salary.",
+    "hint": "salary *= 1.10;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseSalaryBy10Percent()"
+  },
+  {
+    "question_no": 99,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Student` with method `printDetails` to print name, marks, and grade.",
+    "hint": "Print all three attributes.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void printDetails()"
+  },
+  {
+    "question_no": 100,
+    "subject": "OOPS",
+    "difficulty": "Easy",
+    "question": "Create a class `Movie` with method `displayRating` to print the rating of the movie.",
+    "hint": "System.out.println(rating);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void displayRating()"
+  }
+]
+
+
+
+[
+  {
+    "question_no": 101,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with methods `deposit` and `withdraw` to update balance and return new balance.",
+    "hint": "balance += amount; balance -= amount;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double deposit(double amount); public double withdraw(double amount)"
+  },
+  {
+    "question_no": 102,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with methods to calculate annual salary and bonus based on monthly salary.",
+    "hint": "annualSalary = salary * 12; bonus = salary * 0.1;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double calculateAnnualSalary(); public double calculateBonus()"
+  },
+  {
+    "question_no": 103,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with method `calculateGrade` to return 'A','B','C' based on marks.",
+    "hint": "Use if-else ladder for marks ranges.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public char calculateGrade()"
+  },
+  {
+    "question_no": 104,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with method `drive` that increases distance traveled and decreases fuel based on consumption rate.",
+    "hint": "distance += km; fuel -= km * consumptionRate;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void drive(int km)"
+  },
+  {
+    "question_no": 105,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with methods to calculate area and circumference.",
+    "hint": "area = π*r*r; circumference = 2*π*r;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double calculateArea(); public double calculateCircumference()"
+  },
+  {
+    "question_no": 106,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with method `scale` to multiply length and breadth by given factor.",
+    "hint": "length *= factor; breadth *= factor;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void scale(double factor)"
+  },
+  {
+    "question_no": 107,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Book` with methods `applyDiscount` and `increasePrice` to update price accordingly.",
+    "hint": "price *= 0.9 for discount; price += value for increase;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyDiscount(); public void increasePrice(double value)"
+  },
+  {
+    "question_no": 108,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with methods `switchOn`, `switchOff`, `toggle` and a method `isOn` to return status.",
+    "hint": "Use boolean isOn; toggle = !isOn;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void switchOn(); public void switchOff(); public void toggle(); public boolean isOn()"
+  },
+  {
+    "question_no": 109,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with methods to increase rating, decrease rating, and check if movie is hit (rating>=7).",
+    "hint": "Use double rating; return rating>=7;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void increaseRating(double value); public void decreaseRating(double value); public boolean isHit()"
+  },
+  {
+    "question_no": 110,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with methods `promote` to increase level by 1 and `updateSalary` to increase salary by percentage.",
+    "hint": "level++; salary *= 1 + percent/100;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void promote(); public void updateSalary(double percent)"
+  },
+  {
+    "question_no": 111,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with methods `addMarks` for multiple subjects and `calculateTotal` to return sum.",
+    "hint": "Use int[] marks; sum all elements;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void addMarks(int[] newMarks); public int calculateTotal()"
+  },
+  {
+    "question_no": 112,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with methods `refuel` to increase fuel and `drive` to reduce fuel based on distance.",
+    "hint": "fuel += amount; fuel -= distance * consumption;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void refuel(double amount); public void drive(double distance)"
+  },
+  {
+    "question_no": 113,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with methods `increaseLength`, `increaseBreadth`, and `calculateArea`.",
+    "hint": "length += value; breadth += value; area = length*breadth;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void increaseLength(double value); public void increaseBreadth(double value); public double calculateArea()"
+  },
+  {
+    "question_no": 114,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with methods `increaseRadius`, `decreaseRadius`, and `calculateArea`.",
+    "hint": "radius += value; radius -= value; area = π*radius*radius;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void increaseRadius(double value); public void decreaseRadius(double value); public double calculateArea()"
+  },
+  {
+    "question_no": 115,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with methods `transferTo` to move money between accounts and `displayBalance`.",
+    "hint": "other.balance += amount; this.balance -= amount;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void transferTo(BankAccount other, double amount); public void displayBalance()"
+  }
+]
+
+
+
+[
+  {
+    "question_no": 116,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with methods `increaseRating`, `decreaseRating`, and `displayRating`.",
+    "hint": "Use double rating; increment/decrement based on value.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseRating(double value); public void decreaseRating(double value); public void displayRating()"
+  },
+  {
+    "question_no": 117,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with method `calculateTax` that returns tax as 10% of salary if salary > 50000.",
+    "hint": "if(salary>50000) tax = salary*0.1;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double calculateTax()"
+  },
+  {
+    "question_no": 118,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Book` with methods `addPages` and `removePages` to modify page count.",
+    "hint": "pages += value; pages -= value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void addPages(int value); public void removePages(int value)"
+  },
+  {
+    "question_no": 119,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with method `toggle` to change status and method `status` to return 'ON' or 'OFF'.",
+    "hint": "Use boolean isOn; return isOn?'ON':'OFF';",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void toggle(); public String status()"
+  },
+  {
+    "question_no": 120,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with methods `refuel`, `drive`, and `fuelStatus` to show remaining fuel.",
+    "hint": "fuel += refuelAmount; fuel -= distance*consumption;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void refuel(double amount); public void drive(double distance); public double fuelStatus()"
+  },
+  {
+    "question_no": 121,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with methods `doubleSize` to double dimensions and `calculateArea`.",
+    "hint": "length *= 2; breadth *=2;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void doubleSize(); public double calculateArea()"
+  },
+  {
+    "question_no": 122,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with methods `increaseRadius`, `decreaseRadius`, and `calculateCircumference`.",
+    "hint": "circumference = 2*π*radius;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void increaseRadius(double value); public void decreaseRadius(double value); public double calculateCircumference()"
+  },
+  {
+    "question_no": 123,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with methods `addMarks`, `averageMarks`, and `highestMarks`.",
+    "hint": "Use int[] marks; sum/average/max calculations.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void addMarks(int[] marks); public double averageMarks(); public int highestMarks()"
+  },
+  {
+    "question_no": 124,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with method `applyInterest` to increase balance by given interest rate.",
+    "hint": "balance += balance*rate/100;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyInterest(double rate)"
+  },
+  {
+    "question_no": 125,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with method `updateTitle` to change name and method `display` to show name and rating.",
+    "hint": "Use String title; double rating;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateTitle(String newTitle); public void display()"
+  },
+  {
+    "question_no": 126,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with methods `incrementSalary` and `promote` to increase salary and level.",
+    "hint": "salary += amount; level++;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void incrementSalary(double amount); public void promote()"
+  },
+  {
+    "question_no": 127,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Book` with methods `renameBook` and `applyDiscount` to change name and reduce price by 10%.",
+    "hint": "price *= 0.9; title = newTitle;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void renameBook(String newTitle); public void applyDiscount()"
+  },
+  {
+    "question_no": 128,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with method `switchState` to switch ON/OFF and `isLampOn` to return boolean status.",
+    "hint": "toggle boolean isOn;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void switchState(); public boolean isLampOn()"
+  },
+  {
+    "question_no": 129,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with methods `accelerate` and `brake` to increase/decrease speed safely.",
+    "hint": "speed += value; speed -= value; speed>=0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void accelerate(double value); public void brake(double value)"
+  },
+  {
+    "question_no": 130,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with methods `resize` to multiply dimensions and `perimeter` to return perimeter.",
+    "hint": "length *= factor; breadth *= factor; perimeter = 2*(length+breadth);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void resize(double factor); public double perimeter()"
+  },
+  {
+    "question_no": 131,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with methods `scale` to multiply radius and `calculateDiameter`.",
+    "hint": "radius *= factor; diameter = 2*radius;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void scale(double factor); public double calculateDiameter()"
+  },
+  {
+    "question_no": 132,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with methods `addScore` for subjects and `minScore` to return lowest marks.",
+    "hint": "Use array or ArrayList; find minimum.",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void addScore(int score); public int minScore()"
+  },
+  {
+    "question_no": 133,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with method `withdraw` that only allows if balance>amount.",
+    "hint": "if(balance>=amount) balance-=amount;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void withdraw(double amount)"
+  },
+  {
+    "question_no": 134,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with methods `increaseRating`, `decreaseRating`, and `isBlockbuster` (rating>=8).",
+    "hint": "return rating>=8;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void increaseRating(double value); public void decreaseRating(double value); public boolean isBlockbuster()"
+  },
+  {
+    "question_no": 135,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with method `updateDepartment` and `displayDetails`.",
+    "hint": "Use String department;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateDepartment(String newDept); public void displayDetails()"
+  },
+  {
+    "question_no": 136,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Book` with methods `increasePrice` by percentage and `displayBook` to print details.",
+    "hint": "price *= 1+percent/100;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increasePrice(double percent); public void displayBook()"
+  },
+  {
+    "question_no": 137,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with methods `dim` to reduce brightness by value and `brighten` to increase.",
+    "hint": "brightness +=/-= value; brightness >=0 and <=100;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void dim(int value); public void brighten(int value)"
+  },
+  {
+    "question_no": 138,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with method `distanceCovered` returning distance based on speed*time.",
+    "hint": "distance = speed*time;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double distanceCovered(double time)"
+  },
+  {
+    "question_no": 139,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with method `shrink` to divide dimensions by a factor and `calculateArea`.",
+    "hint": "length/=factor; breadth/=factor;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void shrink(double factor); public double calculateArea()"
+  },
+  {
+    "question_no": 140,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with method `increaseArea` to increase radius to achieve extra area.",
+    "hint": "newArea = π*(newRadius)^2; solve for newRadius;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseArea(double extraArea)"
+  },
+  {
+    "question_no": 141,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with method `removeScore` to remove specific subject marks.",
+    "hint": "Use ArrayList.remove or array manipulation;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void removeScore(int score)"
+  },
+  {
+    "question_no": 142,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with methods `deposit`, `withdraw`, and `displayDetails`.",
+    "hint": "Standard bank operations; ensure balance check;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void deposit(double amount); public void withdraw(double amount); public void displayDetails()"
+  },
+  {
+    "question_no": 143,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with method `updateRating` to set new rating and `displayInfo` to print details.",
+    "hint": "Use rating variable and title;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateRating(double rating); public void displayInfo()"
+  },
+  {
+    "question_no": 144,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with methods `applyRaise` and `displaySalary`.",
+    "hint": "salary *= 1+percent/100;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyRaise(double percent); public void displaySalary()"
+  },
+  {
+    "question_no": 145,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Book` with methods `borrowBook` and `returnBook` to update availability status.",
+    "hint": "Use boolean available;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void borrowBook(); public void returnBook()"
+  },
+  {
+    "question_no": 146,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with method `increaseBrightness` and `decreaseBrightness` with limits 0-100.",
+    "hint": "Ensure brightness stays in 0-100 range;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseBrightness(int value); public void decreaseBrightness(int value)"
+  },
+  {
+    "question_no": 147,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with methods `startEngine`, `stopEngine`, and `engineStatus` to return boolean.",
+    "hint": "Use boolean engineOn;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void startEngine(); public void stopEngine(); public boolean engineStatus()"
+  },
+  {
+    "question_no": 148,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with methods `doublePerimeter` to multiply perimeter and `displayDimensions`.",
+    "hint": "Perimeter = 2*(length+breadth);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public double doublePerimeter(); public void displayDimensions()"
+  },
+  {
+    "question_no": 149,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with method `shrinkRadius` to reduce radius by factor and `calculateArea`.",
+    "hint": "radius /= factor; area = π*radius*radius;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void shrinkRadius(double factor); public double calculateArea()"
+  },
+  {
+    "question_no": 150,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with method `calculateTotal` and `calculateAverage` from marks array.",
+    "hint": "sum all elements; average = sum/numberOfMarks;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public int calculateTotal(); public double calculateAverage()"
+  }
+]
+
+
+[
+  {
+    "question_no": 151,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with method `transfer` to move amount to another account if balance allows.",
+    "hint": "if(balance>=amount) balance-=amount; otherAccount.deposit(amount);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void transfer(BankAccount otherAccount, double amount)"
+  },
+  {
+    "question_no": 152,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with method `calculateBonus` which returns 5% of salary if level>5.",
+    "hint": "if(level>5) bonus = salary*0.05;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double calculateBonus()"
+  },
+  {
+    "question_no": 153,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with method `addReview` to store ratings in array and method `averageRating`.",
+    "hint": "Use ArrayList<Double> reviews; sum and divide by size;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void addReview(double rating); public double averageRating()"
+  },
+  {
+    "question_no": 154,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with methods `addPassenger`, `removePassenger`, and `passengerCount`.",
+    "hint": "Use int passengers; increment/decrement with limits;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void addPassenger(); public void removePassenger(); public int passengerCount()"
+  },
+  {
+    "question_no": 155,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with method `setBrightness` and `getBrightness` ensuring range 0-100.",
+    "hint": "brightness = Math.min(100, Math.max(0,value));",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public void setBrightness(int value); public int getBrightness()"
+  },
+  {
+    "question_no": 156,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Book` with methods `addStock` and `sellBook` to update quantity.",
+    "hint": "stock += value; stock -= sold; ensure stock>=0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void addStock(int value); public void sellBook(int quantity)"
+  },
+  {
+    "question_no": 157,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with method `topper` to return the student with highest marks.",
+    "hint": "Use array or ArrayList; find max value index;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public Student topper()"
+  },
+  {
+    "question_no": 158,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with methods `scaleWidth` and `scaleHeight` to scale dimensions by factor.",
+    "hint": "width *= factor; height *= factor;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void scaleWidth(double factor); public void scaleHeight(double factor)"
+  },
+  {
+    "question_no": 159,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with methods `increaseRadius` and `decreaseRadius` ensuring radius>=0.",
+    "hint": "radius = Math.max(0,radius+delta);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseRadius(double delta); public void decreaseRadius(double delta)"
+  },
+  {
+    "question_no": 160,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with methods `addProject` and `listProjects` using ArrayList<String>.",
+    "hint": "projects.add(name); iterate ArrayList to display;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void addProject(String projectName); public void listProjects()"
+  },
+  {
+    "question_no": 161,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with method `isClassic` returning true if releaseYear < 2000.",
+    "hint": "return releaseYear<2000;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isClassic()"
+  },
+  {
+    "question_no": 162,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with method `monthlyInterest` that returns 1% of balance.",
+    "hint": "return balance*0.01;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double monthlyInterest()"
+  },
+  {
+    "question_no": 163,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with method `toggleMode` which cycles through 3 modes: 'LOW','MEDIUM','HIGH'.",
+    "hint": "Use enum or int; mode = (mode+1)%3;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void toggleMode()"
+  },
+  {
+    "question_no": 164,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with method `refuelIfLow` which refuels if fuel<10 liters.",
+    "hint": "if(fuel<10) fuel+=50;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void refuelIfLow()"
+  },
+  {
+    "question_no": 165,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with method `passedSubjects` that returns count of subjects with marks>=40.",
+    "hint": "iterate marks array; count++;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public int passedSubjects()"
+  },
+  {
+    "question_no": 166,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with method `isSquare` returning true if length==breadth.",
+    "hint": "return length==breadth;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isSquare()"
+  },
+  {
+    "question_no": 167,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with method `scaleArea` which increases radius to achieve desired area.",
+    "hint": "newRadius = Math.sqrt(newArea/Math.PI);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void scaleArea(double newArea)"
+  },
+  {
+    "question_no": 168,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with method `updateManager` to change manager name.",
+    "hint": "this.manager = newManager;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateManager(String newManager)"
+  },
+  {
+    "question_no": 169,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with method `longestTitle` to check if title length>20.",
+    "hint": "return title.length()>20;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean longestTitle()"
+  },
+  {
+    "question_no": 170,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with method `isOverdrawn` returning true if balance<0.",
+    "hint": "return balance<0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isOverdrawn()"
+  }
+]
+
+[
+  {
+    "question_no": 171,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with method `dim` to reduce brightness by given percentage without going below 0.",
+    "hint": "brightness = Math.max(0, brightness - (brightness*percent/100));",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void dim(int percent)"
+  },
+  {
+    "question_no": 172,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with method `needsService` returning true if mileage>10000 km.",
+    "hint": "return mileage>10000;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean needsService()"
+  },
+  {
+    "question_no": 173,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with method `hasPassedAll` to return true if all subjects marks>=40.",
+    "hint": "iterate marks array; if any<40 return false;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean hasPassedAll()"
+  },
+  {
+    "question_no": 174,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Book` with method `discountPrice` which returns price after given discount percentage.",
+    "hint": "return price - (price*discount/100);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double discountPrice(double discount)"
+  },
+  {
+    "question_no": 175,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with method `promote` that increases level by 1 if performance>8.",
+    "hint": "if(performance>8) level++;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void promote()"
+  },
+  {
+    "question_no": 176,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with method `withdraw` which deducts amount if balance>=amount and returns true/false.",
+    "hint": "if(balance>=amount) balance-=amount; return true; else return false;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean withdraw(double amount)"
+  },
+  {
+    "question_no": 177,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with method `circumference` returning 2*PI*radius.",
+    "hint": "return 2*Math.PI*radius;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double circumference()"
+  },
+  {
+    "question_no": 178,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with method `perimeter` returning 2*(length+breadth).",
+    "hint": "return 2*(length+breadth);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double perimeter()"
+  },
+  {
+    "question_no": 179,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with method `isHit` returning true if rating>=8.",
+    "hint": "return rating>=8;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isHit()"
+  },
+  {
+    "question_no": 180,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with method `averageFuelEfficiency` returning distance/fuelUsed.",
+    "hint": "return distance/fuelUsed;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double averageFuelEfficiency()"
+  },
+  {
+    "question_no": 181,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with method `increaseBrightness` that increases by given value but max 100.",
+    "hint": "brightness = Math.min(100, brightness+value);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseBrightness(int value)"
+  },
+  {
+    "question_no": 182,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with method `failedSubjects` returning number of subjects with marks<40.",
+    "hint": "iterate marks array; count++;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public int failedSubjects()"
+  },
+  {
+    "question_no": 183,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with method `incrementSalary` that increases salary by 10% if level>5.",
+    "hint": "if(level>5) salary*=1.1;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void incrementSalary()"
+  },
+  {
+    "question_no": 184,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Book` with method `isAvailable` returning true if stock>0.",
+    "hint": "return stock>0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isAvailable()"
+  },
+  {
+    "question_no": 185,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with method `deposit` to add amount to balance.",
+    "hint": "balance += amount;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void deposit(double amount)"
+  },
+  {
+    "question_no": 186,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with method `drive` that reduces fuel by distance*0.05 liters/km.",
+    "hint": "fuel -= distance*0.05; ensure fuel>=0;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void drive(double distance)"
+  },
+  {
+    "question_no": 187,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with method `addActor` and `listActors` using ArrayList<String>.",
+    "hint": "actors.add(name); iterate ArrayList;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void addActor(String name); public void listActors()"
+  },
+  {
+    "question_no": 188,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with method `scale` that multiplies length and breadth by factor.",
+    "hint": "length*=factor; breadth*=factor;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void scale(double factor)"
+  },
+  {
+    "question_no": 189,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with method `increaseRadiusBy` that increases radius by given value.",
+    "hint": "radius += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void increaseRadiusBy(double value)"
+  },
+  {
+    "question_no": 190,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with method `averageMarks` returning average of marks array.",
+    "hint": "sum all marks; divide by length;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public double averageMarks()"
+  },
+  {
+    "question_no": 191,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with method `yearsToRetirement` assuming retirement age=60.",
+    "hint": "return 60 - age;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public int yearsToRetirement()"
+  },
+  {
+    "question_no": 192,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `BankAccount` with method `applyMonthlyFee` that deducts 50 if balance<500.",
+    "hint": "if(balance<500) balance-=50;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyMonthlyFee()"
+  },
+  {
+    "question_no": 193,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Book` with method `restock` that adds quantity to stock.",
+    "hint": "stock += quantity;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void restock(int quantity)"
+  },
+  {
+    "question_no": 194,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Car` with method `refuel` that adds given liters to fuel tank.",
+    "hint": "fuel += liters;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void refuel(double liters)"
+  },
+  {
+    "question_no": 195,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Movie` with method `updateRating` that updates the rating with new value.",
+    "hint": "rating = newRating;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateRating(double newRating)"
+  },
+  {
+    "question_no": 196,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Lamp` with method `setMode` to set mode from 'LOW','MEDIUM','HIGH'.",
+    "hint": "mode = value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void setMode(String value)"
+  },
+  {
+    "question_no": 197,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Student` with method `highestMark` returning highest mark from marks array.",
+    "hint": "iterate marks; keep max;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public int highestMark()"
+  },
+  {
+    "question_no": 198,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Employee` with method `isEligibleForLoan` returning true if salary>50000 and level>3.",
+    "hint": "return salary>50000 && level>3;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": true},
+    "expected_function_signature": "public boolean isEligibleForLoan()"
+  },
+  {
+    "question_no": 199,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Rectangle` with method `resize` to increase length and breadth by given value.",
+    "hint": "length += value; breadth += value;",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void resize(double value)"
+  },
+  {
+    "question_no": 200,
+    "subject": "OOPS",
+    "difficulty": "Medium",
+    "question": "Create a class `Circle` with method `shrink` to reduce radius by given value but not below 0.",
+    "hint": "radius = Math.max(0, radius - value);",
+    "rules": {"class_required": true,"attributes_required": true,"method_required": true,"return_required": false},
+    "expected_function_signature": "public void shrink(double value)"
+  }
+]
+[
+  {
+    "question_no": 221,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `Inventory` to manage products with method `restock` and `sell`. Ensure thread-safe updates using synchronized methods.",
+    "hint": "synchronized methods; maintain quantity map for products;",
+    "rules": {"class_required": true,"thread_safe_required": true,"methods_required": ["restock","sell"],"return_required": true},
+    "expected_function_signature": "public synchronized void restock(String product, int qty); public synchronized boolean sell(String product, int qty)"
+  },
+  {
+    "question_no": 222,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `StudentRecord` with method `calculateGPA` supporting multiple grading schemes using Strategy pattern.",
+    "hint": "Define GradingStrategy interface; implement different grading schemes; inject into StudentRecord;",
+    "rules": {"design_pattern_required": "Strategy","method_required": true,"return_required": true},
+    "expected_function_signature": "public double calculateGPA()"
+  },
+  {
+    "question_no": 223,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `FileCompressor` using Template Method pattern to compress files. Implement concrete classes for Zip and Rar formats.",
+    "hint": "abstract class FileCompressor { final compress() { preProcess(); doCompress(); postProcess(); } abstract doCompress(); }",
+    "rules": {"design_pattern_required": "Template Method","method_required": true,"return_required": true},
+    "expected_function_signature": "abstract void doCompress()"
+  },
+  {
+    "question_no": 224,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SocialMediaPost` with subclasses `TextPost`, `ImagePost`, `VideoPost`. Implement polymorphic method `renderPost`.",
+    "hint": "Override renderPost in each subclass; display differently for each type;",
+    "rules": {"inheritance_required": true,"polymorphism_required": true,"method_required": true},
+    "expected_function_signature": "public void renderPost()"
+  },
+  {
+    "question_no": 225,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `PaymentProcessor` that supports multiple payment types. Use Factory pattern to create CreditCard, DebitCard, and UPI payments.",
+    "hint": "Factory returns different Payment object based on type; processPayment() method in each;",
+    "rules": {"design_pattern_required": "Factory","method_required": true,"return_required": true},
+    "expected_function_signature": "public Payment getPayment(String type); public void processPayment(double amount)"
+  },
+  {
+    "question_no": 226,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `QuizGame` to manage questions and scores. Implement Observer pattern for multiple players to get score updates.",
+    "hint": "QuizGame maintains list of Player observers; notifyAll after each answer;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void answerQuestion(Player p, String answer)"
+  },
+  {
+    "question_no": 227,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `TrafficLight` using State pattern to switch between Red, Yellow, Green states automatically.",
+    "hint": "Define State interface; implement RedState, YellowState, GreenState; context switches state;",
+    "rules": {"design_pattern_required": "State","method_required": true,"return_required": false},
+    "expected_function_signature": "public void changeState()"
+  },
+  {
+    "question_no": 228,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `Bank` with multiple account types. Implement Prototype pattern to clone existing accounts with same properties.",
+    "hint": "Implement Cloneable; override clone method for deep copy;",
+    "rules": {"design_pattern_required": "Prototype","method_required": true,"return_required": true},
+    "expected_function_signature": "public Object clone()"
+  },
+  {
+    "question_no": 229,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `ECommerceCart` with discounts applied in chain (seasonal, membership, coupon). Implement Chain of Responsibility pattern.",
+    "hint": "Handler interface; concrete handlers; nextHandler.handle(cart);",
+    "rules": {"design_pattern_required": "Chain of Responsibility","method_required": true,"return_required": true},
+    "expected_function_signature": "public void applyDiscounts()"
+  },
+  {
+    "question_no": 230,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `MusicPlayer` using Command pattern to execute Play, Pause, Stop commands dynamically.",
+    "hint": "Command interface; concrete commands; Invoker executes them;",
+    "rules": {"design_pattern_required": "Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeCommand(Command cmd)"
+  },
+  {
+    "question_no": 231,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `OnlineExam` with timed questions. Use Decorator pattern to add features like timer, hints, and score multipliers dynamically.",
+    "hint": "BaseExam; TimerDecorator; HintDecorator; ScoreMultiplierDecorator;",
+    "rules": {"design_pattern_required": "Decorator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void startExam()"
+  },
+  {
+    "question_no": 232,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `MovieTheater` managing seat bookings. Use Iterator pattern to traverse all available seats.",
+    "hint": "List<Seat>; implement Iterator interface to traverse seats;",
+    "rules": {"design_pattern_required": "Iterator","method_required": true,"return_required": true},
+    "expected_function_signature": "public Iterator<Seat> getSeatIterator()"
+  },
+  {
+    "question_no": 233,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `WeatherStation` that notifies multiple devices about temperature changes using Observer pattern.",
+    "hint": "WeatherStation has list of observers; notifyAll when temp changes;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void setTemperature(double temp)"
+  },
+  {
+    "question_no": 234,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `FoodDelivery` with orders and multiple delivery methods. Use Strategy pattern to select delivery dynamically.",
+    "hint": "DeliveryStrategy interface; implement BikeDelivery, CarDelivery, DroneDelivery;",
+    "rules": {"design_pattern_required": "Strategy","method_required": true,"return_required": true},
+    "expected_function_signature": "public void deliverOrder(Order order)"
+  },
+  {
+    "question_no": 235,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartLock` with open/close functionality. Use State pattern to handle Locked, Unlocked, and Alarm states.",
+    "hint": "State interface; implement LockedState, UnlockedState, AlarmState; context switches states;",
+    "rules": {"design_pattern_required": "State","method_required": true,"return_required": false},
+    "expected_function_signature": "public void changeState()"
+  },
+  {
+    "question_no": 236,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `VehicleFactory` to generate vehicles dynamically using Factory pattern. Support Bike, Car, Truck.",
+    "hint": "Factory method returns Vehicle object based on type;",
+    "rules": {"design_pattern_required": "Factory","method_required": true,"return_required": true},
+    "expected_function_signature": "public Vehicle getVehicle(String type)"
+  },
+  {
+    "question_no": 237,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `DocumentPrinter` to print documents. Use Template Method pattern to pre-process content, print, and post-process logs.",
+    "hint": "abstract class DocumentPrinter { final print() { preProcess(); doPrint(); postProcess(); } abstract doPrint(); }",
+    "rules": {"design_pattern_required": "Template Method","method_required": true,"return_required": true},
+    "expected_function_signature": "abstract void doPrint()"
+  },
+  {
+    "question_no": 238,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `Hospital` managing patients and doctors. Use Observer pattern for notifying doctors about patient updates.",
+    "hint": "Hospital maintains list of observers (doctors); notifyAll on patient update;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void updatePatient(Patient p)"
+  },
+  {
+    "question_no": 239,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `CarRental` with rental policies. Implement Chain of Responsibility to apply rules like AgeCheck, LicenseCheck, and PaymentCheck.",
+    "hint": "Handler interface; concrete handlers; chain them;",
+    "rules": {"design_pattern_required": "Chain of Responsibility","method_required": true,"return_required": false},
+    "expected_function_signature": "public boolean validateRental(Customer c)"
+  },
+  {
+    "question_no": 240,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `RestaurantOrder` using Command pattern to queue and execute orders for different tables.",
+    "hint": "Command interface; concrete commands; Invoker executes order commands;",
+    "rules": {"design_pattern_required": "Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeCommand(OrderCommand cmd)"
+  },
+  {
+    "question_no": 241,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `QuizBuilder` using Builder pattern to construct quizzes dynamically with sections, questions, and time limits.",
+    "hint": "Builder class sets sections, questions, and timer; returns Quiz object;",
+    "rules": {"design_pattern_required": "Builder","method_required": true,"return_required": true},
+    "expected_function_signature": "public Quiz build()"
+  },
+  {
+    "question_no": 242,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `GameCharacter` with abilities that can be enhanced dynamically using Decorator pattern (e.g., SpeedBoost, Shield).",
+    "hint": "BaseCharacter; AbilityDecorator; wrap enhancements dynamically;",
+    "rules": {"design_pattern_required": "Decorator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void useAbility()"
+  },
+  {
+    "question_no": 243,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartHome` that executes automation rules. Use Strategy pattern to select rules dynamically (e.g., NightMode, AwayMode).",
+    "hint": "AutomationStrategy interface; concrete strategies; inject into SmartHome;",
+    "rules": {"design_pattern_required": "Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeAutomation()"
+  },
+  {
+    "question_no": 244,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `FlightBooking` with multiple discount types. Apply Chain of Responsibility pattern to process discounts sequentially.",
+    "hint": "Handler interface; concrete discount handlers; nextHandler.handle(booking);",
+    "rules": {"design_pattern_required": "Chain of Responsibility","method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyDiscounts()"
+  },
+  {
+    "question_no": 245,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `MediaPlayer` with playback controls. Use Command pattern to execute Play, Pause, Stop dynamically.",
+    "hint": "Command interface; concrete commands; Invoker executes commands;",
+    "rules": {"design_pattern_required": "Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeCommand(Command cmd)"
+  },
+  {
+    "question_no": 246,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `BankingSystem` with accounts. Implement Prototype pattern to clone account templates.",
+    "hint": "Implement Cloneable; override clone for deep copy;",
+    "rules": {"design_pattern_required": "Prototype","method_required": true,"return_required": true},
+    "expected_function_signature": "public Object clone()"
+  },
+  {
+    "question_no": 247,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `NewsFeed` with articles. Use Observer pattern to notify users when new articles are published.",
+    "hint": "NewsFeed maintains observers; notifyAll when article added;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void publishArticle(Article a)"
+  },
+  {
+    "question_no": 248,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `CarConfigurator` using Builder pattern to assemble a car with engine, color, and accessories.",
+    "hint": "Builder class sets engine, color, accessories; returns Car object;",
+    "rules": {"design_pattern_required": "Builder","method_required": true,"return_required": true},
+    "expected_function_signature": "public Car build()"
+  },
+  {
+    "question_no": 249,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `AuctionSystem` where bids can be placed and evaluated. Use Iterator pattern to traverse all bids.",
+    "hint": "List<Bid>; implement Iterator to traverse bids;",
+    "rules": {"design_pattern_required": "Iterator","method_required": true,"return_required": true},
+    "expected_function_signature": "public Iterator<Bid> getBidIterator()"
+  },
+  {
+    "question_no": 250,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartStore` managing products. Apply multiple discounts using Chain of Responsibility and notify admins using Observer pattern.",
+    "hint": "Combine Chain of Responsibility for discounts and Observer for admin notifications;",
+    "rules": {"design_pattern_required": "Chain of Responsibility + Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void processOrder(Order order)"
+  }
+]
+[
+  {
+    "question_no": 251,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `Library` that manages books and members. Use Observer pattern to notify members when new books arrive.",
+    "hint": "Library keeps a list of observers (members); notifyAll when new book added;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void addBook(Book book)"
+  },
+  {
+    "question_no": 252,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `HotelBooking` that applies multiple discount strategies using Chain of Responsibility pattern.",
+    "hint": "Handler interface; concrete discount handlers; chain them;",
+    "rules": {"design_pattern_required": "Chain of Responsibility","method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyDiscounts(Booking b)"
+  },
+  {
+    "question_no": 253,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartThermostat` that selects temperature adjustment strategies dynamically using Strategy pattern.",
+    "hint": "TemperatureStrategy interface; implement EcoMode, ComfortMode; inject dynamically;",
+    "rules": {"design_pattern_required": "Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void adjustTemperature()"
+  },
+  {
+    "question_no": 254,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `PhotoEditor` using Template Method pattern to apply filters, resize, and save images.",
+    "hint": "abstract class PhotoEditor { final edit() { applyFilter(); resize(); save(); } abstract applyFilter(); }",
+    "rules": {"design_pattern_required": "Template Method","method_required": true,"return_required": false},
+    "expected_function_signature": "abstract void applyFilter()"
+  },
+  {
+    "question_no": 255,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `OnlineStore` to manage orders. Use Command pattern to queue actions like PlaceOrder, CancelOrder, and ReturnOrder.",
+    "hint": "Command interface; concrete commands; Invoker executes them;",
+    "rules": {"design_pattern_required": "Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeCommand(OrderCommand cmd)"
+  },
+  {
+    "question_no": 256,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `GameCharacter` with dynamic abilities using Decorator pattern (e.g., StrengthBoost, Shield, SpeedBoost).",
+    "hint": "BaseCharacter; AbilityDecorator; wrap enhancements dynamically;",
+    "rules": {"design_pattern_required": "Decorator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void useAbility()"
+  },
+  {
+    "question_no": 257,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `FlightReservation` using Builder pattern to build reservations with seat, meal, and baggage preferences.",
+    "hint": "Builder class sets seat, meal, baggage; returns Reservation object;",
+    "rules": {"design_pattern_required": "Builder","method_required": true,"return_required": true},
+    "expected_function_signature": "public Reservation build()"
+  },
+  {
+    "question_no": 258,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `BankingApp` that clones account templates using Prototype pattern.",
+    "hint": "Implement Cloneable; override clone method for deep copy;",
+    "rules": {"design_pattern_required": "Prototype","method_required": true,"return_required": true},
+    "expected_function_signature": "public Object clone()"
+  },
+  {
+    "question_no": 259,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `MusicLibrary` that iterates over songs using Iterator pattern for playlists.",
+    "hint": "List<Song>; implement Iterator interface to traverse playlist;",
+    "rules": {"design_pattern_required": "Iterator","method_required": true,"return_required": true},
+    "expected_function_signature": "public Iterator<Song> getPlaylistIterator()"
+  },
+  {
+    "question_no": 260,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartWallet` that dynamically applies transaction rules using Strategy pattern.",
+    "hint": "TransactionStrategy interface; implement CashbackStrategy, PointsStrategy;",
+    "rules": {"design_pattern_required": "Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyTransactionRules()"
+  },
+  {
+    "question_no": 261,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `CoursePlatform` where instructors are notified about student enrollments using Observer pattern.",
+    "hint": "Maintain observers list; notify instructors when a new student enrolls;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void enrollStudent(Student s)"
+  },
+  {
+    "question_no": 262,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `InsuranceSystem` applying multiple claim validation rules using Chain of Responsibility pattern.",
+    "hint": "Handler interface; concrete validation handlers; chain them;",
+    "rules": {"design_pattern_required": "Chain of Responsibility","method_required": true,"return_required": false},
+    "expected_function_signature": "public boolean validateClaim(Claim c)"
+  },
+  {
+    "question_no": 263,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `ContentManagement` using Template Method pattern to process articles: fetch, edit, and publish.",
+    "hint": "abstract class ContentManagement { final process() { fetch(); edit(); publish(); } abstract fetch(); }",
+    "rules": {"design_pattern_required": "Template Method","method_required": true,"return_required": false},
+    "expected_function_signature": "abstract void fetch()"
+  },
+  {
+    "question_no": 264,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartGarage` that handles multiple vehicle actions using Command pattern (Park, Retrieve, Charge).",
+    "hint": "Command interface; concrete commands; Invoker executes commands;",
+    "rules": {"design_pattern_required": "Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeCommand(GarageCommand cmd)"
+  },
+  {
+    "question_no": 265,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `Robot` that can acquire multiple abilities dynamically using Decorator pattern (Jump, Scan, Lift).",
+    "hint": "BaseRobot; AbilityDecorator; wrap enhancements dynamically;",
+    "rules": {"design_pattern_required": "Decorator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void useAbility()"
+  },
+  {
+    "question_no": 266,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `TravelBooking` using Builder pattern to set flight, hotel, and car rental preferences.",
+    "hint": "Builder class sets flight, hotel, car; returns Booking object;",
+    "rules": {"design_pattern_required": "Builder","method_required": true,"return_required": true},
+    "expected_function_signature": "public Booking build()"
+  },
+  {
+    "question_no": 267,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `CryptoWallet` that clones existing wallet templates using Prototype pattern.",
+    "hint": "Implement Cloneable; override clone method;",
+    "rules": {"design_pattern_required": "Prototype","method_required": true,"return_required": true},
+    "expected_function_signature": "public Object clone()"
+  },
+  {
+    "question_no": 268,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `MediaPlaylist` to traverse all media items using Iterator pattern.",
+    "hint": "List<Media>; implement Iterator interface for traversal;",
+    "rules": {"design_pattern_required": "Iterator","method_required": true,"return_required": true},
+    "expected_function_signature": "public Iterator<Media> getIterator()"
+  },
+  {
+    "question_no": 269,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartParking` that dynamically applies parking strategies using Strategy pattern.",
+    "hint": "ParkingStrategy interface; implement CompactStrategy, LargeStrategy; inject dynamically;",
+    "rules": {"design_pattern_required": "Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyStrategy()"
+  },
+  {
+    "question_no": 270,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `Warehouse` that notifies managers about stock updates using Observer pattern.",
+    "hint": "Maintain observers; notifyAll when stock changes;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateStock(Item i)"
+  }
+]
+
+
+[
+  {
+    "question_no": 271,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartHome` that manages devices using Command pattern (TurnOnLight, AdjustAC, LockDoors).",
+    "hint": "Command interface; concrete commands; Invoker executes them;",
+    "rules": {"design_pattern_required": "Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeCommand(HomeCommand cmd)"
+  },
+  {
+    "question_no": 272,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `Car` that can have multiple upgrades dynamically using Decorator pattern (Turbo, GPS, SafetyPackage).",
+    "hint": "BaseCar; UpgradeDecorator; wrap enhancements dynamically;",
+    "rules": {"design_pattern_required": "Decorator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void useFeature()"
+  },
+  {
+    "question_no": 273,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `MealOrder` using Builder pattern to add main course, dessert, and drink options.",
+    "hint": "Builder class sets main, dessert, drink; returns MealOrder object;",
+    "rules": {"design_pattern_required": "Builder","method_required": true,"return_required": true},
+    "expected_function_signature": "public MealOrder build()"
+  },
+  {
+    "question_no": 274,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `VirtualMachine` that clones configuration templates using Prototype pattern.",
+    "hint": "Implement Cloneable; override clone method for deep copy;",
+    "rules": {"design_pattern_required": "Prototype","method_required": true,"return_required": true},
+    "expected_function_signature": "public Object clone()"
+  },
+  {
+    "question_no": 275,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `ECommerceCart` that traverses all products using Iterator pattern.",
+    "hint": "List<Product>; implement Iterator interface for traversal;",
+    "rules": {"design_pattern_required": "Iterator","method_required": true,"return_required": true},
+    "expected_function_signature": "public Iterator<Product> getIterator()"
+  },
+  {
+    "question_no": 276,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartPayment` that dynamically applies payment rules using Strategy pattern (Cashback, Rewards, NoFee).",
+    "hint": "PaymentStrategy interface; implement strategies; inject dynamically;",
+    "rules": {"design_pattern_required": "Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyPaymentStrategy()"
+  },
+  {
+    "question_no": 277,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `NotificationSystem` that notifies users about events using Observer pattern.",
+    "hint": "Maintain list of observers; notify them on new event;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void notifyUsers(Event e)"
+  },
+  {
+    "question_no": 278,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `LoanProcessing` applying multiple validation checks using Chain of Responsibility pattern.",
+    "hint": "Handler interface; concrete validators; chain them;",
+    "rules": {"design_pattern_required": "Chain of Responsibility","method_required": true,"return_required": false},
+    "expected_function_signature": "public boolean validateLoan(Loan l)"
+  },
+  {
+    "question_no": 279,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `DocumentProcessor` using Template Method pattern to fetch, edit, and save documents.",
+    "hint": "abstract class DocumentProcessor { final process() { fetch(); edit(); save(); } abstract fetch(); }",
+    "rules": {"design_pattern_required": "Template Method","method_required": true,"return_required": false},
+    "expected_function_signature": "abstract void fetch()"
+  },
+  {
+    "question_no": 280,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartInventory` that notifies managers when stock levels change using Observer pattern.",
+    "hint": "Maintain observers; notify them when stock updates;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateInventory(Item i)"
+  },
+  {
+    "question_no": 281,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `HotelManagement` that queues tasks like RoomBooking, Cleaning, and Billing using Command pattern.",
+    "hint": "Command interface; concrete commands; Invoker executes them;",
+    "rules": {"design_pattern_required": "Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeCommand(HotelCommand cmd)"
+  },
+  {
+    "question_no": 282,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `GamingCharacter` that can gain dynamic skills using Decorator pattern (Stealth, Strength, Agility).",
+    "hint": "BaseCharacter; SkillDecorator; wrap skills dynamically;",
+    "rules": {"design_pattern_required": "Decorator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void useSkill()"
+  },
+  {
+    "question_no": 283,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `FoodOrder` using Builder pattern to set appetizer, main course, dessert, and beverage.",
+    "hint": "Builder class sets each; returns FoodOrder object;",
+    "rules": {"design_pattern_required": "Builder","method_required": true,"return_required": true},
+    "expected_function_signature": "public FoodOrder build()"
+  },
+  {
+    "question_no": 284,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `ServerConfig` that clones server settings using Prototype pattern.",
+    "hint": "Implement Cloneable; override clone method for deep copy;",
+    "rules": {"design_pattern_required": "Prototype","method_required": true,"return_required": true},
+    "expected_function_signature": "public Object clone()"
+  },
+  {
+    "question_no": 285,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `Playlist` that iterates over songs and videos using Iterator pattern.",
+    "hint": "List<MediaItem>; implement Iterator interface;",
+    "rules": {"design_pattern_required": "Iterator","method_required": true,"return_required": true},
+    "expected_function_signature": "public Iterator<MediaItem> getIterator()"
+  },
+  {
+    "question_no": 286,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `TransactionSystem` that applies transaction strategies dynamically using Strategy pattern.",
+    "hint": "TransactionStrategy interface; implement different strategies; inject dynamically;",
+    "rules": {"design_pattern_required": "Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyTransactionStrategy()"
+  },
+  {
+    "question_no": 287,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `ECommerceNotification` that notifies customers about order status using Observer pattern.",
+    "hint": "Maintain observer list; notify on order update;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void notifyCustomer(Order o)"
+  },
+  {
+    "question_no": 288,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `ClaimProcessing` applying multiple validation checks using Chain of Responsibility pattern.",
+    "hint": "Handler interface; concrete validation handlers; chain them;",
+    "rules": {"design_pattern_required": "Chain of Responsibility","method_required": true,"return_required": false},
+    "expected_function_signature": "public boolean validateClaim(Claim c)"
+  },
+  {
+    "question_no": 289,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `DocumentEditor` using Template Method pattern to load, edit, and save documents.",
+    "hint": "abstract class DocumentEditor { final edit() { load(); modify(); save(); } abstract load(); }",
+    "rules": {"design_pattern_required": "Template Method","method_required": true,"return_required": false},
+    "expected_function_signature": "abstract void load()"
+  },
+  {
+    "question_no": 290,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `SmartWarehouse` that dynamically updates inventory using Observer pattern.",
+    "hint": "Maintain observers; notify on stock changes;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateInventory(Item i)"
+  },
+  {
+    "question_no": 291,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `AirlineSystem` to queue tasks like CheckIn, BoardPassenger, and AssignSeat using Command pattern.",
+    "hint": "Command interface; concrete commands; Invoker executes them;",
+    "rules": {"design_pattern_required": "Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeCommand(AirlineCommand cmd)"
+  },
+  {
+    "question_no": 292,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `RobotCharacter` that can acquire dynamic abilities using Decorator pattern (Fly, Swim, Climb).",
+    "hint": "BaseRobot; AbilityDecorator; wrap dynamically;",
+    "rules": {"design_pattern_required": "Decorator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void useAbility()"
+  },
+  {
+    "question_no": 293,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `RestaurantOrder` using Builder pattern to set starter, main, dessert, and beverage.",
+    "hint": "Builder class sets all components; returns RestaurantOrder object;",
+    "rules": {"design_pattern_required": "Builder","method_required": true,"return_required": true},
+    "expected_function_signature": "public RestaurantOrder build()"
+  },
+  {
+    "question_no": 294,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `ServerTemplate` that clones server configurations using Prototype pattern.",
+    "hint": "Implement Cloneable; override clone method;",
+    "rules": {"design_pattern_required": "Prototype","method_required": true,"return_required": true},
+    "expected_function_signature": "public Object clone()"
+  },
+  {
+    "question_no": 295,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `MediaCollection` that iterates over media items using Iterator pattern.",
+    "hint": "List<Media>; implement Iterator interface;",
+    "rules": {"design_pattern_required": "Iterator","method_required": true,"return_required": true},
+    "expected_function_signature": "public Iterator<Media> getIterator()"
+  },
+  {
+    "question_no": 296,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `WalletSystem` that applies dynamic strategies for transactions using Strategy pattern.",
+    "hint": "TransactionStrategy interface; implement strategies; inject dynamically;",
+    "rules": {"design_pattern_required": "Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyStrategy()"
+  },
+  {
+    "question_no": 297,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `OrderNotification` that notifies customers about order updates using Observer pattern.",
+    "hint": "Maintain observers; notify them when order updates;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void notifyCustomer(Order o)"
+  },
+  {
+    "question_no": 298,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `InsuranceValidator` using Chain of Responsibility pattern to validate insurance claims.",
+    "hint": "Handler interface; concrete handlers; chain them;",
+    "rules": {"design_pattern_required": "Chain of Responsibility","method_required": true,"return_required": false},
+    "expected_function_signature": "public boolean validateClaim(Claim c)"
+  },
+  {
+    "question_no": 299,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `DocumentManager` using Template Method pattern to fetch, edit, and publish documents.",
+    "hint": "abstract class DocumentManager { final process() { fetch(); edit(); publish(); } abstract fetch(); }",
+    "rules": {"design_pattern_required": "Template Method","method_required": true,"return_required": false},
+    "expected_function_signature": "abstract void fetch()"
+  },
+  {
+    "question_no": 300,
+    "subject": "OOPS",
+    "difficulty": "Hard",
+    "question": "Create a class `WarehouseObserver` that updates managers dynamically when inventory changes using Observer pattern.",
+    "hint": "Maintain observers; notify them on change;",
+    "rules": {"design_pattern_required": "Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateInventory(Item i)"
+  }
+]
+
+
+
+[
+  {
+    "question_no": 301,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a class `AutonomousCar` that plans routes, detects obstacles, and makes decisions using Strategy and Observer patterns.",
+    "hint": "Combine Strategy for driving modes and Observer for obstacle detection notifications;",
+    "rules": {"design_pattern_required": "Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void drive(Route r)"
+  },
+  {
+    "question_no": 302,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `StockTradingSystem` that executes different trading strategies (BuyLowSellHigh, Arbitrage) and logs trades using Command and Strategy patterns.",
+    "hint": "Commands encapsulate trade; Strategy for trading logic; Observer for logging;",
+    "rules": {"design_pattern_required": "Command, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeTrade(TradeCommand cmd)"
+  },
+  {
+    "question_no": 303,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `HospitalManagement` system where patients, doctors, and lab tests are coordinated using Mediator pattern.",
+    "hint": "Mediator coordinates communication between Doctor, Patient, and Lab;",
+    "rules": {"design_pattern_required": "Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void notifyParticipants(Component c, String message)"
+  },
+  {
+    "question_no": 304,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `CryptoWallet` system that supports multiple cryptocurrencies with dynamic behavior using Factory and Strategy patterns.",
+    "hint": "Factory creates different CryptoWallets; Strategy defines transaction fees or conversion logic;",
+    "rules": {"design_pattern_required": "Factory, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void performTransaction(CryptoStrategy strategy)"
+  },
+  {
+    "question_no": 305,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartFactory` simulation where machines execute tasks autonomously, and new machines can be added dynamically using Prototype and Observer patterns.",
+    "hint": "Clone machines with Prototype; notify control system via Observer;",
+    "rules": {"design_pattern_required": "Prototype, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public Machine cloneMachine()"
+  },
+  {
+    "question_no": 306,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `BankingSystem` where multiple accounts have dynamic interest strategies, fraud detection alerts, and transaction logs using Strategy, Observer, and Chain of Responsibility.",
+    "hint": "Chain validates transactions; Strategy calculates interest; Observer notifies alerts;",
+    "rules": {"design_pattern_required": "Strategy, Observer, Chain of Responsibility","method_required": true,"return_required": false},
+    "expected_function_signature": "public void processTransaction(Account acc)"
+  },
+  {
+    "question_no": 307,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartHomeSimulation` that schedules devices (AC, Lights, Doors) with dynamic policies using Command, Strategy, and Observer patterns.",
+    "hint": "Command for device actions; Strategy for scheduling; Observer for alerts;",
+    "rules": {"design_pattern_required": "Command, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executePolicy(DevicePolicy policy)"
+  },
+  {
+    "question_no": 308,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `UniversityManagement` system that dynamically generates courses, assigns professors, and tracks students using Factory, Builder, and Observer patterns.",
+    "hint": "Factory for objects; Builder for course setup; Observer to track student updates;",
+    "rules": {"design_pattern_required": "Factory, Builder, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void enrollStudent(Student s)"
+  },
+  {
+    "question_no": 309,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `MultiLevelGameEngine` where players, enemies, and levels can be cloned and dynamically updated using Prototype and Observer patterns.",
+    "hint": "Prototype to clone levels and characters; Observer to update score and health dynamically;",
+    "rules": {"design_pattern_required": "Prototype, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public Object cloneLevel()"
+  },
+  {
+    "question_no": 310,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DroneFleet` management system where drones perform tasks autonomously and can be assigned behaviors dynamically using Strategy, Command, and Observer patterns.",
+    "hint": "Command for tasks; Strategy for behaviors; Observer to track status;",
+    "rules": {"design_pattern_required": "Strategy, Command, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignTask(DroneTask task)"
+  },
+  {
+    "question_no": 311,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartTrafficSystem` that controls signals and vehicle routing dynamically using Mediator and Strategy patterns.",
+    "hint": "Mediator for traffic signals; Strategy for vehicle routing policies;",
+    "rules": {"design_pattern_required": "Mediator, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void controlTraffic(Vehicle v)"
+  },
+  {
+    "question_no": 312,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DistributedChatSystem` where users can join rooms, send messages, and notifications are managed dynamically using Observer and Mediator patterns.",
+    "hint": "Mediator for rooms; Observer for notifications;",
+    "rules": {"design_pattern_required": "Mediator, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void sendMessage(User u, String msg)"
+  },
+  {
+    "question_no": 313,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicQuizSystem` that generates questions, evaluates answers, and assigns difficulty dynamically using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder builds quiz; Strategy evaluates answers; Observer tracks scores;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void evaluateAnswer(Question q, Answer a)"
+  },
+  {
+    "question_no": 314,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `HospitalEmergencySystem` that prioritizes patient treatments dynamically using Chain of Responsibility and Strategy patterns.",
+    "hint": "Chain handles triage; Strategy decides treatment;",
+    "rules": {"design_pattern_required": "Chain of Responsibility, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void handlePatient(Patient p)"
+  },
+  {
+    "question_no": 315,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartLibrary` system that dynamically manages books, borrowing, and notifications using Observer, Strategy, and Prototype patterns.",
+    "hint": "Prototype clones books; Strategy manages borrowing rules; Observer notifies users;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Prototype","method_required": true,"return_required": false},
+    "expected_function_signature": "public void borrowBook(User u, Book b)"
+  }
+]
+
+[
+  {
+    "question_no": 316,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `FlightBookingSystem` where flights, seats, and passengers are dynamically managed using Factory, Observer, and Strategy patterns.",
+    "hint": "Factory for creating flights; Observer for seat availability notifications; Strategy for pricing;",
+    "rules": {"design_pattern_required": "Factory, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void bookSeat(Passenger p, Flight f)"
+  },
+  {
+    "question_no": 317,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartCitySimulation` that dynamically manages traffic, power, and public services using Mediator, Observer, and Strategy patterns.",
+    "hint": "Mediator coordinates services; Observer tracks changes; Strategy defines policies;",
+    "rules": {"design_pattern_required": "Mediator, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateService(Service s)"
+  },
+  {
+    "question_no": 318,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicEcommercePlatform` where products, discounts, and orders are managed dynamically using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder builds orders; Strategy calculates discounts; Observer notifies stock changes;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void placeOrder(User u, Product p)"
+  },
+  {
+    "question_no": 319,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartBankATMSystem` where ATMs process withdrawals, deposits, and dynamic fraud alerts using Strategy, Observer, and Chain of Responsibility.",
+    "hint": "Strategy for withdrawal rules; Observer for alerts; Chain validates transactions;",
+    "rules": {"design_pattern_required": "Strategy, Observer, Chain of Responsibility","method_required": true,"return_required": false},
+    "expected_function_signature": "public void processTransaction(Account a, double amount)"
+  },
+  {
+    "question_no": 320,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `GameLevelEditor` where levels, enemies, and power-ups are dynamically added using Prototype and Builder patterns.",
+    "hint": "Prototype to clone levels/enemies; Builder to construct game levels dynamically;",
+    "rules": {"design_pattern_required": "Prototype, Builder","method_required": true,"return_required": false},
+    "expected_function_signature": "public Level cloneLevel(Level l)"
+  },
+  {
+    "question_no": 321,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `RealTimeChatApp` where users join chat rooms, send messages, and notifications are dynamically handled using Mediator and Observer patterns.",
+    "hint": "Mediator manages chat rooms; Observer notifies users of new messages;",
+    "rules": {"design_pattern_required": "Mediator, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void sendMessage(User u, String msg)"
+  },
+  {
+    "question_no": 322,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `CryptoExchangePlatform` where multiple crypto coins and trading strategies are dynamically applied using Strategy, Factory, and Observer patterns.",
+    "hint": "Factory for coins; Strategy for trading logic; Observer for price alerts;",
+    "rules": {"design_pattern_required": "Strategy, Factory, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeTrade(User u, CryptoCoin coin)"
+  },
+  {
+    "question_no": 323,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartInventorySystem` that automatically restocks products and alerts managers using Observer, Strategy, and Command patterns.",
+    "hint": "Observer for low stock; Strategy for restock rules; Command to execute actions;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void restockProduct(Product p)"
+  },
+  {
+    "question_no": 324,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `MultiTenantSaaSPlatform` where tenants can dynamically configure modules using Factory, Builder, and Strategy patterns.",
+    "hint": "Factory creates tenant modules; Builder configures them; Strategy manages behavior;",
+    "rules": {"design_pattern_required": "Factory, Builder, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void configureModule(Tenant t, Module m)"
+  },
+  {
+    "question_no": 325,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartParkingSystem` that dynamically assigns parking spots, detects availability, and charges users using Observer, Strategy, and Command patterns.",
+    "hint": "Observer for availability; Strategy for pricing; Command for booking;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignParking(Vehicle v)"
+  },
+  {
+    "question_no": 326,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SocialMediaPlatform` where posts, comments, and notifications are dynamically managed using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer for notifications; Strategy for post visibility; Mediator for comment flow;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void addPost(User u, String content)"
+  },
+  {
+    "question_no": 327,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartClassroomSystem` where assignments, grades, and attendance are dynamically managed using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder for assignments; Strategy for grading; Observer for attendance notifications;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void submitAssignment(Student s, Assignment a)"
+  },
+  {
+    "question_no": 328,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `RideSharingApp` where drivers and passengers are dynamically matched using Strategy, Observer, and Mediator patterns.",
+    "hint": "Strategy for matching; Observer for ride status; Mediator coordinates users;",
+    "rules": {"design_pattern_required": "Strategy, Observer, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void requestRide(User passenger)"
+  },
+  {
+    "question_no": 329,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `RealTimeAuctionSystem` where bids, items, and notifications are dynamically managed using Observer, Command, and Strategy patterns.",
+    "hint": "Observer for bids; Command for placing bid; Strategy for pricing;",
+    "rules": {"design_pattern_required": "Observer, Command, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void placeBid(User u, Item i, double amount)"
+  },
+  {
+    "question_no": 330,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartLogisticsSystem` where packages, delivery routes, and drivers are dynamically assigned using Strategy, Observer, and Mediator patterns.",
+    "hint": "Strategy for route selection; Observer for package status; Mediator for driver coordination;",
+    "rules": {"design_pattern_required": "Strategy, Observer, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignDelivery(Package p)"
+  }
+]
+
+[
+  {
+    "question_no": 331,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `CloudResourceManager` where VMs, storage, and networks are dynamically allocated using Factory, Strategy, and Observer patterns.",
+    "hint": "Factory creates resources; Strategy for allocation; Observer for usage alerts;",
+    "rules": {"design_pattern_required": "Factory, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void allocateResource(User u, Resource r)"
+  },
+  {
+    "question_no": 332,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `HospitalManagementSystem` where patients, doctors, and appointments are dynamically managed using Mediator, Observer, and Strategy patterns.",
+    "hint": "Mediator coordinates doctors and patients; Observer for notifications; Strategy for scheduling;",
+    "rules": {"design_pattern_required": "Mediator, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void scheduleAppointment(Patient p, Doctor d)"
+  },
+  {
+    "question_no": 333,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartHomeAutomation` system where devices, sensors, and user commands are dynamically managed using Command, Observer, and Strategy patterns.",
+    "hint": "Command executes user actions; Observer tracks sensor changes; Strategy defines behavior;",
+    "rules": {"design_pattern_required": "Command, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeCommand(Device d, Command c)"
+  },
+  {
+    "question_no": 334,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicLearningPlatform` where courses, modules, and users are dynamically created and managed using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder constructs courses; Observer notifies users; Strategy manages learning paths;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void enrollUser(User u, Course c)"
+  },
+  {
+    "question_no": 335,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartRetailCheckout` system where items, discounts, and carts are dynamically applied using Strategy, Observer, and Command patterns.",
+    "hint": "Strategy calculates discounts; Observer tracks cart changes; Command executes checkout;",
+    "rules": {"design_pattern_required": "Strategy, Observer, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void checkout(User u, Cart c)"
+  },
+  {
+    "question_no": 336,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `StockTradingSimulator` where stocks, portfolios, and strategies are dynamically applied using Strategy, Observer, and Factory patterns.",
+    "hint": "Factory creates stocks; Strategy applies trading logic; Observer notifies price changes;",
+    "rules": {"design_pattern_required": "Strategy, Observer, Factory","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeTrade(User u, Stock s)"
+  },
+  {
+    "question_no": 337,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartRestaurantSystem` where tables, orders, and kitchen notifications are dynamically handled using Observer, Command, and Strategy patterns.",
+    "hint": "Observer notifies kitchen; Command executes orders; Strategy for seating;",
+    "rules": {"design_pattern_required": "Observer, Command, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void placeOrder(Table t, Order o)"
+  },
+  {
+    "question_no": 338,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicLibrarySystem` where books, members, and reservations are dynamically managed using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder for book/membership creation; Strategy for borrowing rules; Observer for notifications;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void borrowBook(Member m, Book b)"
+  },
+  {
+    "question_no": 339,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartEnergyGrid` system where energy sources, consumption, and alerts are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks consumption; Strategy balances sources; Command executes actions;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void manageEnergy(Source s, double amount)"
+  },
+  {
+    "question_no": 340,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `VehicleFleetManagement` system where vehicles, routes, and maintenance alerts are dynamically managed using Strategy, Observer, and Mediator patterns.",
+    "hint": "Strategy for route optimization; Observer for maintenance; Mediator coordinates fleet;",
+    "rules": {"design_pattern_required": "Strategy, Observer, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignVehicle(Vehicle v, Route r)"
+  },
+  {
+    "question_no": 341,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartAttendanceSystem` where students, classes, and attendance alerts are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer for attendance; Strategy for marking rules; Command for notifications;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void markAttendance(Student s, Class c)"
+  },
+  {
+    "question_no": 342,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicEventManagement` system where events, attendees, and notifications are dynamically handled using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder constructs events; Observer for updates; Strategy manages schedules;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void registerAttendee(Event e, User u)"
+  },
+  {
+    "question_no": 343,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartTransportationSystem` where vehicles, passengers, and routes are dynamically managed using Mediator, Observer, and Strategy patterns.",
+    "hint": "Mediator coordinates vehicles and routes; Observer notifies passengers; Strategy optimizes trips;",
+    "rules": {"design_pattern_required": "Mediator, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignPassenger(Passenger p, Vehicle v)"
+  },
+  {
+    "question_no": 344,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicQuizPlatform` where quizzes, questions, and participants are dynamically managed using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder constructs quizzes; Strategy manages scoring; Observer notifies participants;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void submitAnswer(User u, Question q)"
+  },
+  {
+    "question_no": 345,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartLogMonitoringSystem` where logs, alerts, and user notifications are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks logs; Strategy filters alerts; Command sends notifications;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void logEvent(Event e)"
+  },
+  {
+    "question_no": 346,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicWeatherForecastSystem` where sensors, forecasts, and alerts are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer for sensor changes; Strategy for prediction; Command for alerts;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateWeather(Sensor s, Data d)"
+  },
+  {
+    "question_no": 347,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartHotelManagement` system where rooms, bookings, and services are dynamically managed using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder creates bookings; Strategy applies pricing; Observer notifies services;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void bookRoom(User u, Room r)"
+  },
+  {
+    "question_no": 348,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicNotificationSystem` where messages, channels, and subscriptions are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer for subscriptions; Strategy for message priority; Command for sending;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void sendNotification(User u, Message m)"
+  },
+  {
+    "question_no": 349,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartFitnessApp` where exercises, routines, and tracking are dynamically managed using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder creates routines; Observer tracks progress; Strategy adapts exercises;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void trackExercise(User u, Exercise e)"
+  },
+  {
+    "question_no": 350,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicPortfolioManager` where assets, risk strategies, and notifications are dynamically managed using Strategy, Observer, and Command patterns.",
+    "hint": "Strategy for risk; Observer for changes; Command executes trades;",
+    "rules": {"design_pattern_required": "Strategy, Observer, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void manageAsset(User u, Asset a)"
+  }
+]
+
+[
+  {
+    "question_no": 351,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartCityTrafficSystem` where traffic signals, vehicles, and routes are dynamically managed using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer for traffic sensors; Strategy for route optimization; Mediator coordinates signals;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void manageTraffic(Vehicle v, Route r)"
+  },
+  {
+    "question_no": 352,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicECommercePlatform` where products, users, and carts are dynamically handled using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder creates products; Strategy applies discounts; Observer tracks cart changes;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void addToCart(User u, Product p)"
+  },
+  {
+    "question_no": 353,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartBankingSystem` where accounts, transactions, and notifications are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks account changes; Strategy for transaction rules; Command executes operations;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeTransaction(Account a, Transaction t)"
+  },
+  {
+    "question_no": 354,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicWarehouseManagement` system where items, orders, and shipments are dynamically managed using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder creates orders; Observer tracks stock; Strategy optimizes shipments;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void shipItem(Order o, Item i)"
+  },
+  {
+    "question_no": 355,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartHomeSecurity` system where doors, cameras, and alerts are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks sensors; Strategy decides actions; Command executes alerts;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void triggerAlert(Sensor s, Alert a)"
+  },
+  {
+    "question_no": 356,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicLearningAnalytics` platform where students, courses, and progress reports are dynamically managed using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder creates courses; Observer tracks progress; Strategy analyzes results;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateProgress(Student s, Course c)"
+  },
+  {
+    "question_no": 357,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartHotelBooking` system where rooms, reservations, and customer preferences are dynamically managed using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder constructs reservations; Strategy applies pricing; Observer notifies housekeeping;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void bookRoom(Customer c, Room r)"
+  },
+  {
+    "question_no": 358,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicEventScheduler` system where events, attendees, and notifications are dynamically managed using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder constructs events; Strategy schedules tasks; Observer notifies attendees;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void registerAttendee(Event e, User u)"
+  },
+  {
+    "question_no": 359,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartHealthcareSystem` where patients, doctors, and medical records are dynamically managed using Mediator, Observer, and Strategy patterns.",
+    "hint": "Mediator coordinates doctors and patients; Observer tracks health updates; Strategy for treatments;",
+    "rules": {"design_pattern_required": "Mediator, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void scheduleCheckup(Patient p, Doctor d)"
+  },
+  {
+    "question_no": 360,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicJobPortal` system where jobs, companies, and applicants are dynamically managed using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder posts jobs; Observer notifies applicants; Strategy filters applications;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyJob(User u, Job j)"
+  },
+  {
+    "question_no": 361,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartInventoryManagement` system where products, warehouses, and stock alerts are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer for stock changes; Strategy manages restocking; Command triggers notifications;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void restockProduct(Product p, Warehouse w)"
+  },
+  {
+    "question_no": 362,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicRideSharing` system where drivers, riders, and routes are dynamically managed using Mediator, Strategy, and Observer patterns.",
+    "hint": "Mediator matches drivers and riders; Strategy optimizes routes; Observer tracks rides;",
+    "rules": {"design_pattern_required": "Mediator, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignRide(Rider r, Driver d)"
+  },
+  {
+    "question_no": 363,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartBankFraudDetection` system where transactions, accounts, and alerts are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors accounts; Strategy detects fraud; Command triggers alerts;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void detectFraud(Transaction t)"
+  },
+  {
+    "question_no": 364,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicRestaurantOrderSystem` where orders, tables, and kitchen notifications are dynamically managed using Command, Observer, and Strategy patterns.",
+    "hint": "Command executes orders; Observer tracks table status; Strategy optimizes kitchen workflow;",
+    "rules": {"design_pattern_required": "Command, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void processOrder(Table t, Order o)"
+  },
+  {
+    "question_no": 365,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartFleetTrackingSystem` where vehicles, drivers, and routes are dynamically managed using Observer, Mediator, and Strategy patterns.",
+    "hint": "Observer tracks vehicle location; Mediator coordinates fleet; Strategy optimizes routes;",
+    "rules": {"design_pattern_required": "Observer, Mediator, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignRoute(Vehicle v, Route r)"
+  }
+]
+
+
+[
+  {
+    "question_no": 366,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicQuizPlatform` where quizzes, questions, and participants are managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks participants; Strategy decides question flow; Command triggers scoring;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void startQuiz(Quiz q, Participant p)"
+  },
+  {
+    "question_no": 367,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartLibrarySystem` where books, members, and borrowing rules are dynamically handled using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder adds books; Observer tracks borrowing; Strategy applies late fees;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void borrowBook(Member m, Book b)"
+  },
+  {
+    "question_no": 368,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicSocialMediaPlatform` where posts, users, and notifications are managed using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer for notifications; Strategy for content ranking; Mediator for post delivery;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void postContent(User u, Post p)"
+  },
+  {
+    "question_no": 369,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartWeatherMonitoringSystem` where sensors, alerts, and forecasts are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks sensors; Strategy predicts weather; Command triggers alerts;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void generateAlert(Sensor s)"
+  },
+  {
+    "question_no": 370,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicOnlineStore` where products, orders, and customers are handled using Builder, Strategy, and Observer patterns.",
+    "hint": "Builder creates products; Strategy applies discounts; Observer tracks stock;",
+    "rules": {"design_pattern_required": "Builder, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void placeOrder(Customer c, Product p)"
+  },
+  {
+    "question_no": 371,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartParkingSystem` where slots, vehicles, and users are dynamically managed using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer tracks parking slots; Strategy optimizes allocation; Mediator manages slot assignments;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void parkVehicle(Vehicle v, Slot s)"
+  },
+  {
+    "question_no": 372,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicFlightBookingSystem` where flights, passengers, and booking rules are managed using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder adds flights; Observer tracks bookings; Strategy manages seat allocation;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void bookFlight(Passenger p, Flight f)"
+  },
+  {
+    "question_no": 373,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartGymManagementSystem` where members, trainers, and workout plans are dynamically handled using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks member progress; Strategy recommends workouts; Command triggers notifications;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignWorkout(Member m, Plan p)"
+  },
+  {
+    "question_no": 374,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicFoodDeliverySystem` where restaurants, orders, and riders are dynamically managed using Mediator, Observer, and Strategy patterns.",
+    "hint": "Mediator assigns orders to riders; Observer tracks order status; Strategy optimizes delivery routes;",
+    "rules": {"design_pattern_required": "Mediator, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void deliverOrder(Order o, Rider r)"
+  },
+  {
+    "question_no": 375,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartOnlineExamSystem` where questions, students, and scoring rules are dynamically handled using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder creates exam; Observer tracks answers; Strategy evaluates scores;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void submitAnswer(Student s, Question q)"
+  },
+  {
+    "question_no": 376,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicSupplyChainManagement` system where suppliers, shipments, and warehouses are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks shipments; Strategy optimizes supply; Command triggers restocking;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void manageShipment(Supplier sup, Warehouse w)"
+  },
+  {
+    "question_no": 377,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartChatApplication` where users, messages, and notifications are dynamically managed using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer tracks message delivery; Strategy filters spam; Mediator handles message routing;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void sendMessage(User sender, User receiver, Message m)"
+  },
+  {
+    "question_no": 378,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicCryptoTradingPlatform` where traders, coins, and transactions are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors market; Strategy decides trades; Command executes transactions;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeTrade(Trader t, Coin c, Transaction tr)"
+  },
+  {
+    "question_no": 379,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartRideHailingSystem` where passengers, drivers, and routes are dynamically handled using Mediator, Strategy, and Observer patterns.",
+    "hint": "Mediator matches drivers; Strategy calculates fares; Observer tracks rides;",
+    "rules": {"design_pattern_required": "Mediator, Strategy, Observer","method_required": true,"return_required": false},
+    "expected_function_signature": "public void hailRide(Passenger p, Driver d)"
+  },
+  {
+    "question_no": 380,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicMedicalAppointmentSystem` where patients, doctors, and schedules are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks appointments; Strategy decides schedule; Command notifies patients;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void bookAppointment(Patient p, Doctor d)"
+  }
+]
+
+
+
+[
+  {
+    "question_no": 381,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartHotelManagementSystem` where rooms, bookings, and customers are dynamically handled using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer tracks room availability; Strategy calculates pricing; Mediator manages booking process;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void bookRoom(Customer c, Room r)"
+  },
+  {
+    "question_no": 382,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicECommerceRecommendationSystem` where products, users, and recommendations are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks user activity; Strategy generates recommendations; Command triggers notifications;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void recommendProduct(User u, Product p)"
+  },
+  {
+    "question_no": 383,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartBankingSystem` where accounts, transactions, and alerts are dynamically handled using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors transactions; Strategy calculates interest; Command triggers alerts;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeTransaction(Account a, Transaction t)"
+  },
+  {
+    "question_no": 384,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicOnlineAuctionSystem` where items, bidders, and bids are dynamically managed using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer tracks bids; Strategy calculates winner; Mediator manages auction flow;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void placeBid(Bidder b, Item i, double amount)"
+  },
+  {
+    "question_no": 385,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartFleetManagementSystem` where vehicles, drivers, and routes are dynamically handled using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors vehicles; Strategy optimizes routes; Command assigns drivers;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignVehicle(Driver d, Vehicle v, Route r)"
+  },
+  {
+    "question_no": 386,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicContentStreamingPlatform` where videos, users, and recommendations are dynamically managed using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder uploads videos; Observer tracks views; Strategy generates suggestions;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void playVideo(User u, Video v)"
+  },
+  {
+    "question_no": 387,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartIoTHomeSystem` where devices, sensors, and automation rules are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors devices; Strategy automates tasks; Command triggers actions;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void executeAction(Device d, Action a)"
+  },
+  {
+    "question_no": 388,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicFoodRecipePlatform` where recipes, users, and ratings are dynamically managed using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder creates recipes; Observer tracks ratings; Strategy recommends recipes;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void rateRecipe(User u, Recipe r, int rating)"
+  },
+  {
+    "question_no": 389,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartEventManagementSystem` where events, participants, and tickets are dynamically handled using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer monitors participants; Strategy sets ticket pricing; Mediator manages event flow;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void registerParticipant(Participant p, Event e)"
+  },
+  {
+    "question_no": 390,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicGamingLeaderboard` where players, scores, and challenges are dynamically handled using Observer, Strategy, and Command patterns.",
+    "hint": "Observer updates scores; Strategy sets challenge difficulty; Command triggers level unlocks;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void updateScore(Player p, int score)"
+  },
+  {
+    "question_no": 391,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartTransportationSystem` where vehicles, routes, and passengers are dynamically handled using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer tracks vehicle status; Strategy optimizes routes; Mediator manages passenger assignments;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void assignRoute(Passenger p, Vehicle v, Route r)"
+  },
+  {
+    "question_no": 392,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicHealthcareMonitoringSystem` where patients, doctors, and alerts are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors health data; Strategy predicts risk; Command sends alerts;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void monitorPatient(Patient p, HealthData d)"
+  },
+  {
+    "question_no": 393,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartCryptoPortfolioManager` where coins, transactions, and alerts are dynamically handled using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors prices; Strategy evaluates portfolio; Command triggers buy/sell;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void managePortfolio(User u, Coin c, Transaction t)"
+  },
+  {
+    "question_no": 394,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicRecruitmentPlatform` where candidates, jobs, and applications are dynamically managed using Builder, Observer, and Strategy patterns.",
+    "hint": "Builder creates job postings; Observer tracks applications; Strategy matches candidates;",
+    "rules": {"design_pattern_required": "Builder, Observer, Strategy","method_required": true,"return_required": false},
+    "expected_function_signature": "public void applyJob(Candidate c, Job j)"
+  },
+  {
+    "question_no": 395,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartEnergyManagementSystem` where appliances, usage patterns, and alerts are dynamically managed using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors energy; Strategy optimizes usage; Command triggers alerts;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void controlAppliance(Appliance a, Action ac)"
+  },
+  {
+    "question_no": 396,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicWarehouseManagementSystem` where items, stock, and shipments are dynamically managed using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer monitors stock; Strategy optimizes inventory; Mediator manages shipment flow;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void manageStock(Item i, int quantity)"
+  },
+  {
+    "question_no": 397,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartOnlineVotingSystem` where candidates, voters, and votes are dynamically handled using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors votes; Strategy validates eligibility; Command counts votes;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void castVote(Voter v, Candidate c)"
+  },
+  {
+    "question_no": 398,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicBlockchainLedger` where blocks, transactions, and miners are dynamically handled using Observer, Strategy, and Command patterns.",
+    "hint": "Observer monitors blockchain; Strategy validates transactions; Command adds blocks;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void addBlock(Miner m, Block b)"
+  },
+  {
+    "question_no": 399,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `SmartAIChatBotPlatform` where bots, users, and conversations are dynamically managed using Observer, Strategy, and Mediator patterns.",
+    "hint": "Observer monitors chat; Strategy decides responses; Mediator routes messages;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Mediator","method_required": true,"return_required": false},
+    "expected_function_signature": "public void sendMessage(Bot b, User u, Message m)"
+  },
+  {
+    "question_no": 400,
+    "subject": "OOPS",
+    "difficulty": "Expert",
+    "question": "Create a `DynamicStockTradingSystem` where stocks, traders, and transactions are dynamically handled using Observer, Strategy, and Command patterns.",
+    "hint": "Observer tracks stock prices; Strategy decides trades; Command executes transactions;",
+    "rules": {"design_pattern_required": "Observer, Strategy, Command","method_required": true,"return_required": false},
+    "expected_function_signature": "public void tradeStock(Trader t, Stock s, Transaction tr)"
+  }
+]
+
+
+

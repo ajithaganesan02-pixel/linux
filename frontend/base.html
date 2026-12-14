@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizMaster</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .shell { display: flex; height: 100vh; width: 100vw; overflow: hidden; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 260px; flex-shrink: 0; display: flex; flex-direction: column;
+      height: 100vh; overflow: hidden;
+      background: #1e1b4b; border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .sb-brand {
+      padding: 1rem 1.2rem; font-size: 1.2rem; font-weight: 800;
+      color: #fff; border-bottom: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 8px;
+    }
+    .sb-brand span { color: #a5b4fc; }
+    .sb-label {
+      padding: 0.9rem 1.1rem 0.25rem; font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.28);
+    }
+    .sb-nav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0.3rem 0.55rem; }
+    .sb-nav::-webkit-scrollbar { width: 3px; }
+    .sb-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 99px; }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 0.65rem;
+      padding: 0.58rem 0.85rem; border-radius: 7px; cursor: pointer;
+      font-size: 0.875rem; font-weight: 500; color: rgba(255,255,255,0.52);
+      text-decoration: none; transition: background 0.15s, color 0.15s;
+      margin-bottom: 2px; border: 1px solid transparent;
+      position: relative; white-space: nowrap;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; }
+    .nav-item.active {
+      background: rgba(99,102,241,0.2); color: #fff; border-color: rgba(99,102,241,0.35);
+    }
+    .nav-item.active::before {
+      content: ''; position: absolute; left: 0; top: 18%; bottom: 18%;
+      width: 3px; background: linear-gradient(180deg, #6366f1, #7c3aed);
+      border-radius: 0 3px 3px 0;
+    }
+    .nav-icon { font-size: 0.95rem; flex-shrink: 0; }
+    .nav-badge {
+      margin-left: auto; background: linear-gradient(135deg, #6366f1, #7c3aed);
+      color: #fff; font-size: 0.54rem; font-weight: 800;
+      padding: 1px 6px; border-radius: 20px; flex-shrink: 0;
+    }
+    .nav-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.35rem 0.55rem; }
+
+    .sb-footer { flex-shrink: 0; padding: 0.8rem 1rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .sb-settings-btn {
+      display: block; width: 100%; padding: 0.58rem 1rem;
+      background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+      color: #fff; font-weight: 700; font-size: 0.875rem; border-radius: 7px;
+      text-align: center; text-decoration: none; cursor: pointer; transition: opacity 0.15s;
+    }
+    .sb-settings-btn:hover { opacity: 0.88; }
+
+    /* ── MAIN ── */
+    .main { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; min-width: 0; }
+
+    .topbar {
+      flex-shrink: 0; height: 60px; background: #ffffff;
+      border-bottom: 1px solid #e2e8f0; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.4rem; gap: 1rem;
+    }
+    .topbar-title { font-size: 1rem; font-weight: 700; color: #1e293b; }
+    .topbar-sub   { font-size: 0.7rem; color: #94a3b8; margin-top: 1px; }
+    .topbar-right { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+
+    .tb-icon-btn {
+      width: 34px; height: 34px; border-radius: 7px;
+      background: #f1f5f9; border: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.9rem; color: #64748b;
+      text-decoration: none; transition: background 0.15s, border-color 0.15s; flex-shrink: 0;
+    }
+    .tb-icon-btn:hover { background: #ede9fe; border-color: #6366f1; color: #6366f1; }
+
+    .profile-btn {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 50px;
+      padding: 0.28rem 0.85rem 0.28rem 0.28rem; cursor: pointer;
+      text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; flex-shrink: 0;
+    }
+    .profile-btn:hover { border-color: #6366f1; box-shadow: 0 2px 8px rgba(99,102,241,0.14); }
+    .profile-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.72rem; color: #fff; flex-shrink: 0;
+    }
+    .profile-name { font-size: 0.8rem; font-weight: 700; color: #1e293b; }
+    .profile-role { font-size: 0.6rem; color: #94a3b8; }
+
+    .content {
+      flex: 1; overflow-y: auto; overflow-x: hidden;
+      position: relative; background: #f8fafc;
+    }
+    .content::-webkit-scrollbar { width: 5px; }
+    .content::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 99px; }
+
+    .progress-bar {
+      position: absolute; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #6366f1, #7c3aed);
+      z-index: 10; border-radius: 0 2px 2px 0; opacity: 0; pointer-events: none;
+    }
+    .page-frame {
+      width: 100%; border: none; display: block;
+      min-height: calc(100vh - 60px); opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease; transform: translateY(6px);
+    }
+    .page-frame.loaded { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- ── SIDEBAR (only visible when logged in) ── -->
+  <aside class="sidebar">
+    <div class="sb-brand" onclick="goTo('home','/home',null)">🎓 Quiz<span>Master</span></div>
+    <nav class="sb-nav">
+      <div class="sb-label">Main</div>
+      <a class="nav-item active" data-key="home"       href="/home"              onclick="goTo('home','/home',this);return false;"><span class="nav-icon">🏠</span> Home</a>
+      <a class="nav-item"        data-key="quiz"        href="/quiz"              onclick="goTo('quiz','/quiz',this);return false;"><span class="nav-icon">📝</span> Quiz</a>
+      <a class="nav-item"        data-key="categories"  href="/categories"        onclick="goTo('categories','/categories',this);return false;"><span class="nav-icon">📚</span> Categories</a>
+      <a class="nav-item"        data-key="leaderboard" href="/leaderboard"       onclick="goTo('leaderboard','/leaderboard',this);return false;"><span class="nav-icon">🏆</span> Leaderboard</a>
+      <a class="nav-item"        data-key="profile"     href="/profile"           onclick="goTo('profile','/profile',this);return false;"><span class="nav-icon">👤</span> Profile</a>
+
+      <div class="nav-divider"></div>
+      <div class="sb-label">Technical</div>
+      <a class="nav-item" data-key="technical"      href="/technical"               onclick="goTo('technical','/technical',this);return false;"><span class="nav-icon">💻</span> Technical Hub</a>
+      <a class="nav-item" data-key="mock-interview"  href="/technical/mock-interview" onclick="goTo('mock-interview','/technical/mock-interview',this);return false;"><span class="nav-icon">🎯</span> Mock Interview</a>
+      <a class="nav-item" data-key="study-mode"     href="/technical/study"          onclick="goTo('study-mode','/technical/study',this);return false;"><span class="nav-icon">📖</span> Study Mode</a>
+      <a class="nav-item" data-key="custom-quiz"    href="/quiz/custom"              onclick="goTo('custom-quiz','/quiz/custom',this);return false;"><span class="nav-icon">🔧</span> Custom Quiz</a>
+
+      <div class="nav-divider"></div>
+      <div class="sb-label">Account</div>
+      <a class="nav-item" id="nav-admin"  style="display:none;" data-key="admin" href="/admin" onclick="goTo('admin','/admin',this);return false;"><span class="nav-icon">⚙️</span> Admin Panel<span class="nav-badge">Admin</span></a>
+      <a class="nav-item" id="nav-logout" href="/logout"><span class="nav-icon">🚪</span> Logout</a>
+      <a class="nav-item" data-key="forgot-password" href="/forgot-password" onclick="goTo('forgot-password','/forgot-password',this);return false;"><span class="nav-icon">🔑</span> Forgot Password</a>
+    </nav>
+    <div class="sb-footer">
+      <a class="sb-settings-btn" href="/profile" onclick="goTo('profile','/profile',null);return false;">⚙️ &nbsp; Settings</a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT AREA ── -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">🏠 Home</div>
+        <div class="topbar-sub"   id="topbar-sub">QuizMaster / Home</div>
+      </div>
+      <div class="topbar-right">
+        <a class="tb-icon-btn" href="/categories"  onclick="goTo('categories','/categories',null);return false;" title="Categories">🔍</a>
+        <a class="tb-icon-btn" href="/leaderboard" onclick="goTo('leaderboard','/leaderboard',null);return false;" title="Leaderboard">🏆</a>
+        <a class="tb-icon-btn" href="/quiz"         onclick="goTo('quiz','/quiz',null);return false;" title="Quiz">📝</a>
+        <a class="profile-btn" href="/profile"      onclick="goTo('profile','/profile',null);return false;">
+          <div class="profile-avatar" id="user-avatar">?</div>
+          <div>
+            <div class="profile-name" id="user-name">User</div>
+            <div class="profile-role" id="user-role">QuizMaster</div>
+          </div>
+        </a>
+      </div>
+    </header>
+    <div class="content">
+      <div class="progress-bar" id="progress-bar"></div>
+      <!-- All pages load inside this iframe — no full page reload -->
+      <iframe class="page-frame" id="page-frame" src="/home" title="Page Content" onload="onFrameLoad(this)"></iframe>
+    </div>
+  </main>
+</div>
+
+<script>
+  /* ── Route map: key → [url, topbar title, breadcrumb] ── */
+  var ROUTES = {
+    'home'           : ['/home',                    '🏠 Home',            'Home'],
+    'quiz'           : ['/quiz',                    '📝 Quiz',             'Quiz'],
+    'custom-quiz'    : ['/quiz/custom',             '🔧 Custom Quiz',      'Quiz / Custom'],
+    'categories'     : ['/categories',              '📚 Categories',       'Categories'],
+    'technical'      : ['/technical',               '💻 Technical Hub',    'Technical'],
+    'leaderboard'    : ['/leaderboard',             '🏆 Leaderboard',      'Leaderboard'],
+    'profile'        : ['/profile',                 '👤 Profile',          'Profile'],
+    'mock-interview' : ['/technical/mock-interview','🎯 Mock Interview',   'Technical / Mock Interview'],
+    'study-mode'     : ['/technical/study',         '📖 Study Mode',       'Technical / Study Mode'],
+    'admin'          : ['/admin',                   '⚙️ Admin Panel',      'Admin'],
+    'forgot-password': ['/forgot-password',         '🔑 Forgot Password',  'Forgot Password']
+  };
+
+  /* ── Progress bar ── */
+  var pbar  = document.getElementById('progress-bar'), pTimer;
+  function barStart() {
+    clearTimeout(pTimer);
+    pbar.style.transition = 'none'; pbar.style.width = '0%'; pbar.style.opacity = '1';
+    setTimeout(function() {
+      pbar.style.transition = 'width 10s cubic-bezier(.05,0,.3,1)';
+      pbar.style.width = '80%';
+    }, 20);
+  }
+  function barDone() {
+    pbar.style.transition = 'width .2s ease, opacity .3s ease .15s';
+    pbar.style.width = '100%';
+    pTimer = setTimeout(function() { pbar.style.opacity = '0'; }, 450);
+  }
+
+  /* ── Navigate to a page inside the iframe ── */
+  function goTo(key, url, linkEl) {
+    var frame  = document.getElementById('page-frame');
+    var info   = ROUTES[key];
+    var target = url || (info && info[0]) || '/home';
+
+    /* Skip if already on this page */
+    try {
+      if (new URL(frame.contentWindow.location.href).pathname === target) return;
+    } catch(e) {}
+
+    barStart();
+    frame.classList.remove('loaded');
+    frame.src = target;
+
+    if (info) {
+      document.getElementById('topbar-title').textContent = info[1];
+      document.getElementById('topbar-sub').textContent   = 'QuizMaster / ' + info[2];
+    }
+
+    /* Highlight active sidebar item */
+    document.querySelectorAll('.nav-item').forEach(function(a) { a.classList.remove('active'); });
+    if (linkEl) {
+      linkEl.classList.add('active');
+    } else {
+      var m = document.querySelector('.nav-item[data-key="' + key + '"]');
+      if (m) m.classList.add('active');
+    }
+
+    if (history.pushState) history.pushState({ key: key, url: target }, '', target);
+  }
+
+  /* ── Called every time the iframe finishes loading ── */
+  function onFrameLoad(frame) {
+    barDone();
+    frame.classList.add('loaded');
+    try {
+      var doc  = frame.contentDocument;
+      var body = doc && doc.body;
+      if (!body) return;
+
+      /* Auto-resize iframe to content height */
+      function resize() {
+        frame.style.height = Math.max(
+          body.scrollHeight, body.offsetHeight, window.innerHeight - 60
+        ) + 'px';
+      }
+      resize();
+      setTimeout(resize, 300);
+      setTimeout(resize, 1000);
+      setTimeout(resize, 2500);
+
+      /* Hide old navbar/topbar inside iframe pages (they use the shell's topbar) */
+      var nav = body.querySelector('.navbar');
+      if (nav) nav.style.display = 'none';
+      var gt  = body.querySelector('.guest-topbar');
+      if (gt)  gt.style.display  = 'none';
+
+      /* Intercept all internal links inside the iframe */
+      doc.querySelectorAll('a[href]').forEach(function(a) {
+        var href = a.getAttribute('href');
+        if (!href || href === '#' ||
+            href.indexOf('mailto:') === 0 ||
+            href.indexOf('tel:')    === 0 ||
+            href.indexOf('http://')  === 0 ||
+            href.indexOf('https://') === 0) return;
+        if (a.dataset.shellBound) return;
+        a.dataset.shellBound = '1';
+        a.addEventListener('click', function(e) {
+          e.preventDefault();
+          var u = this.getAttribute('href'), fk = null;
+          for (var k in ROUTES) { if (ROUTES[k][0] === u) { fk = k; break; } }
+          goTo(fk || '_', u, null);
+          if (!fk) {
+            var label = u.replace(/^\//, '').replace(/\//g, ' / ');
+            document.getElementById('topbar-title').textContent = '📄 ' + label;
+            document.getElementById('topbar-sub').textContent   = 'QuizMaster / ' + label;
+          }
+        });
+      });
+
+      /* Sync topbar & sidebar with the page that just loaded */
+      try {
+        var ap = frame.contentWindow.location.pathname;
+        for (var k in ROUTES) {
+          if (ROUTES[k][0] === ap || ap.indexOf(ROUTES[k][0] + '/') === 0) {
+            document.getElementById('topbar-title').textContent = ROUTES[k][1];
+            document.getElementById('topbar-sub').textContent   = 'QuizMaster / ' + ROUTES[k][2];
+            document.querySelectorAll('.nav-item').forEach(function(a) { a.classList.remove('active'); });
+            var m = document.querySelector('.nav-item[data-key="' + k + '"]');
+            if (m) m.classList.add('active');
+            break;
+          }
+        }
+      } catch(e2) {}
+
+    } catch(e) {
+      frame.style.height = (window.innerHeight - 60) + 'px';
+    }
+    loadUser();
+  }
+
+  /* ── Load logged-in user info into topbar ── */
+  function loadUser() {
+    fetch('/api/user/stats', { credentials: 'include', cache: 'no-store' })
+      .then(function(r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function(d) {
+        var u = d.user_info; if (!u) throw 0;
+        var name = u.full_name || u.username || 'User';
+        var ini  = name.split(' ').map(function(w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+        document.getElementById('user-avatar').textContent = ini;
+        document.getElementById('user-name').textContent   = name;
+        var att = (d.stats && d.stats.total_attempts) || 0;
+        var pct = (d.stats && d.stats.avg_percentage) || 0;
+        var role = '📚 Learner';
+        if      (att >= 50 || pct >= 80) role = '🏆 Champion';
+        else if (att >= 20 || pct >= 60) role = '⭐ Advanced';
+        else if (att >=  5)              role = '🎯 Practitioner';
+        document.getElementById('user-role').textContent = role;
+        var adm = document.getElementById('nav-admin');
+        if (u.is_admin && adm) adm.style.display = '';
+      })
+      .catch(function() {
+        document.getElementById('user-avatar').textContent = '👤';
+        document.getElementById('user-name').textContent   = 'User';
+        document.getElementById('user-role').textContent   = 'QuizMaster';
+      });
+  }
+
+  /* ── Browser back/forward ── */
+  window.addEventListener('popstate', function(e) {
+    if (e.state && e.state.key) goTo(e.state.key, e.state.url || null, null);
+  });
+
+  /* ── REFRESH FIX: restore the exact path user was on (never redirect to /home) ── */
+  (function init() {
+    var path = location.pathname;
+    var norm = (path === '/' || path === '') ? '/home' : path;
+    var mk   = 'home';
+    for (var k in ROUTES) {
+      if (ROUTES[k][0] === norm || norm.indexOf(ROUTES[k][0] + '/') === 0) { mk = k; break; }
+    }
+    document.querySelectorAll('.nav-item').forEach(function(a) { a.classList.remove('active'); });
+    var m = document.querySelector('.nav-item[data-key="' + mk + '"]');
+    if (m) m.classList.add('active');
+    var info = ROUTES[mk];
+    if (info) {
+      document.getElementById('topbar-title').textContent = info[1];
+      document.getElementById('topbar-sub').textContent   = 'QuizMaster / ' + info[2];
+    }
+    /* Load the actual current page into the iframe */
+    document.getElementById('page-frame').src = norm;
+    history.replaceState({ key: mk, url: norm }, '', norm);
+    loadUser();
+  })();
+</script>
+</body>
+</html>

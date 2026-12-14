@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - QuizMaster</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+</head>
+<body>
+     <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🎓 QuizMaster</h1>
+            <div class="nav-links">
+
+                <a href="/">Home</a>
+                <a href="/categories">Categories</a>
+                <a href="/admin">Admin</a>
+                <a href="/quiz">Quiz</a>
+                <a href="/technical">Technical</a>
+                <a href="/leaderboard">Leaderboard</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    </nav> 
+
+    <div class="results-wrapper">
+        <!-- Animated Background Elements -->
+        <div class="bg-decoration">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+        </div>
+
+        <!-- Main Results Container -->
+        <div class="results-container">
+            
+            <!-- Hero Section with Score -->
+            <div class="results-hero">
+                <div class="confetti-container" id="confettiContainer"></div>
+                
+                <div class="status-badge" id="statusBadge">
+                    <span class="badge-icon">🏆</span>
+                    <span class="badge-text">Excellent Performance!</span>
+                </div>
+
+                <h1 class="results-title">
+                    <span class="title-line-1">Quiz</span>
+                    <span class="title-line-2">Completed!</span>
+                </h1>
+
+                <!-- Circular Progress Score -->
+                <div class="score-showcase">
+                    <svg class="score-ring" viewBox="0 0 200 200">
+                        <defs>
+                            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea"/>
+                                <stop offset="100%" style="stop-color:#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="score-ring-bg" cx="100" cy="100" r="85"/>
+                        <circle class="score-ring-progress" id="scoreRing" cx="100" cy="100" r="85"/>
+                    </svg>
+                    <div class="score-content">
+                        <div class="score-number" id="scoreNumber">0</div>
+                        <div class="score-total">/ <span id="totalQuestions">10</span></div>
+                        <div class="score-percentage" id="scorePercentage">0%</div>
+                    </div>
+                </div>
+
+                <div class="performance-message" id="performanceMessage">
+                    <span class="message-emoji">🌟</span>
+                    <span class="message-text">Outstanding Achievement!</span>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card-1">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="timeTaken">0:00</div>
+                        <div class="stat-label">Time Taken</div>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card-2">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="correctAnswers">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card-3">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="accuracy">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card-4">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="categoryName">General</div>
+                        <div class="stat-label">Category</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Breakdown -->
+            <div class="breakdown-section">
+                <h2 class="section-title">
+                    <span class="title-icon">📝</span>
+                    Question Breakdown
+                </h2>
+                
+                <div class="questions-list" id="questionsList">
+                    <!-- Questions will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn btn-primary" onclick="location.reload()">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">Take Another Quiz</span>
+                </button>
+                
+                <a href="/leaderboard" class="action-btn btn-secondary">
+                    <span class="btn-icon">🏆</span>
+                    <span class="btn-text">View Leaderboard</span>
+                </a>
+                
+                <a href="/profile" class="action-btn btn-secondary">
+                    <span class="btn-icon">👤</span>
+                    <span class="btn-text">View Profile</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <style>
+        /* Extra styles for explanation box */
+        .explanation-box {
+            margin-top: 0.8rem;
+            padding: 0.9rem 1rem;
+            background: #ebf4ff;
+            border-left: 4px solid #4299e1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            color: #2c5282;
+        }
+        .explanation-box strong {
+            display: block;
+            margin-bottom: 0.3rem;
+            color: #2b6cb0;
+        }
+        .answer-item {
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            margin-bottom: 0.4rem;
+        }
+        .answer-item .answer-label { font-weight: 600; font-size: 0.85rem; opacity: 0.75; }
+        .answer-item .answer-value { font-weight: 500; margin-top: 0.2rem; }
+        .answer-item.user-answer.correct { background: #c6f6d5; border: 1.5px solid #48bb78; }
+        .answer-item.user-answer.incorrect { background: #fed7d7; border: 1.5px solid #fc8181; }
+        .answer-item.correct-answer { background: #c6f6d5; border: 1.5px solid #48bb78; }
+        .skipped-note { font-style: italic; color: #a0aec0; }
+    </style>
+    <script>
+        // ── Helpers ──────────────────────────────────────────────────────────
+        /**
+         * Given a question row from the API and an option letter ('A','B','C','D'),
+         * returns the full text of that option, e.g. "A. Mitochondria".
+         * Falls back to just the letter if nothing is found.
+         */
+        function getOptionText(q, letter) {
+            if (!letter) return '<span class="skipped-note">Not answered</span>';
+            const key = 'option_' + letter.toLowerCase();   // option_a / option_b …
+            const text = q[key];
+            return text ? `${letter.toUpperCase()}. ${text}` : letter.toUpperCase();
+        }
+
+        // ── Fetch real results from the API ───────────────────────────────────
+        const attemptId = window.location.pathname.split('/').filter(Boolean).pop();
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!attemptId || isNaN(attemptId)) {
+                showError('Invalid attempt ID in URL.');
+                return;
+            }
+            try {
+                const res = await fetch(`/api/results/${attemptId}`);
+                if (res.status === 401) { location.href = '/login'; return; }
+                if (!res.ok) throw new Error(`Server returned ${res.status}`);
+
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+
+                renderPage(data);
+            } catch (err) {
+                console.error('[results] fetch error:', err);
+                showError('Could not load results. ' + err.message);
+            }
+        });
+
+        // ── Main render ───────────────────────────────────────────────────────
+        function renderPage(data) {
+            const attempt = data.attempt;
+            const answers = data.answers || [];   // array of joined rows from get_results.py
+
+            const score      = attempt.score;
+            const total      = attempt.total_questions;
+            const percentage = parseFloat(attempt.percentage) || Math.round((score / total) * 100);
+            const timeTaken  = attempt.time_taken || 0;
+            const category   = attempt.category || 'General';
+
+            // ── Score display ────────────────────────────────────────────────
+            document.getElementById('totalQuestions').textContent  = total;
+            document.getElementById('correctAnswers').textContent  = score;
+            document.getElementById('accuracy').textContent        = percentage + '%';
+            document.getElementById('categoryName').textContent    = category;
+
+            const mins = Math.floor(timeTaken / 60);
+            const secs = timeTaken % 60;
+            document.getElementById('timeTaken').textContent =
+                `${mins}:${String(secs).padStart(2, '0')}`;
+
+            // ── Animated score ring ──────────────────────────────────────────
+            animateScore(score, total, percentage);
+            updatePerformanceMessage(percentage);
+            if (percentage >= 60) createConfetti(percentage);
+
+            // ── Question cards ───────────────────────────────────────────────
+            displayQuestions(answers);
+        }
+
+        function displayQuestions(answers) {
+            const container = document.getElementById('questionsList');
+            container.innerHTML = '';
+
+            if (!answers.length) {
+                container.innerHTML = '<p style="text-align:center;color:#718096;">No answer details available.</p>';
+                return;
+            }
+
+            answers.forEach((a, index) => {
+                const isCorrect    = a.is_correct;
+                const difficulty   = (a.difficulty || 'medium').toLowerCase();
+
+                // Map letters → full option text using the joined question columns
+                const userAnswerText    = getOptionText(a, a.user_answer);
+                const correctAnswerText = getOptionText(a, a.correct_answer);
+
+                const card = document.createElement('div');
+                card.className = `question-card ${isCorrect ? 'correct' : 'incorrect'}`;
+                card.style.animationDelay = `${index * 0.08}s`;
+
+                card.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Question ${index + 1}</div>
+                        <div class="question-badges">
+                            <span class="difficulty-badge ${difficulty}">${difficulty}</span>
+                            <span class="result-badge ${isCorrect ? 'correct' : 'incorrect'}">
+                                ${isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="question-text">${a.question_text || ''}</div>
+
+                    <div class="answer-comparison">
+                        <div class="answer-item user-answer ${isCorrect ? 'correct' : 'incorrect'}">
+                            <div class="answer-label">Your Answer</div>
+                            <div class="answer-value">${userAnswerText}</div>
+                        </div>
+                        ${!isCorrect ? `
+                        <div class="answer-item correct-answer">
+                            <div class="answer-label">Correct Answer</div>
+                            <div class="answer-value">${correctAnswerText}</div>
+                        </div>` : ''}
+                    </div>
+
+                    ${a.explanation ? `
+                    <div class="explanation-box">
+                        <strong>💡 Explanation</strong>
+                        ${a.explanation}
+                    </div>` : ''}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // ── Animations (unchanged logic, just moved to functions) ─────────────
+        function animateScore(score, total, percentage) {
+            const scoreNumberEl     = document.getElementById('scoreNumber');
+            const scorePercentageEl = document.getElementById('scorePercentage');
+            const scoreRing         = document.getElementById('scoreRing');
+
+            let cur = 0;
+            const si = setInterval(() => {
+                if (cur <= score) { scoreNumberEl.textContent = cur++; }
+                else clearInterval(si);
+            }, 100);
+
+            let curPct = 0;
+            const pi = setInterval(() => {
+                if (curPct <= percentage) { scorePercentageEl.textContent = curPct++ + '%'; }
+                else clearInterval(pi);
+            }, 20);
+
+            const circumference = 2 * Math.PI * 85;
+            setTimeout(() => {
+                scoreRing.style.strokeDashoffset =
+                    circumference - (percentage / 100) * circumference;
+            }, 300);
+        }
+
+        function updatePerformanceMessage(percentage) {
+            const messageEl = document.getElementById('performanceMessage');
+            const badgeEl   = document.getElementById('statusBadge');
+            let emoji, message, badgeText, badgeIcon;
+
+            if (percentage >= 90)      { emoji='🌟'; message='Outstanding Achievement!'; badgeText='Exceptional!';   badgeIcon='🏆'; }
+            else if (percentage >= 75) { emoji='🎉'; message='Excellent Performance!';   badgeText='Great Job!';     badgeIcon='⭐'; }
+            else if (percentage >= 60) { emoji='👍'; message='Good Work!';               badgeText='Well Done!';     badgeIcon='✨'; }
+            else if (percentage >= 40) { emoji='💪'; message='Keep Practicing!';          badgeText='Nice Try!';      badgeIcon='💪'; }
+            else                       { emoji='📚'; message='Keep Learning!';            badgeText='Keep Going!';    badgeIcon='📖'; }
+
+            messageEl.querySelector('.message-emoji').textContent = emoji;
+            messageEl.querySelector('.message-text').textContent  = message;
+            badgeEl.querySelector('.badge-icon').textContent      = badgeIcon;
+            badgeEl.querySelector('.badge-text').textContent      = badgeText;
+        }
+
+        function createConfetti(percentage) {
+            const container = document.getElementById('confettiContainer');
+            const colors    = ['#667eea','#764ba2','#10b981','#f59e0b','#ef4444','#3b82f6'];
+            const count     = percentage >= 90 ? 50 : 30;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.style.left                = Math.random() * 100 + '%';
+                el.style.backgroundColor     = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDelay      = Math.random() * 3 + 's';
+                el.style.animationDuration   = (Math.random() * 3 + 2) + 's';
+                container.appendChild(el);
+            }
+            setTimeout(() => { container.innerHTML = ''; }, 6000);
+        }
+
+        function showError(msg) {
+            document.getElementById('questionsList').innerHTML =
+                `<p style="text-align:center;color:#e53e3e;padding:2rem;">${msg}</p>`;
+        }
+    </script>
+</body>
+</html>

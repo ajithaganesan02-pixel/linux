@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - QuizMaster</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .password-strength {
+            margin-top: 10px;
+        }
+        
+        .strength-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+        
+        .strength-text {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+        
+        .password-requirements {
+            background: #f7fafc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 4px 0;
+            color: #666;
+        }
+        
+        .requirement.met {
+            color: #48bb78;
+        }
+        
+        .requirement-icon {
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🎓 QuizMaster</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/categories">Categories</a>
+                <a href="/leaderboard">Leaderboard</a>
+                <a href="/login">Login</a>
+            </div>
+        </div>
+    </nav> 
+
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Join QuizMaster and start your learning journey!</p>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required 
+                           minlength="3" maxlength="50" autocomplete="username"
+                           placeholder="Choose a unique username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required 
+                           autocomplete="email"
+                           placeholder="your.email@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" 
+                           maxlength="100" autocomplete="name"
+                           placeholder="Your full name (optional)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required 
+                           minlength="8" autocomplete="new-password"
+                           placeholder="Create a strong password">
+                    
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText"></div>
+                    </div>
+                    
+                    <div class="password-requirements">
+                        <strong>Password must have:</strong>
+                        <div class="requirement" id="req-length">
+                            <span class="requirement-icon">○</span>
+                            <span>At least 8 characters</span>
+                        </div>
+                        <div class="requirement" id="req-lowercase">
+                            <span class="requirement-icon">○</span>
+                            <span>One lowercase letter</span>
+                        </div>
+                        <div class="requirement" id="req-uppercase">
+                            <span class="requirement-icon">○</span>
+                            <span>One uppercase letter</span>
+                        </div>
+                        <div class="requirement" id="req-number">
+                            <span class="requirement-icon">○</span>
+                            <span>One number</span>
+                        </div>
+                        <div class="requirement" id="req-special">
+                            <span class="requirement-icon">○</span>
+                            <span>One special character (!@#$%^&*)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required 
+                           minlength="8" autocomplete="new-password"
+                           placeholder="Re-enter your password">
+                </div>
+                
+                <div id="message" class="message"></div>
+                
+                <button type="submit" class="btn btn-primary btn-full" id="registerButton">Create Account</button>
+            </form>
+            
+            <div class="auth-footer">
+                Already have an account? <a href="/login">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            checkPasswordStrength(password);
+            checkPasswordRequirements(password);
+        });
+        
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+            
+            if (password.length >= 8) strength++;
+            if (password.length >= 12) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength++;
+            
+            const percentage = (strength / 6) * 100;
+            strengthFill.style.width = percentage + '%';
+            
+            if (strength <= 2) {
+                strengthFill.style.background = '#f56565';
+                strengthText.textContent = 'Weak';
+                strengthText.style.color = '#f56565';
+            } else if (strength <= 4) {
+                strengthFill.style.background = '#ffc107';
+                strengthText.textContent = 'Medium';
+                strengthText.style.color = '#ffc107';
+            } else {
+                strengthFill.style.background = '#48bb78';
+                strengthText.textContent = 'Strong';
+                strengthText.style.color = '#48bb78';
+            }
+        }
+        
+        function checkPasswordRequirements(password) {
+            updateRequirement('req-length', password.length >= 8);
+            updateRequirement('req-lowercase', /[a-z]/.test(password));
+            updateRequirement('req-uppercase', /[A-Z]/.test(password));
+            updateRequirement('req-number', /\d/.test(password));
+            updateRequirement('req-special', /[!@#$%^&*(),.?":{}|<>]/.test(password));
+        }
+        
+        function updateRequirement(id, met) {
+            const element = document.getElementById(id);
+            const icon = element.querySelector('.requirement-icon');
+            
+            if (met) {
+                element.classList.add('met');
+                icon.textContent = '✓';
+            } else {
+                element.classList.remove('met');
+                icon.textContent = '○';
+            }
+        }
+        
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            const fullName = document.getElementById('full_name').value.trim();
+            const registerButton = document.getElementById('registerButton');
+            
+            const messageDiv = document.getElementById('message');
+            
+            // Validation
+            if (username.length < 3) {
+                showMessage('Username must be at least 3 characters long', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showMessage('Password must be at least 8 characters long', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showMessage('Passwords do not match!', 'error');
+                return;
+            }
+            
+            // Check password strength requirements
+            const hasLowercase = /[a-z]/.test(password);
+            const hasUppercase = /[A-Z]/.test(password);
+            const hasNumber = /\d/.test(password);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            
+            if (!hasLowercase || !hasUppercase || !hasNumber || !hasSpecial) {
+                showMessage('Password must meet all strength requirements', 'error');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            messageDiv.style.display = 'none';
+            registerButton.disabled = true;
+            registerButton.textContent = 'Creating Account...';
+            
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        email: email,
+                        password: password,
+                        full_name: fullName || null
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('Registration successful! Redirecting to login...', 'success');
+                    document.getElementById('registerForm').reset();
+                    
+                    // Reset password strength indicator
+                    document.getElementById('strengthFill').style.width = '0%';
+                    document.getElementById('strengthText').textContent = '';
+                    
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 2000);
+                } else {
+                    showMessage(data.error || 'Registration failed!', 'error');
+                    registerButton.disabled = false;
+                    registerButton.textContent = 'Create Account';
+                }
+            } catch (error) {
+                showMessage('An error occurred. Please try again.', 'error');
+                console.error('Registration error:', error);
+                registerButton.disabled = false;
+                registerButton.textContent = 'Create Account';
+            }
+        });
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+        }
+
+        // Real-time password match validation
+        document.getElementById('confirm_password').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                this.setCustomValidity('Passwords do not match');
+                this.style.borderColor = '#f56565';
+            } else {
+                this.setCustomValidity('');
+                this.style.borderColor = '#e2e8f0';
+            }
+        });
+
+        // Username validation (alphanumeric and underscores only)
+        document.getElementById('username').addEventListener('input', function() {
+            const value = this.value;
+            const validUsername = /^[a-zA-Z0-9_]*$/;
+            
+            if (value && !validUsername.test(value)) {
+                this.value = value.replace(/[^a-zA-Z0-9_]/g, '');
+                showMessage('Username can only contain letters, numbers, and underscores', 'error');
+                setTimeout(() => {
+                    document.getElementById('message').style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
