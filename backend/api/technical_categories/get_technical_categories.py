@@ -3,14 +3,14 @@ api/technical_categories/get_technical_categories.py
 Returns a PLAIN ARRAY so frontend can call categories.forEach() directly.
 """
 
+from core.config import get_db_connection
 from flask import Blueprint, jsonify
 from psycopg2.extras import RealDictCursor
-from core.config import get_db_connection
 
-technical_categories_bp = Blueprint('technical_categories', __name__)
+technical_categories_bp = Blueprint("technical_categories", __name__)
 
 
-@technical_categories_bp.route('/api/technical/categories')
+@technical_categories_bp.route("/api/technical/categories")
 def get_technical_categories():
     """
     Returns a plain JSON array of technical categories with question counts.
@@ -26,7 +26,7 @@ def get_technical_categories():
     """
     try:
         conn = get_db_connection()
-        cur  = conn.cursor(cursor_factory=RealDictCursor)
+        cur = conn.cursor(cursor_factory=RealDictCursor)
 
         cur.execute("""
             SELECT
@@ -50,8 +50,8 @@ def get_technical_categories():
             # Return empty array — frontend handles empty state
             return jsonify([]), 200
 
-        return jsonify(categories)   # ← plain array, not a wrapper object
+        return jsonify(categories)  # ← plain array, not a wrapper object
 
     except Exception as e:
         print(f"[get_technical_categories] Error: {e}")
-        return jsonify([]), 500      # empty array on error, never crash the UI
+        return jsonify([]), 500  # empty array on error, never crash the UI

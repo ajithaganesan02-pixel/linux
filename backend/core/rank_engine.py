@@ -5,11 +5,11 @@ def get_rank_change(old_rank, new_rank):
     Negative number = moved DOWN (rank number increased).
     """
     if old_rank is None:
-        return 'new'
+        return "new"
     if new_rank < old_rank:
-        return old_rank - new_rank   # e.g. +3 means climbed 3 spots
+        return old_rank - new_rank  # e.g. +3 means climbed 3 spots
     if new_rank > old_rank:
-        return old_rank - new_rank   # e.g. -2 means dropped 2 spots
+        return old_rank - new_rank  # e.g. -2 means dropped 2 spots
     return 0
 
 

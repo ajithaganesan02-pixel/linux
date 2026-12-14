@@ -23,34 +23,52 @@ CHECKS PERFORMED
   ✓ Sample rows preview
 """
 
+import argparse
+import sys
+
 import psycopg2
 import psycopg2.extras
-import sys
-import argparse
 
 # ── DB CONFIG — must match your app.py ────────────────────────────────────────
 DB_CONFIG = {
-    "host":     "localhost",
-    "dbname":   "quiz_db",
-    "user":     "quiz_user",
+    "host": "localhost",
+    "dbname": "quiz_db",
+    "user": "quiz_user",
     "password": "thinkpad",
-    "port":     5432,
+    "port": 5432,
 }
 
 # ── Colour helpers (works on Linux/Mac terminal) ──────────────────────────────
-GREEN  = "\033[92m"
-RED    = "\033[91m"
+GREEN = "\033[92m"
+RED = "\033[91m"
 YELLOW = "\033[93m"
-CYAN   = "\033[96m"
-BOLD   = "\033[1m"
-RESET  = "\033[0m"
+CYAN = "\033[96m"
+BOLD = "\033[1m"
+RESET = "\033[0m"
 
-def ok(msg):    print(f"  {GREEN}✓ PASS{RESET}  {msg}")
-def fail(msg):  print(f"  {RED}✗ FAIL{RESET}  {msg}")
-def info(msg):  print(f"  {CYAN}ℹ INFO{RESET}  {msg}")
-def warn(msg):  print(f"  {YELLOW}⚠ WARN{RESET}  {msg}")
-def header(msg):print(f"\n{BOLD}{CYAN}{msg}{RESET}")
-def divider():  print("─" * 60)
+
+def ok(msg):
+    print(f"  {GREEN}✓ PASS{RESET}  {msg}")
+
+
+def fail(msg):
+    print(f"  {RED}✗ FAIL{RESET}  {msg}")
+
+
+def info(msg):
+    print(f"  {CYAN}ℹ INFO{RESET}  {msg}")
+
+
+def warn(msg):
+    print(f"  {YELLOW}⚠ WARN{RESET}  {msg}")
+
+
+def header(msg):
+    print(f"\n{BOLD}{CYAN}{msg}{RESET}")
+
+
+def divider():
+    print("─" * 60)
 
 
 def get_connection():
@@ -59,13 +77,14 @@ def get_connection():
         return conn
     except psycopg2.OperationalError as e:
         print(f"\n{RED}✗ Cannot connect to database:{RESET}\n  {e}")
-        print(f"\n  Check your DB_CONFIG settings in this script.")
+        print("\n  Check your DB_CONFIG settings in this script.")
         sys.exit(1)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CHECK 1 — MCQ questions table
 # ─────────────────────────────────────────────────────────────────────────────
+
 
 def verify_mcq_table(cur, sample_count: int):
     header("═" * 60)
@@ -91,7 +110,7 @@ def verify_mcq_table(cur, sample_count: int):
     else:
         fail("Table 'questions' does NOT exist — run quiz_db.sql first!")
         failed += 1
-        return passed, failed   # no point continuing if table missing
+        return passed, failed  # no point continuing if table missing
 
     # ── 2. Total row count ────────────────────────────────────────────────────
     divider()
@@ -148,9 +167,17 @@ def verify_mcq_table(cur, sample_count: int):
     # ── 5. NULL check on required fields ─────────────────────────────────────
     divider()
     print(f"{BOLD}[5] NULL values in required fields{RESET}")
-    required_fields = ['category', 'difficulty', 'question_text',
-                       'option_a', 'option_b', 'option_c', 'option_d',
-                       'correct_answer', 'explanation']
+    required_fields = [
+        "category",
+        "difficulty",
+        "question_text",
+        "option_a",
+        "option_b",
+        "option_c",
+        "option_d",
+        "correct_answer",
+        "explanation",
+    ]
     null_issues = []
     for field in required_fields:
         cur.execute(f"""
@@ -195,7 +222,7 @@ def verify_mcq_table(cur, sample_count: int):
         WHERE category = 'OOPS'
     """)
     answers = [row[0] for row in cur.fetchall()]
-    invalid_ans = [a for a in answers if a not in ('A', 'B', 'C', 'D')]
+    invalid_ans = [a for a in answers if a not in ("A", "B", "C", "D")]
     if not invalid_ans:
         ok(f"All correct_answer values are valid: {sorted(answers)}")
         passed += 1
@@ -207,7 +234,7 @@ def verify_mcq_table(cur, sample_count: int):
     divider()
     print(f"{BOLD}[8] Sample rows preview ({sample_count} rows){RESET}")
     cur.execute(f"""
-        SELECT question_id, category, difficulty, 
+        SELECT question_id, category, difficulty,
                LEFT(question_text, 60) AS question_preview,
                correct_answer
         FROM questions
@@ -217,12 +244,14 @@ def verify_mcq_table(cur, sample_count: int):
     """)
     samples = cur.fetchall()
     if samples:
-        print(f"\n  {'ID':<6} {'Category':<8} {'Difficulty':<10} {'Question (preview)':<62} {'Ans'}")
-        print(f"  {'─'*6} {'─'*8} {'─'*10} {'─'*62} {'─'*3}")
+        print(
+            f"\n  {'ID':<6} {'Category':<8} {'Difficulty':<10} {'Question (preview)':<62} {'Ans'}"
+        )
+        print(f"  {'─' * 6} {'─' * 8} {'─' * 10} {'─' * 62} {'─' * 3}")
         for row in samples:
             qid, cat, diff, preview, ans = row
-            print(f"  {str(qid):<6} {str(cat):<8} {str(diff):<10} {str(preview)+'...':<62} {ans}")
-        ok(f"Sample rows retrieved successfully")
+            print(f"  {str(qid):<6} {str(cat):<8} {str(diff):<10} {str(preview) + '...':<62} {ans}")
+        ok("Sample rows retrieved successfully")
         passed += 1
     else:
         fail("Could not retrieve sample rows")
@@ -234,6 +263,7 @@ def verify_mcq_table(cur, sample_count: int):
 # ─────────────────────────────────────────────────────────────────────────────
 # CHECK 2 — oops_java_questions table
 # ─────────────────────────────────────────────────────────────────────────────
+
 
 def verify_java_table(cur, sample_count: int):
     header("═" * 60)
@@ -314,7 +344,7 @@ def verify_java_table(cur, sample_count: int):
     # ── 5. NULL check on required fields ─────────────────────────────────────
     divider()
     print(f"{BOLD}[5] NULL values in required fields{RESET}")
-    required_fields = ['question_no', 'subject', 'difficulty', 'question_text']
+    required_fields = ["question_no", "subject", "difficulty", "question_text"]
     null_issues = []
     for field in required_fields:
         cur.execute(f"""
@@ -365,7 +395,7 @@ def verify_java_table(cur, sample_count: int):
     else:
         gaps = expected_range - count
         warn(f"Found {gaps} gap(s) in question_no sequence (this may be intentional)")
-        passed += 1   # warn only — gaps are allowed
+        passed += 1  # warn only — gaps are allowed
 
     # ── 8. JSONB rules field check ────────────────────────────────────────────
     divider()
@@ -378,11 +408,11 @@ def verify_java_table(cur, sample_count: int):
     cur.execute("SELECT COUNT(*) FROM oops_java_questions WHERE rules != '{}'")
     has_rules = cur.fetchone()[0]
     if null_rules == 0:
-        ok(f"All rows have rules field populated")
+        ok("All rows have rules field populated")
         passed += 1
     else:
         warn(f"{null_rules} rows have NULL rules (should default to {{}})")
-        passed += 1   # warn only
+        passed += 1  # warn only
 
     info(f"  {has_rules} questions have non-empty rules")
 
@@ -399,12 +429,16 @@ def verify_java_table(cur, sample_count: int):
     """)
     samples = cur.fetchall()
     if samples:
-        print(f"\n  {'No':<5} {'Difficulty':<10} {'Subject':<8} {'Question (preview)':<57} {'Signature'}")
-        print(f"  {'─'*5} {'─'*10} {'─'*8} {'─'*57} {'─'*35}")
+        print(
+            f"\n  {'No':<5} {'Difficulty':<10} {'Subject':<8} {'Question (preview)':<57} {'Signature'}"
+        )
+        print(f"  {'─' * 5} {'─' * 10} {'─' * 8} {'─' * 57} {'─' * 35}")
         for row in samples:
             qno, diff, subj, preview, sig = row
             sig = sig or "—"
-            print(f"  {str(qno):<5} {str(diff):<10} {str(subj):<8} {str(preview)+'...':<57} {sig}")
+            print(
+                f"  {str(qno):<5} {str(diff):<10} {str(subj):<8} {str(preview) + '...':<57} {sig}"
+            )
         ok("Sample rows retrieved successfully")
         passed += 1
     else:
@@ -418,31 +452,38 @@ def verify_java_table(cur, sample_count: int):
 # Final summary
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def print_final_summary(mcq_passed, mcq_failed, java_passed, java_failed):
     total_passed = mcq_passed + java_passed
     total_failed = mcq_failed + java_failed
 
-    print(f"\n{'═'*60}")
+    print(f"\n{'═' * 60}")
     print(f"{BOLD}  FINAL VERIFICATION SUMMARY{RESET}")
-    print(f"{'═'*60}")
+    print(f"{'═' * 60}")
     print(f"\n  {'Table':<30} {'Passed':<10} {'Failed'}")
-    print(f"  {'─'*30} {'─'*10} {'─'*6}")
-    print(f"  {'questions (MCQ)':<30} {GREEN}{mcq_passed:<10}{RESET} {RED if mcq_failed else GREEN}{mcq_failed}{RESET}")
-    print(f"  {'oops_java_questions (Java)':<30} {GREEN}{java_passed:<10}{RESET} {RED if java_failed else GREEN}{java_failed}{RESET}")
-    print(f"  {'─'*30} {'─'*10} {'─'*6}")
-    print(f"  {'TOTAL':<30} {GREEN}{total_passed:<10}{RESET} {RED if total_failed else GREEN}{total_failed}{RESET}")
+    print(f"  {'─' * 30} {'─' * 10} {'─' * 6}")
+    print(
+        f"  {'questions (MCQ)':<30} {GREEN}{mcq_passed:<10}{RESET} {RED if mcq_failed else GREEN}{mcq_failed}{RESET}"
+    )
+    print(
+        f"  {'oops_java_questions (Java)':<30} {GREEN}{java_passed:<10}{RESET} {RED if java_failed else GREEN}{java_failed}{RESET}"
+    )
+    print(f"  {'─' * 30} {'─' * 10} {'─' * 6}")
+    print(
+        f"  {'TOTAL':<30} {GREEN}{total_passed:<10}{RESET} {RED if total_failed else GREEN}{total_failed}{RESET}"
+    )
 
     print()
     if total_failed == 0:
         print(f"  {GREEN}{BOLD}✓ ALL CHECKS PASSED — Questions inserted correctly!{RESET}")
     else:
         print(f"  {RED}{BOLD}✗ {total_failed} CHECK(S) FAILED — See details above.{RESET}")
-        print(f"\n  Suggested fixes:")
-        print(f"    • Run quiz_db.sql         → if 'questions' table missing")
-        print(f"    • Run oops_java_table.sql  → if 'oops_java_questions' table missing")
-        print(f"    • Run insert_oops_mcq.py   → if MCQ questions missing")
-        print(f"    • Run import_oops_java.py  → if Java questions missing")
-    print(f"\n{'═'*60}\n")
+        print("\n  Suggested fixes:")
+        print("    • Run quiz_db.sql         → if 'questions' table missing")
+        print("    • Run oops_java_table.sql  → if 'oops_java_questions' table missing")
+        print("    • Run insert_oops_mcq.py   → if MCQ questions missing")
+        print("    • Run import_oops_java.py  → if Java questions missing")
+    print(f"\n{'═' * 60}\n")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -454,17 +495,21 @@ if __name__ == "__main__":
         description="Verify questions were inserted correctly into both tables"
     )
     parser.add_argument(
-        "--table", choices=["mcq", "java", "both"], default="both",
-        help="Which table to verify (default: both)"
+        "--table",
+        choices=["mcq", "java", "both"],
+        default="both",
+        help="Which table to verify (default: both)",
     )
     parser.add_argument(
-        "--sample", type=int, default=3,
-        help="Number of sample rows to preview per table (default: 3)"
+        "--sample",
+        type=int,
+        default=3,
+        help="Number of sample rows to preview per table (default: 3)",
     )
     args = parser.parse_args()
 
     conn = get_connection()
-    cur  = conn.cursor()
+    cur = conn.cursor()
 
     mcq_passed = mcq_failed = 0
     java_passed = java_failed = 0

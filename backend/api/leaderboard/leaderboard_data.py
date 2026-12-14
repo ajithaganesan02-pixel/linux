@@ -419,8 +419,8 @@
 # #         socketio.emit('leaderboard_update', {'top_users': top_10}, broadcast=True)
 # #     except Exception:
 # #         pass
-    
-    
+
+
 # #     # api/leaderboard/leaderboard_data.py
 
 # # from cache.leaderboard_cache import get_leaderboard, get_last_updated
@@ -573,7 +573,6 @@
 #         except Exception:
 #             pass
 #         return {}
-
 
 
 # # from flask import Blueprint, request, jsonify
@@ -997,8 +996,8 @@
 #         socketio.emit('leaderboard_update', {'top_users': top_10}, broadcast=True)
 #     except Exception:
 #         pass
-    
-    
+
+
 #     # api/leaderboard/leaderboard_data.py
 
 # from cache.leaderboard_cache import get_leaderboard, get_last_updated
@@ -1018,27 +1017,22 @@
 #     return jsonify({'changed': True, 'data': data, 'timestamp': last_updated})
 
 
+import traceback
+
+from cache.leaderboard_cache import get_last_updated, get_leaderboard, invalidate_leaderboard
+from core.badge_engine import check_badges
+from core.rank_engine import get_rank_change, update_rank
+from core.xp_calculator import calculate_xp
 from flask import Blueprint, jsonify, request, session
 from psycopg2.extras import RealDictCursor
-import traceback
-import time
 
-from cache.leaderboard_cache import (
-    get_leaderboard,
-    invalidate_leaderboard,
-    get_last_updated
-)
-from core.xp_calculator import calculate_xp
-from core.rank_engine import update_rank, get_rank_change
-from core.badge_engine import check_badges
-from core.config import get_db_connection
-
-leaderboard_bp = Blueprint('leaderboard', __name__)
+leaderboard_bp = Blueprint("leaderboard", __name__)
 
 
 # ── Polling endpoint ──────────────────────────────────────────────────────────
 
-@leaderboard_bp.route('/api/leaderboard')
+
+@leaderboard_bp.route("/api/leaderboard")
 def get_leaderboard_data():
     """
     Leaderboard endpoint — supports period/category filters AND polling.
@@ -1047,30 +1041,26 @@ def get_leaderboard_data():
       category = all | <name>            (default: all)
       since    = <unix timestamp float>  (skip payload if unchanged)
     """
-    user_id  = session.get('user_id')
-    since    = request.args.get('since',    0,     type=float)
-    period   = request.args.get('period',   'all')
-    category = request.args.get('category', 'all')
+    user_id = session.get("user_id")
+    since = request.args.get("since", 0, type=float)
+    period = request.args.get("period", "all")
+    category = request.args.get("category", "all")
 
-    if period not in ('all', 'weekly', 'monthly'):
-        period = 'all'
+    if period not in ("all", "weekly", "monthly"):
+        period = "all"
 
     last_updated = get_last_updated()
 
     if since and last_updated > 0 and last_updated <= since:
-        return jsonify({'changed': False, 'timestamp': last_updated})
+        return jsonify({"changed": False, "timestamp": last_updated})
 
     data = get_leaderboard(user_id, period=period, category=category)
 
-    return jsonify({
-        'changed':   True,
-        'timestamp': get_last_updated(),
-        **data
-    })
-
+    return jsonify({"changed": True, "timestamp": get_last_updated(), **data})
 
 
 # ── Called from submit_quiz after saving answers ──────────────────────────────
+
 
 def award_xp_after_quiz(conn, user_id, attempt_id, score, total_questions, time_taken):
     """
@@ -1083,38 +1073,41 @@ def award_xp_after_quiz(conn, user_id, attempt_id, score, total_questions, time_
         cur = conn.cursor(cursor_factory=RealDictCursor)
 
         # ── 1. Build detailed_results from saved user_answers ─────────────────
-        cur.execute("""
+        cur.execute(
+            """
             SELECT ua.is_correct, COALESCE(q.difficulty, 'medium') AS difficulty
             FROM user_answers ua
             JOIN questions q ON ua.question_id = q.question_id
             WHERE ua.attempt_id = %s
-        """, (attempt_id,))
+        """,
+            (attempt_id,),
+        )
         rows = cur.fetchall()
         detailed_results = [
-            {'is_correct': r['is_correct'], 'difficulty': r['difficulty']}
-            for r in rows
+            {"is_correct": r["is_correct"], "difficulty": r["difficulty"]} for r in rows
         ]
 
-        xp_earned  = calculate_xp(score, total_questions, time_taken, detailed_results)
+        xp_earned = calculate_xp(score, total_questions, time_taken, detailed_results)
         percentage = round((score / total_questions) * 100, 1) if total_questions else 0
-        old_rank   = None
+        old_rank = None
 
         # ── 2. Try user_stats table first (new schema) ────────────────────────
         use_user_stats = False
         try:
             cur.execute(
                 "SELECT rank_position, current_streak FROM user_stats WHERE user_id = %s",
-                (user_id,)
+                (user_id,),
             )
-            old_row  = cur.fetchone()
-            old_rank = old_row['rank_position'] if old_row else None
+            old_row = cur.fetchone()
+            old_rank = old_row["rank_position"] if old_row else None
             use_user_stats = True
         except Exception:
-            conn.rollback()   # psycopg2 aborts txn on error — must rollback
+            conn.rollback()  # psycopg2 aborts txn on error — must rollback
 
         if use_user_stats:
             try:
-                cur.execute("""
+                cur.execute(
+                    """
                     INSERT INTO user_stats (user_id, total_xp, current_streak, last_quiz_date)
                     VALUES (
                         %s, %s,
@@ -1129,29 +1122,33 @@ def award_xp_after_quiz(conn, user_id, attempt_id, score, total_questions, time_
                         total_xp       = user_stats.total_xp + EXCLUDED.total_xp,
                         current_streak = EXCLUDED.current_streak,
                         last_quiz_date = EXCLUDED.last_quiz_date
-                """, (user_id, xp_earned, user_id, user_id))
+                """,
+                    (user_id, xp_earned, user_id, user_id),
+                )
 
                 update_rank(cur, user_id)
 
                 cur.execute(
                     "SELECT rank_position, total_xp, current_streak FROM user_stats WHERE user_id = %s",
-                    (user_id,)
+                    (user_id,),
                 )
-                new_row  = cur.fetchone()
-                new_rank = new_row['rank_position'] if new_row else None
+                new_row = cur.fetchone()
+                new_rank = new_row["rank_position"] if new_row else None
 
-                check_badges(cur, user_id, score, percentage,
-                             tuple(new_row.values()) if new_row else ())
+                check_badges(
+                    cur, user_id, score, percentage, tuple(new_row.values()) if new_row else ()
+                )
             except Exception:
                 conn.rollback()
-                use_user_stats = False   # fall through to users table
+                use_user_stats = False  # fall through to users table
 
         if not use_user_stats:
             # ── 3. Fallback: update users table directly ──────────────────────
             # leaderboard_cache.py already reads total_xp / current_streak /
             # badge from the users table via COALESCE, so this is sufficient.
             try:
-                cur.execute("""
+                cur.execute(
+                    """
                     UPDATE users
                     SET total_xp = COALESCE(total_xp, 0) + %s,
                         current_streak = CASE
@@ -1161,23 +1158,28 @@ def award_xp_after_quiz(conn, user_id, attempt_id, score, total_questions, time_
                         END,
                         last_quiz_date = CURRENT_DATE
                     WHERE user_id = %s
-                """, (xp_earned, user_id))
+                """,
+                    (xp_earned, user_id),
+                )
 
                 # Derive badge from new total_xp
                 cur.execute("SELECT total_xp FROM users WHERE user_id = %s", (user_id,))
-                row      = cur.fetchone()
-                total_xp = row['total_xp'] if row else 0
-                if   total_xp >= 10000: badge = 'legend'
-                elif total_xp >= 5000:  badge = 'platinum'
-                elif total_xp >= 2000:  badge = 'gold'
-                elif total_xp >= 500:   badge = 'silver'
-                elif total_xp >= 100:   badge = 'bronze'
-                else:                   badge = 'newcomer'
+                row = cur.fetchone()
+                total_xp = row["total_xp"] if row else 0
+                if total_xp >= 10000:
+                    badge = "legend"
+                elif total_xp >= 5000:
+                    badge = "platinum"
+                elif total_xp >= 2000:
+                    badge = "gold"
+                elif total_xp >= 500:
+                    badge = "silver"
+                elif total_xp >= 100:
+                    badge = "bronze"
+                else:
+                    badge = "newcomer"
 
-                cur.execute(
-                    "UPDATE users SET badge = %s WHERE user_id = %s",
-                    (badge, user_id)
-                )
+                cur.execute("UPDATE users SET badge = %s WHERE user_id = %s", (badge, user_id))
             except Exception as inner_e:
                 print(f"[award_xp_after_quiz] users fallback also failed: {inner_e}")
                 conn.rollback()
@@ -1192,9 +1194,9 @@ def award_xp_after_quiz(conn, user_id, attempt_id, score, total_questions, time_
         invalidate_leaderboard()
 
         return {
-            'xp_earned':   xp_earned,
-            'new_rank':    new_rank,
-            'rank_change': get_rank_change(old_rank, new_rank)
+            "xp_earned": xp_earned,
+            "new_rank": new_rank,
+            "rank_change": get_rank_change(old_rank, new_rank),
         }
 
     except Exception as e:

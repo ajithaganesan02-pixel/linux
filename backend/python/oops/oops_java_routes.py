@@ -25,24 +25,26 @@ ENDPOINTS
     POST /api/oops-java/quiz/submit          → grade a submitted quiz
 """
 
-from flask import Blueprint, jsonify, request, session
-import psycopg2
-from psycopg2.extras import RealDictCursor
 import json
 import traceback
 
+import psycopg2
+from flask import Blueprint, jsonify, request, session
+from psycopg2.extras import RealDictCursor
+
 # ── Blueprint (remove this block if pasting directly into app.py and use
 #    your existing `app` object + `get_db_connection()` directly) ──────────
-oops_java_bp = Blueprint('oops_java', __name__)
+oops_java_bp = Blueprint("oops_java", __name__)
 
 # Re-use the same DB config and helper already in app.py.
 # If pasting inline, delete the next block entirely.
 DB_CONFIG = {
-    'host':     'localhost',
-    'database': 'quiz_db',
-    'user':     'quiz_user',
-    'password': 'thinkpad',
+    "host": "localhost",
+    "database": "quiz_db",
+    "user": "quiz_user",
+    "password": "thinkpad",
 }
+
 
 def get_db_connection():
     """Mirrors the function already in app.py."""
@@ -55,6 +57,7 @@ def get_db_connection():
 # not raw strings.
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def serialise_question(row: dict) -> dict:
     """
     Convert a database row into a clean JSON-safe dict.
@@ -63,10 +66,10 @@ def serialise_question(row: dict) -> dict:
     """
     q = dict(row)
     # JSONB comes back as a dict from psycopg2 automatically
-    if isinstance(q.get('rules'), str):
-        q['rules'] = json.loads(q['rules'])
-    if q.get('created_at'):
-        q['created_at'] = q['created_at'].isoformat()
+    if isinstance(q.get("rules"), str):
+        q["rules"] = json.loads(q["rules"])
+    if q.get("created_at"):
+        q["created_at"] = q["created_at"].isoformat()
     return q
 
 
@@ -80,72 +83,75 @@ def serialise_question(row: dict) -> dict:
 #   per_page    rows per page, max 100           (default: 20)
 # ─────────────────────────────────────────────────────────────────────────────
 
-@oops_java_bp.route('/api/oops-java/questions', methods=['GET'])
+
+@oops_java_bp.route("/api/oops-java/questions", methods=["GET"])
 def get_oops_java_questions():
     """
     Paginated question list.
     Example: GET /api/oops-java/questions?difficulty=Easy&page=1&per_page=10
     """
-    difficulty = request.args.get('difficulty')      # optional filter
-    page       = max(int(request.args.get('page', 1)), 1)
-    per_page   = min(int(request.args.get('per_page', 20)), 100)
-    offset     = (page - 1) * per_page
+    difficulty = request.args.get("difficulty")  # optional filter
+    page = max(int(request.args.get("page", 1)), 1)
+    per_page = min(int(request.args.get("per_page", 20)), 100)
+    offset = (page - 1) * per_page
 
-    valid_difficulties = ('Easy', 'Medium', 'Hard', 'Expert')
+    valid_difficulties = ("Easy", "Medium", "Hard", "Expert")
     if difficulty and difficulty not in valid_difficulties:
-        return jsonify({'error': f"Invalid difficulty. Choose from: {valid_difficulties}"}), 400
+        return jsonify({"error": f"Invalid difficulty. Choose from: {valid_difficulties}"}), 400
 
     try:
         conn = get_db_connection()
-        cur  = conn.cursor(cursor_factory=RealDictCursor)
+        cur = conn.cursor(cursor_factory=RealDictCursor)
 
         # Build query conditionally to avoid SQL injection via string formatting
         if difficulty:
             # Count total rows for pagination metadata
             cur.execute(
-                'SELECT COUNT(*) AS total FROM oops_java_questions WHERE difficulty = %s',
-                (difficulty,)
+                "SELECT COUNT(*) AS total FROM oops_java_questions WHERE difficulty = %s",
+                (difficulty,),
             )
-            total = cur.fetchone()['total']
+            total = cur.fetchone()["total"]
 
             cur.execute(
-                '''SELECT id, question_no, subject, difficulty,
+                """SELECT id, question_no, subject, difficulty,
                           question_text, hint, rules, expected_function_signature
                    FROM   oops_java_questions
                    WHERE  difficulty = %s
                    ORDER  BY question_no
-                   LIMIT  %s OFFSET %s''',
-                (difficulty, per_page, offset)
+                   LIMIT  %s OFFSET %s""",
+                (difficulty, per_page, offset),
             )
         else:
-            cur.execute('SELECT COUNT(*) AS total FROM oops_java_questions')
-            total = cur.fetchone()['total']
+            cur.execute("SELECT COUNT(*) AS total FROM oops_java_questions")
+            total = cur.fetchone()["total"]
 
             cur.execute(
-                '''SELECT id, question_no, subject, difficulty,
+                """SELECT id, question_no, subject, difficulty,
                           question_text, hint, rules, expected_function_signature
                    FROM   oops_java_questions
                    ORDER  BY question_no
-                   LIMIT  %s OFFSET %s''',
-                (per_page, offset)
+                   LIMIT  %s OFFSET %s""",
+                (per_page, offset),
             )
 
         questions = [serialise_question(r) for r in cur.fetchall()]
         cur.close()
         conn.close()
 
-        return jsonify({
-            'success':    True,
-            'questions':  questions,
-            'total':      total,
-            'page':       page,
-            'per_page':   per_page,
-            'total_pages': (total + per_page - 1) // per_page,
-        })
+        return jsonify(
+            {
+                "success": True,
+                "questions": questions,
+                "total": total,
+                "page": page,
+                "per_page": per_page,
+                "total_pages": (total + per_page - 1) // per_page,
+            }
+        )
 
     except Exception as e:
         traceback.print_exc()
-        return jsonify({'success': False, 'error': str(e)}), 500
+        return jsonify({"success": False, "error": str(e)}), 500
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -159,7 +165,8 @@ def get_oops_java_questions():
 #   count       number of questions to return   (default: 10, max: 50)
 # ─────────────────────────────────────────────────────────────────────────────
 
-@oops_java_bp.route('/api/oops-java/questions/random', methods=['GET'])
+
+@oops_java_bp.route("/api/oops-java/questions/random", methods=["GET"])
 def get_random_oops_java_questions():
     """
     Returns `count` random questions, optionally filtered by difficulty.
@@ -167,37 +174,37 @@ def get_random_oops_java_questions():
 
     Example: GET /api/oops-java/questions/random?difficulty=Medium&count=5
     """
-    difficulty = request.args.get('difficulty')
-    count      = min(int(request.args.get('count', 10)), 50)   # cap at 50
+    difficulty = request.args.get("difficulty")
+    count = min(int(request.args.get("count", 10)), 50)  # cap at 50
 
-    valid_difficulties = ('Easy', 'Medium', 'Hard', 'Expert')
+    valid_difficulties = ("Easy", "Medium", "Hard", "Expert")
     if difficulty and difficulty not in valid_difficulties:
-        return jsonify({'error': f"Invalid difficulty. Choose from: {valid_difficulties}"}), 400
+        return jsonify({"error": f"Invalid difficulty. Choose from: {valid_difficulties}"}), 400
 
     try:
         conn = get_db_connection()
         # Use a fresh connection per request → multi-user safe.
         # PostgreSQL handles concurrency; no application-level locking needed.
-        cur  = conn.cursor(cursor_factory=RealDictCursor)
+        cur = conn.cursor(cursor_factory=RealDictCursor)
 
         if difficulty:
             cur.execute(
-                '''SELECT id, question_no, subject, difficulty,
+                """SELECT id, question_no, subject, difficulty,
                           question_text, hint, rules, expected_function_signature
                    FROM   oops_java_questions
                    WHERE  difficulty = %s
                    ORDER  BY RANDOM()
-                   LIMIT  %s''',
-                (difficulty, count)
+                   LIMIT  %s""",
+                (difficulty, count),
             )
         else:
             cur.execute(
-                '''SELECT id, question_no, subject, difficulty,
+                """SELECT id, question_no, subject, difficulty,
                           question_text, hint, rules, expected_function_signature
                    FROM   oops_java_questions
                    ORDER  BY RANDOM()
-                   LIMIT  %s''',
-                (count,)
+                   LIMIT  %s""",
+                (count,),
             )
 
         questions = [serialise_question(r) for r in cur.fetchall()]
@@ -205,18 +212,20 @@ def get_random_oops_java_questions():
         conn.close()
 
         if not questions:
-            return jsonify({'success': False, 'error': 'No questions found'}), 404
+            return jsonify({"success": False, "error": "No questions found"}), 404
 
-        return jsonify({
-            'success':   True,
-            'questions': questions,
-            'count':     len(questions),
-            'difficulty': difficulty or 'all',
-        })
+        return jsonify(
+            {
+                "success": True,
+                "questions": questions,
+                "count": len(questions),
+                "difficulty": difficulty or "all",
+            }
+        )
 
     except Exception as e:
         traceback.print_exc()
-        return jsonify({'success': False, 'error': str(e)}), 500
+        return jsonify({"success": False, "error": str(e)}), 500
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -225,7 +234,8 @@ def get_random_oops_java_questions():
 # Useful when the frontend needs to show a specific question.
 # ─────────────────────────────────────────────────────────────────────────────
 
-@oops_java_bp.route('/api/oops-java/questions/<int:question_id>', methods=['GET'])
+
+@oops_java_bp.route("/api/oops-java/questions/<int:question_id>", methods=["GET"])
 def get_single_oops_java_question(question_id: int):
     """
     Returns a single question by its primary-key id.
@@ -233,27 +243,27 @@ def get_single_oops_java_question(question_id: int):
     """
     try:
         conn = get_db_connection()
-        cur  = conn.cursor(cursor_factory=RealDictCursor)
+        cur = conn.cursor(cursor_factory=RealDictCursor)
 
         cur.execute(
-            '''SELECT id, question_no, subject, difficulty,
+            """SELECT id, question_no, subject, difficulty,
                       question_text, hint, rules, expected_function_signature
                FROM   oops_java_questions
-               WHERE  id = %s''',
-            (question_id,)
+               WHERE  id = %s""",
+            (question_id,),
         )
         row = cur.fetchone()
         cur.close()
         conn.close()
 
         if not row:
-            return jsonify({'success': False, 'error': 'Question not found'}), 404
+            return jsonify({"success": False, "error": "Question not found"}), 404
 
-        return jsonify({'success': True, 'question': serialise_question(row)})
+        return jsonify({"success": True, "question": serialise_question(row)})
 
     except Exception as e:
         traceback.print_exc()
-        return jsonify({'success': False, 'error': str(e)}), 500
+        return jsonify({"success": False, "error": str(e)}), 500
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -262,7 +272,8 @@ def get_single_oops_java_question(question_id: int):
 # along with a count per level — useful to populate a filter dropdown.
 # ─────────────────────────────────────────────────────────────────────────────
 
-@oops_java_bp.route('/api/oops-java/difficulties', methods=['GET'])
+
+@oops_java_bp.route("/api/oops-java/difficulties", methods=["GET"])
 def get_difficulties():
     """
     Returns counts per difficulty level.
@@ -270,10 +281,10 @@ def get_difficulties():
     """
     try:
         conn = get_db_connection()
-        cur  = conn.cursor(cursor_factory=RealDictCursor)
+        cur = conn.cursor(cursor_factory=RealDictCursor)
 
         cur.execute(
-            '''SELECT difficulty, COUNT(*) AS count
+            """SELECT difficulty, COUNT(*) AS count
                FROM   oops_java_questions
                GROUP  BY difficulty
                ORDER  BY CASE difficulty
@@ -281,18 +292,18 @@ def get_difficulties():
                            WHEN 'Medium' THEN 2
                            WHEN 'Hard'   THEN 3
                            WHEN 'Expert' THEN 4
-                         END'''
+                         END"""
         )
         rows = cur.fetchall()
         cur.close()
         conn.close()
 
-        result = {r['difficulty']: r['count'] for r in rows}
-        return jsonify({'success': True, 'difficulties': result})
+        result = {r["difficulty"]: r["count"] for r in rows}
+        return jsonify({"success": True, "difficulties": result})
 
     except Exception as e:
         traceback.print_exc()
-        return jsonify({'success': False, 'error': str(e)}), 500
+        return jsonify({"success": False, "error": str(e)}), 500
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -312,7 +323,8 @@ def get_difficulties():
 #   }
 # ─────────────────────────────────────────────────────────────────────────────
 
-@oops_java_bp.route('/api/oops-java/quiz/submit', methods=['POST'])
+
+@oops_java_bp.route("/api/oops-java/quiz/submit", methods=["POST"])
 def submit_oops_java_quiz():
     """
     Records a quiz attempt and returns score + per-question feedback.
@@ -323,90 +335,90 @@ def submit_oops_java_quiz():
     Results are stored in quiz_attempts using category='OOPS_Java'
     so they show up correctly in your existing leaderboard/history.
     """
-    if 'user_id' not in session:
-        return jsonify({'error': 'Not logged in'}), 401
+    if "user_id" not in session:
+        return jsonify({"error": "Not logged in"}), 401
 
     try:
-        data       = request.get_json(force=True)
-        answers    = data.get('answers', [])      # list of {question_id, mark_correct}
-        difficulty = data.get('difficulty', 'Mixed')
-        time_taken = int(data.get('time_taken', 0))
+        data = request.get_json(force=True)
+        answers = data.get("answers", [])  # list of {question_id, mark_correct}
+        difficulty = data.get("difficulty", "Mixed")
+        time_taken = int(data.get("time_taken", 0))
 
         if not answers:
-            return jsonify({'error': 'No answers submitted'}), 400
+            return jsonify({"error": "No answers submitted"}), 400
 
         # ── Fetch the questions that were answered ──────────────────────
-        q_ids = [int(a['question_id']) for a in answers]
+        q_ids = [int(a["question_id"]) for a in answers]
 
         conn = get_db_connection()
-        cur  = conn.cursor(cursor_factory=RealDictCursor)
+        cur = conn.cursor(cursor_factory=RealDictCursor)
 
         cur.execute(
-            '''SELECT id, question_no, question_text,
+            """SELECT id, question_no, question_text,
                       hint, expected_function_signature, difficulty
                FROM   oops_java_questions
-               WHERE  id = ANY(%s)''',
-            (q_ids,)
+               WHERE  id = ANY(%s)""",
+            (q_ids,),
         )
-        questions_map = {row['id']: dict(row) for row in cur.fetchall()}
+        questions_map = {row["id"]: dict(row) for row in cur.fetchall()}
 
         # ── Grade ────────────────────────────────────────────────────────
-        score   = 0
-        total   = len(answers)
+        score = 0
+        total = len(answers)
         details = []
 
         for answer in answers:
-            qid          = int(answer['question_id'])
-            mark_correct = bool(answer.get('mark_correct', False))
-            question     = questions_map.get(qid)
+            qid = int(answer["question_id"])
+            mark_correct = bool(answer.get("mark_correct", False))
+            question = questions_map.get(qid)
 
             if not question:
-                continue                      # skip unknown ids gracefully
+                continue  # skip unknown ids gracefully
 
             if mark_correct:
                 score += 1
 
-            details.append({
-                'question_id':               qid,
-                'question_no':               question['question_no'],
-                'question_text':             question['question_text'],
-                'expected_function_signature': question['expected_function_signature'],
-                'hint':                      question['hint'],
-                'difficulty':                question['difficulty'],
-                'marked_correct':            mark_correct,
-            })
+            details.append(
+                {
+                    "question_id": qid,
+                    "question_no": question["question_no"],
+                    "question_text": question["question_text"],
+                    "expected_function_signature": question["expected_function_signature"],
+                    "hint": question["hint"],
+                    "difficulty": question["difficulty"],
+                    "marked_correct": mark_correct,
+                }
+            )
 
         percentage = round((score / total) * 100, 2) if total else 0.0
 
         # ── Persist attempt in existing quiz_attempts table ──────────────
         # Category 'OOPS_Java' distinguishes these from MCQ attempts.
         cur.execute(
-            '''INSERT INTO quiz_attempts
+            """INSERT INTO quiz_attempts
                    (user_id, score, total_questions, time_taken,
                     category, quiz_mode)
                VALUES (%s, %s, %s, %s, %s, %s)
-               RETURNING attempt_id''',
-            (session['user_id'], score, total, time_taken,
-             f'OOPS_Java_{difficulty}', 'oops_java')
+               RETURNING attempt_id""",
+            (session["user_id"], score, total, time_taken, f"OOPS_Java_{difficulty}", "oops_java"),
         )
-        attempt_id = cur.fetchone()['attempt_id']
+        attempt_id = cur.fetchone()["attempt_id"]
         conn.commit()
 
         cur.close()
         conn.close()
 
-        return jsonify({
-            'success':    True,
-            'attempt_id': attempt_id,
-            'score':      score,
-            'total':      total,
-            'percentage': percentage,
-            'details':    details,
-        })
+        return jsonify(
+            {
+                "success": True,
+                "attempt_id": attempt_id,
+                "score": score,
+                "total": total,
+                "percentage": percentage,
+                "details": details,
+            }
+        )
 
     except Exception as e:
         traceback.print_exc()
-        return jsonify({'success': False, 'error': str(e)}), 500
-
-
-        
+        return jsonify({"success": False, "error": str(e)}), 500

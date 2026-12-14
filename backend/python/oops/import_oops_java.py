@@ -248,7 +248,7 @@
 #     args = parser.parse_args()
 
 #     import_questions(args.file, dry_run=args.dry_run)
-    
+
 #     """
 # import_oops_java.py
 # ──────────────────
@@ -276,19 +276,20 @@
 #         └── import_oops_java.py   ← THIS FILE
 # """
 
-import json
-import sys
 import argparse
+import json
 import re
+import sys
+from pathlib import Path
+
 import psycopg2
 import psycopg2.extras
-from pathlib import Path
 
 # ── DB CONFIG — must match your app.py ────────────────────────────────────────
 DB_CONFIG = {
-    "host":     "localhost",
+    "host": "localhost",
     "database": "quiz_db",
-    "user":     "quiz_user",
+    "user": "quiz_user",
     "password": "thinkpad",
 }
 
@@ -299,6 +300,7 @@ VALID_DIFFICULTIES = {"Easy", "Medium", "Hard", "Expert"}
 # ─────────────────────────────────────────────────────────────────────────────
 # JSON loader — handles multiple formats
 # ─────────────────────────────────────────────────────────────────────────────
+
 
 def load_json(filepath: str) -> list[dict]:
     """
@@ -344,6 +346,7 @@ def load_json(filepath: str) -> list[dict]:
 # Validation & preparation
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def validate_row(row: dict, index: int) -> tuple[bool, str]:
     """
     Check a question dict has all required fields with correct types.
@@ -351,9 +354,9 @@ def validate_row(row: dict, index: int) -> tuple[bool, str]:
     """
     required = {
         "question_no": int,
-        "subject":     str,
-        "difficulty":  str,
-        "question":    str,
+        "subject": str,
+        "difficulty": str,
+        "question": str,
     }
     for field, expected_type in required.items():
         if field not in row:
@@ -379,13 +382,13 @@ def prepare_row(row: dict) -> tuple:
     Handles optional fields gracefully (returns None for missing nullable cols).
     """
     return (
-        row["question_no"],                            # question_no   (UNIQUE)
-        row.get("subject", "OOPS"),                    # subject
-        row["difficulty"],                             # difficulty
-        row["question"],                               # question_text
-        row.get("hint"),                               # hint          (nullable)
-        json.dumps(row.get("rules", {})),              # rules         (JSONB)
-        row.get("expected_function_signature"),        # expected_function_signature (nullable)
+        row["question_no"],  # question_no   (UNIQUE)
+        row.get("subject", "OOPS"),  # subject
+        row["difficulty"],  # difficulty
+        row["question"],  # question_text
+        row.get("hint"),  # hint          (nullable)
+        json.dumps(row.get("rules", {})),  # rules         (JSONB)
+        row.get("expected_function_signature"),  # expected_function_signature (nullable)
     )
 
 
@@ -393,14 +396,15 @@ def prepare_row(row: dict) -> tuple:
 # Main import function
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def import_questions(filepath: str, dry_run: bool = False) -> None:
     print("=" * 64)
     print("  OOPS Java Coding Question Importer")
     print("=" * 64)
     print(f"\nMode      : {'DRY RUN (no writes)' if dry_run else 'LIVE INSERT'}")
     print(f"Source    : {filepath}")
-    print(f"Table     : oops_java_questions")
-    print(f"Strategy  : ON CONFLICT (question_no) DO NOTHING")
+    print("Table     : oops_java_questions")
+    print("Strategy  : ON CONFLICT (question_no) DO NOTHING")
 
     # ── Step 1: Load ─────────────────────────────────────────────────────────
     print(f"\n[1/4] Loading {filepath} …")
@@ -408,7 +412,7 @@ def import_questions(filepath: str, dry_run: bool = False) -> None:
     print(f"      Found {len(rows)} question(s) in file")
 
     # ── Step 2: Validate all rows ────────────────────────────────────────────
-    print(f"\n[2/4] Validating all rows …")
+    print("\n[2/4] Validating all rows …")
     errors = []
     for i, row in enumerate(rows):
         ok, msg = validate_row(row, i + 1)
@@ -429,12 +433,12 @@ def import_questions(filepath: str, dry_run: bool = False) -> None:
         return
 
     # ── Step 3: Prepare tuples ───────────────────────────────────────────────
-    print(f"\n[3/4] Preparing data for batch insert …")
+    print("\n[3/4] Preparing data for batch insert …")
     prepared = [prepare_row(r) for r in rows]
     print(f"      ✓ {len(prepared)} rows prepared")
 
     # ── Step 4: Batch insert in one transaction ──────────────────────────────
-    print(f"\n[4/4] Inserting into oops_java_questions …")
+    print("\n[4/4] Inserting into oops_java_questions …")
 
     INSERT_SQL = """
         INSERT INTO oops_java_questions
@@ -451,14 +455,14 @@ def import_questions(filepath: str, dry_run: bool = False) -> None:
     conn = None
     try:
         conn = psycopg2.connect(**DB_CONFIG)
-        conn.autocommit = False          # explicit transaction — all or nothing
+        conn.autocommit = False  # explicit transaction — all or nothing
         cur = conn.cursor()
 
         # execute_values sends all rows in a single round-trip (fast, atomic)
         psycopg2.extras.execute_values(cur, INSERT_SQL, prepared, page_size=100)
 
-        inserted = cur.rowcount          # rows actually written
-        skipped  = len(prepared) - max(inserted, 0)
+        inserted = cur.rowcount  # rows actually written
+        skipped = len(prepared) - max(inserted, 0)
 
         conn.commit()
         cur.close()
@@ -467,7 +471,7 @@ def import_questions(filepath: str, dry_run: bool = False) -> None:
         if skipped:
             print(f"  ↩ Skipped   : {skipped}  (already exist — untouched)")
         print(f"  Total       : {len(prepared)}")
-        print(f"\n  Existing oops_java_questions data was NOT modified.")
+        print("\n  Existing oops_java_questions data was NOT modified.")
 
     except psycopg2.Error as db_err:
         if conn:
@@ -507,12 +511,10 @@ if __name__ == "__main__":
         description="Import oops_java.json into PostgreSQL oops_java_questions table"
     )
     parser.add_argument(
-        "--file", default="oops_java.json",
-        help="Path to the JSON file (default: oops_java.json)"
+        "--file", default="oops_java.json", help="Path to the JSON file (default: oops_java.json)"
     )
     parser.add_argument(
-        "--dry-run", action="store_true",
-        help="Validate the JSON without writing to the database"
+        "--dry-run", action="store_true", help="Validate the JSON without writing to the database"
     )
     args = parser.parse_args()
 

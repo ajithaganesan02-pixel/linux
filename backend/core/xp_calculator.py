@@ -1,4 +1,4 @@
-BASE_XP = {'easy': 10, 'medium': 20, 'hard': 35}
+BASE_XP = {"easy": 10, "medium": 20, "hard": 35}
 TIME_BONUS_THRESHOLD = 30  # seconds per question average
 
 
@@ -11,11 +11,7 @@ def calculate_xp(score, total, time_taken, detailed_results):
         return 0
 
     # Base XP from correct answers weighted by difficulty
-    raw_xp = sum(
-        BASE_XP.get(r['difficulty'], 10)
-        for r in detailed_results
-        if r['is_correct']
-    )
+    raw_xp = sum(BASE_XP.get(r["difficulty"], 10) for r in detailed_results if r["is_correct"])
 
     if raw_xp == 0:
         return 0

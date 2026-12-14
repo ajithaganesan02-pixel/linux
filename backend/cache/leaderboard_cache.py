@@ -15,27 +15,29 @@ In-process leaderboard cache.
 import threading
 import time
 import traceback
+
 from psycopg2.extras import RealDictCursor
 
 # ── Module-level cache state ──────────────────────────────────────────────────
-_lock         = threading.Lock()
-_cache        = {}           # cache_key → {'data': ..., 'expires': unix_ts}
-_last_updated = 0.0          # unix timestamp of last successful DB hit
-TTL_SECONDS   = 30           # cache lives 30 s before a fresh DB query
+_lock = threading.Lock()
+_cache = {}  # cache_key → {'data': ..., 'expires': unix_ts}
+_last_updated = 0.0  # unix timestamp of last successful DB hit
+TTL_SECONDS = 30  # cache lives 30 s before a fresh DB query
 
 
 # ── Badge emoji map (keep in sync with leaderboard_data.py) ──────────────────
 BADGE_EMOJI = {
-    'legend':   '👑',
-    'platinum': '💎',
-    'gold':     '🥇',
-    'silver':   '🥈',
-    'bronze':   '🥉',
-    'newcomer': '🌱',
+    "legend": "👑",
+    "platinum": "💎",
+    "gold": "🥇",
+    "silver": "🥈",
+    "bronze": "🥉",
+    "newcomer": "🌱",
 }
 
 
 # ── Internal helpers ──────────────────────────────────────────────────────────
+
 
 def _cache_key(period: str, category: str, user_id) -> str:
     return f"{period}|{category}|{user_id}"
@@ -43,39 +45,39 @@ def _cache_key(period: str, category: str, user_id) -> str:
 
 def _is_fresh(key: str) -> bool:
     entry = _cache.get(key)
-    return entry is not None and entry['expires'] > time.time()
+    return entry is not None and entry["expires"] > time.time()
 
 
 def _serialize(row: dict, current_user_id) -> dict:
     """Convert a psycopg2 RealDict row to a JSON-safe dict."""
-    last_active = row.get('last_active')
-    badge       = row.get('badge') or 'newcomer'
+    last_active = row.get("last_active")
+    badge = row.get("badge") or "newcomer"
     return {
-        'rank':              int(row.get('rank') or row.get('rank_position') or 0),
-        'rank_position':     int(row.get('rank') or row.get('rank_position') or 0),
-        'user_id':           row.get('user_id'),
-        'username':          row.get('username', ''),
-        'full_name':         row.get('full_name') or '',
-        'badge':             badge,
-        'badge_emoji':       BADGE_EMOJI.get(badge, '🌱'),
-        'current_streak':    int(row.get('current_streak') or 0),
-        'total_xp':          int(row.get('total_xp') or 0),
-        'quizzes_completed': int(row.get('quizzes_completed') or 0),
-        'total_score':       int(row.get('total_score') or 0),
-        'total_questions':   int(row.get('total_questions') or 0),
-        'accuracy':          float(row.get('accuracy') or 0),
-        'avg_time_seconds':  int(row.get('avg_time_seconds') or 0),
-        'last_active':       last_active.isoformat() if last_active else None,
-        'is_current_user':   (row.get('user_id') == current_user_id),
+        "rank": int(row.get("rank") or row.get("rank_position") or 0),
+        "rank_position": int(row.get("rank") or row.get("rank_position") or 0),
+        "user_id": row.get("user_id"),
+        "username": row.get("username", ""),
+        "full_name": row.get("full_name") or "",
+        "badge": badge,
+        "badge_emoji": BADGE_EMOJI.get(badge, "🌱"),
+        "current_streak": int(row.get("current_streak") or 0),
+        "total_xp": int(row.get("total_xp") or 0),
+        "quizzes_completed": int(row.get("quizzes_completed") or 0),
+        "total_score": int(row.get("total_score") or 0),
+        "total_questions": int(row.get("total_questions") or 0),
+        "accuracy": float(row.get("accuracy") or 0),
+        "avg_time_seconds": int(row.get("avg_time_seconds") or 0),
+        "last_active": last_active.isoformat() if last_active else None,
+        "is_current_user": (row.get("user_id") == current_user_id),
     }
 
 
 def _period_clause(period: str) -> str:
-    if period == 'weekly':
+    if period == "weekly":
         return "AND qa.attempted_at >= DATE_TRUNC('week', NOW())"
-    if period == 'monthly':
+    if period == "monthly":
         return "AND qa.attempted_at >= DATE_TRUNC('month', NOW())"
-    return ''
+    return ""
 
 
 def _fetch_from_db(period: str, category: str, user_id) -> dict:
@@ -86,11 +88,11 @@ def _fetch_from_db(period: str, category: str, user_id) -> dict:
     from core.config import get_db_connection
 
     conn = get_db_connection()
-    cur  = conn.cursor(cursor_factory=RealDictCursor)
+    cur = conn.cursor(cursor_factory=RealDictCursor)
 
-    period_sql   = _period_clause(period)
-    cat_sql      = "AND qa.category = %(cat)s" if category != 'all' else ''
-    params       = {'cat': category} if category != 'all' else {}
+    period_sql = _period_clause(period)
+    cat_sql = "AND qa.category = %(cat)s" if category != "all" else ""
+    params = {"cat": category} if category != "all" else {}
 
     # ── Main ranking query ────────────────────────────────────────────────────
     # Uses COALESCE so it works even if total_xp / badge / current_streak
@@ -136,52 +138,59 @@ def _fetch_from_db(period: str, category: str, user_id) -> dict:
     cur.execute(sql, params)
     rows = cur.fetchall()
 
-    all_users   = [_serialize(r, user_id) for r in rows]
-    top10       = all_users[:10]
+    all_users = [_serialize(r, user_id) for r in rows]
+    top10 = all_users[:10]
     total_users = len(all_users)
 
     # ── Current user's own row ────────────────────────────────────────────────
     current_user_data = None
     if user_id:
         for u in all_users:
-            if u['user_id'] == user_id:
+            if u["user_id"] == user_id:
                 current_user_data = u
                 break
         # If user has no attempts in the period, look them up with rank = None
         if current_user_data is None:
-            cur.execute("""
+            cur.execute(
+                """
                 SELECT user_id, username, full_name,
                        COALESCE(badge, 'newcomer')       AS badge,
                        COALESCE(current_streak, 0)       AS current_streak,
                        COALESCE(total_xp, 0)             AS total_xp
                 FROM users WHERE user_id = %(uid)s
-            """, {'uid': user_id})
+            """,
+                {"uid": user_id},
+            )
             urow = cur.fetchone()
             if urow:
                 current_user_data = {
                     **_serialize(urow, user_id),
-                    'rank': None, 'rank_position': None,
-                    'quizzes_completed': 0, 'total_score': 0,
-                    'total_questions': 0, 'accuracy': 0,
+                    "rank": None,
+                    "rank_position": None,
+                    "quizzes_completed": 0,
+                    "total_score": 0,
+                    "total_questions": 0,
+                    "accuracy": 0,
                 }
 
     cur.close()
     conn.close()
 
     return {
-        'top10':             top10,
-        'all_users':         all_users,
-        'top_users':         top10,          # legacy key for old frontends
-        'total_users':       total_users,
-        'current_user_data': current_user_data,
+        "top10": top10,
+        "all_users": all_users,
+        "top_users": top10,  # legacy key for old frontends
+        "total_users": total_users,
+        "current_user_data": current_user_data,
         # For leaderboard.js transport compatibility:
-        'user_row':          current_user_data,
+        "user_row": current_user_data,
     }
 
 
 # ── Public API ────────────────────────────────────────────────────────────────
 
-def get_leaderboard(user_id, period: str = 'all', category: str = 'all') -> dict:
+
+def get_leaderboard(user_id, period: str = "all", category: str = "all") -> dict:
     """
     Returns leaderboard data.  Serves from in-process cache when fresh.
     Thread-safe.
@@ -192,7 +201,7 @@ def get_leaderboard(user_id, period: str = 'all', category: str = 'all') -> dict
 
     with _lock:
         if _is_fresh(key):
-            return _cache[key]['data']
+            return _cache[key]["data"]
 
     # Fetch outside the lock so we don't block other threads for too long
     try:
@@ -203,17 +212,18 @@ def get_leaderboard(user_id, period: str = 'all', category: str = 'all') -> dict
         # Return stale data if we have it, rather than an empty response
         stale = _cache.get(key)
         if stale:
-            return stale['data']
+            return stale["data"]
         return {
-            'top10': [], 'all_users': [], 'top_users': [],
-            'total_users': 0, 'current_user_data': None, 'user_row': None
+            "top10": [],
+            "all_users": [],
+            "top_users": [],
+            "total_users": 0,
+            "current_user_data": None,
+            "user_row": None,
         }
 
     with _lock:
-        _cache[key] = {
-            'data':    data,
-            'expires': time.time() + TTL_SECONDS
-        }
+        _cache[key] = {"data": data, "expires": time.time() + TTL_SECONDS}
         _last_updated = time.time()
 
     return data

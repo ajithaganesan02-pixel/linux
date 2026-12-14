@@ -1,8 +1,9 @@
-from flask import Blueprint, session, redirect, url_for
+from flask import Blueprint, redirect, session, url_for
 
-logout_bp = Blueprint('logout', __name__)
+logout_bp = Blueprint("logout", __name__)
 
-@logout_bp.route('/logout')
+
+@logout_bp.route("/logout")
 def logout():
     """
     Logout user:
@@ -11,4 +12,4 @@ def logout():
       3. Flask's index() sees no session → serves index.html (guest mode, no sidebar)
     """
     session.clear()
-    return redirect(url_for('index'))   # → '/' → index.html (guest)
+    return redirect(url_for("index"))  # → '/' → index.html (guest)

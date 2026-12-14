@@ -298,7 +298,7 @@
 
 # # # #     except Exception as e:
 # # # #         traceback.print_exc()
-# # # #         return jsonify({'success': False, 'error': str(e)}), 500 
+# # # #         return jsonify({'success': False, 'error': str(e)}), 500
 
 
 # # # """
@@ -401,7 +401,6 @@
 # # #         print(f"[get_questions] Error: {e}")
 # # #         traceback.print_exc()
 # # #         return jsonify({'error': str(e)}), 500
-
 
 
 # # """
@@ -601,33 +600,41 @@
 #         print(f"[get_questions] Error: {e}")
 # #         traceback.print_exc()
 # #         return jsonify({'error': str(e)}), 500
-    
+
 #     """
 # api/questions/get_questions.py — FINAL CLEAN VERSION
 # """
-from flask import Blueprint, request, jsonify, session
-from psycopg2.extras import RealDictCursor
 import traceback
-from core.config import get_db_connection
 
-questions_bp = Blueprint('questions', __name__)
+from core.config import get_db_connection
+from flask import Blueprint, jsonify, request, session
+from psycopg2.extras import RealDictCursor
+
+questions_bp = Blueprint("questions", __name__)
 
 DIFFICULTY_MAP = {
-    'basic': 'easy', 'beginner': 'easy', 'easy': 'easy',
-    'intermediate': 'medium', 'medium': 'medium',
-    'advanced': 'hard', 'hard': 'hard', 'expert': 'hard', 'all': 'all',
+    "basic": "easy",
+    "beginner": "easy",
+    "easy": "easy",
+    "intermediate": "medium",
+    "medium": "medium",
+    "advanced": "hard",
+    "hard": "hard",
+    "expert": "hard",
+    "all": "all",
 }
+
 
 def normalize_difficulty(value: str) -> str:
     if not value:
-        return 'all'
+        return "all"
     return DIFFICULTY_MAP.get(value.lower(), value.lower())
 
 
 def _fetch_questions(category, difficulty, limit):
     """Shared by get_questions AND custom_questions. Returns plain array."""
     conn = get_db_connection()
-    cur  = conn.cursor(cursor_factory=RealDictCursor)
+    cur = conn.cursor(cursor_factory=RealDictCursor)
     difficulty = normalize_difficulty(difficulty)
 
     query = """
@@ -637,13 +644,13 @@ def _fetch_questions(category, difficulty, limit):
         FROM questions WHERE 1=1
     """
     params = []
-    if category and category.lower() != 'all':
-        query += ' AND LOWER(category) = LOWER(%s)'
+    if category and category.lower() != "all":
+        query += " AND LOWER(category) = LOWER(%s)"
         params.append(category)
-    if difficulty and difficulty.lower() != 'all':
-        query += ' AND LOWER(difficulty) = LOWER(%s)'
+    if difficulty and difficulty.lower() != "all":
+        query += " AND LOWER(difficulty) = LOWER(%s)"
         params.append(difficulty)
-    query += ' ORDER BY RANDOM() LIMIT %s'
+    query += " ORDER BY RANDOM() LIMIT %s"
     params.append(limit)
 
     cur.execute(query, params)
@@ -652,22 +659,24 @@ def _fetch_questions(category, difficulty, limit):
     conn.close()
 
     if not questions:
-        return jsonify({
-            'error': 'no_questions',
-            'message': f'No questions found for category="{category}", difficulty="{difficulty}".'
-        }), 404
+        return jsonify(
+            {
+                "error": "no_questions",
+                "message": f'No questions found for category="{category}", difficulty="{difficulty}".',
+            }
+        ), 404
     return jsonify(questions)
 
 
-@questions_bp.route('/api/questions')
+@questions_bp.route("/api/questions")
 def get_questions():
-    if 'user_id' not in session:
-        return jsonify({'error': 'Unauthorized'}), 401
+    if "user_id" not in session:
+        return jsonify({"error": "Unauthorized"}), 401
     try:
-        limit      = request.args.get('limit',      10,   type=int)
-        category   = request.args.get('category',   'all')
-        difficulty = request.args.get('difficulty', 'all')
+        limit = request.args.get("limit", 10, type=int)
+        category = request.args.get("category", "all")
+        difficulty = request.args.get("difficulty", "all")
         return _fetch_questions(category, difficulty, min(max(limit, 1), 50))
     except Exception as e:
         traceback.print_exc()
-        return jsonify({'error': str(e)}), 500
+        return jsonify({"error": str(e)}), 500
