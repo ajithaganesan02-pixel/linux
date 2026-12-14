@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - QuizMaster</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+     <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🎓 QuizMaster</h1>
+            <div class="nav-links">
+
+                <a href="/">Home</a>
+                <a href="/categories">Categories</a>
+                <a href="/admin">Admin</a>
+                <a href="/quiz">Quiz</a>
+                <a href="/technical">Technical</a>
+                <a href="/leaderboard">Leaderboard</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    </nav> 
+
+   
+
+    <div class="profile-container">
+        <div class="container">
+            <h1>My Profile</h1>
+            
+            <div class="profile-grid">
+                <!-- User Info Card -->
+                <div class="profile-card">
+                    <h2>👤 User Information</h2>
+                    <div id="userInfo" class="user-info">
+                        <div class="info-item">
+                            <span class="info-label">Username:</span>
+                            <span id="username" class="info-value">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Full Name:</span>
+                            <span id="fullName" class="info-value">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email:</span>
+                            <span id="email" class="info-value">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Member Since:</span>
+                            <span id="memberSince" class="info-value">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="profile-card stats-card">
+                    <h2>📊 Overall Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-value" id="totalAttempts">0</div>
+                            <div class="stat-label">Total Attempts</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-value" id="avgScore">0</div>
+                            <div class="stat-label">Average Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-value" id="bestScore">0</div>
+                            <div class="stat-label">Best Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-value" id="avgPercentage">0%</div>
+                            <div class="stat-label">Average %</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Attempts -->
+                <div class="profile-card full-width">
+                    <h2>📝 Recent Quiz Attempts</h2>
+                    <div class="attempts-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Score</th>
+                                    <th>Percentage</th>
+                                    <th>Time</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentAttempts">
+                                <tr>
+                                    <td colspan="5" class="loading">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Category Performance -->
+                <div class="profile-card full-width">
+                    <h2>📚 Performance by Category</h2>
+                    <div id="categoryStats" class="category-stats">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/user/stats');
+                const data = await response.json();
+                
+                // User Info
+                document.getElementById('username').textContent = data.user_info.username;
+                document.getElementById('fullName').textContent = data.user_info.full_name || 'N/A';
+                document.getElementById('email').textContent = data.user_info.email;
+                
+                const memberDate = new Date(data.user_info.created_at);
+                document.getElementById('memberSince').textContent = memberDate.toLocaleDateString();
+                
+                // Statistics
+                document.getElementById('totalAttempts').textContent = data.stats.total_attempts;
+                document.getElementById('avgScore').textContent = Math.round(data.stats.avg_score * 10) / 10;
+                document.getElementById('bestScore').textContent = data.stats.best_score;
+                document.getElementById('avgPercentage').textContent = data.stats.avg_percentage + '%';
+                
+                // Recent Attempts
+                const attemptsBody = document.getElementById('recentAttempts');
+                attemptsBody.innerHTML = '';
+                
+                if (data.recent_attempts.length === 0) {
+                    attemptsBody.innerHTML = '<tr><td colspan="5" class="no-data">No quiz attempts yet. <a href="/quiz">Take your first quiz!</a></td></tr>';
+                } else {
+                    data.recent_attempts.forEach(attempt => {
+                        const date = new Date(attempt.attempted_at);
+                        const minutes = Math.floor(attempt.time_taken / 60);
+                        const seconds = attempt.time_taken % 60;
+                        
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${date.toLocaleDateString()} ${date.toLocaleTimeString()}</td>
+                            <td>${attempt.score}/${attempt.total_questions}</td>
+                            <td>
+                                <div class="percentage-badge ${attempt.percentage >= 80 ? 'excellent' : attempt.percentage >= 60 ? 'good' : 'needs-improvement'}">
+                                    ${attempt.percentage}%
+                                </div>
+                            </td>
+                            <td>${minutes}:${String(seconds).padStart(2, '0')}</td>
+                            <td><a href="/results/${attempt.attempt_id}" class="btn-small">View Details</a></td>
+                        `;
+                        attemptsBody.appendChild(row);
+                    });
+                }
+                
+                // Category Statistics
+                const categoryContainer = document.getElementById('categoryStats');
+                categoryContainer.innerHTML = '';
+                
+                if (data.category_stats.length === 0) {
+                    categoryContainer.innerHTML = '<p class="no-data">No category data available yet.</p>';
+                } else {
+                    data.category_stats.forEach(cat => {
+                        const catCard = document.createElement('div');
+                        catCard.className = 'category-card';
+                        catCard.innerHTML = `
+                            <div class="category-header">
+                                <h3>${cat.category}</h3>
+                                <span class="category-badge">${cat.attempted} questions</span>
+                            </div>
+                            <div class="category-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${cat.accuracy}%"></div>
+                                </div>
+                                <span class="accuracy-text">${cat.accuracy}% accuracy</span>
+                            </div>
+                            <div class="category-details">
+                                <span>✅ Correct: ${cat.correct}</span>
+                                <span>❌ Incorrect: ${cat.attempted - cat.correct}</span>
+                            </div>
+                        `;
+                        categoryContainer.appendChild(catCard);
+                    });
+                }
+                
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                alert('Failed to load profile data');
+            }
+        }
+        
+        loadProfile();
+    </script>
+</body>
+</html>

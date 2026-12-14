@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Quiz Hub - QuizMaster</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .tech-hub-container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+        
+        .tech-hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+        
+        .tech-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .mode-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .mode-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .mode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .mode-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .mode-card h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .mode-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .mode-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .mode-features li:before {
+            content: "✓ ";
+            color: #48bb78;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .tech-categories {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .category-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        
+        .category-badge:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🎓 QuizMaster</h1>
+            <div class="nav-links">
+                <a href="/quiz">Quiz</a>
+                <a href="/technical">Technical</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    </nav> 
+
+    <div class="tech-hub-container">
+        <div class="tech-hero">
+            <h1>💻 Technical Quiz Hub</h1>
+            <p class="subtitle">Master your technical skills with specialized learning modes</p>
+        </div>
+
+        <div class="mode-cards">
+            <!-- Mock Interview Mode -->
+            <div class="mode-card">
+                <div class="mode-icon">🎯</div>
+                <h2>Mock Interview Mode</h2>
+                <p>Simulate real technical interview experience</p>
+                
+                <ul class="mode-features">
+                    <li>Questions from ALL tech topics</li>
+                    <li>Random selection pattern</li>
+                    <li>Time-based assessment</li>
+                    <li>Results shown at the end</li>
+                    <li>No instant feedback</li>
+                    <li>Interview-like pressure</li>
+                </ul>
+                
+                <a href="/technical/mock-interview" class="btn btn-primary btn-full btn-large">
+                    Start Mock Interview
+                </a>
+            </div>
+
+            <!-- Study Mode -->
+            <div class="mode-card">
+                <div class="mode-icon">📚</div>
+                <h2>Study Mode</h2>
+                <p>Learn and improve with guided practice</p>
+                
+                <ul class="mode-features">
+                    <li>Choose specific topic</li>
+                    <li>Instant feedback per question</li>
+                    <li>Detailed explanations</li>
+                    <li>Select difficulty level</li>
+                    <li>Track your progress</li>
+                    <li>Learn at your own pace</li>
+                </ul>
+                
+                <a href="/technical/study" class="btn btn-success btn-full btn-large">
+                    Start Study Session
+                </a>
+            </div>
+        </div>
+
+        <div class="tech-categories">
+            <h2 style="color: #667eea; text-align: center;">📋 Available Topics</h2>
+            <div class="category-grid" id="categoriesGrid">
+                <div class="category-badge">Python</div>
+                <div class="category-badge">DSA</div>
+                <div class="category-badge">SQL</div>
+                <div class="category-badge">Networks</div>
+                <div class="category-badge">OOPS</div>
+                <div class="category-badge">Web</div>
+                <div class="category-badge">OS</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load category stats
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/technical/categories');
+                const categories = await response.json();
+                
+                const grid = document.getElementById('categoriesGrid');
+                grid.innerHTML = '';
+                
+                categories.forEach(cat => {
+                    const badge = document.createElement('div');
+                    badge.className = 'category-badge';
+                    badge.innerHTML = `
+                        <div style="font-size: 1.2rem;">${cat.category}</div>
+                        <div style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.9;">
+                            ${cat.question_count} questions
+                        </div>
+                    `;
+                    grid.appendChild(badge);
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+        
+        loadCategories();
+    </script>
+</body>
+</html>

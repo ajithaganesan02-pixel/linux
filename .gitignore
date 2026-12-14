@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+build/
+.vscode/
+.idea/

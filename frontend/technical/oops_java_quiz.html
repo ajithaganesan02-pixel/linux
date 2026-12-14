@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOPS Java Quiz — QuizMaster</title>
+
+  <!-- Google Fonts: Syne (headings) + JetBrains Mono (code) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & tokens ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #0b0e14;
+      --surface:    #131720;
+      --surface2:   #1a2030;
+      --border:     #242c40;
+      --accent:     #4f8ef7;
+      --accent2:    #a78bfa;
+      --easy:       #34d399;
+      --medium:     #fbbf24;
+      --hard:       #f87171;
+      --expert:     #e879f9;
+      --text:       #e2e8f0;
+      --muted:      #64748b;
+      --radius:     14px;
+      --shadow:     0 8px 32px rgba(0,0,0,.45);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Nav ────────────────────────────────────────────────────── */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11,14,20,.85);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif; font-size: 1.35rem; font-weight: 800;
+      color: var(--accent); text-decoration: none; letter-spacing: -.5px;
+    }
+    .nav a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .nav a:hover { color: var(--text); }
+    .nav-links { display: flex; gap: 1.5rem; }
+
+    /* ── Hero / header ──────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 3.5rem 1rem 2rem;
+      background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(79,142,247,.12), transparent);
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800; line-height: 1.1;
+    }
+    .hero h1 span { color: var(--accent2); }
+    .hero p { color: var(--muted); margin-top: .7rem; font-size: 1.05rem; }
+
+    /* ── Filter bar ─────────────────────────────────────────────── */
+    .filter-bar {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      max-width: 900px; margin: 2rem auto 0; padding: 0 1.5rem;
+    }
+    .filter-label { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+    .diff-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+    .diff-btn {
+      padding: .4rem 1.1rem; border-radius: 100px;
+      border: 1.5px solid var(--border); background: transparent;
+      color: var(--muted); font-family: 'DM Sans', sans-serif;
+      font-size: .85rem; cursor: pointer; transition: all .2s;
+    }
+    .diff-btn[data-diff="All"]:hover,  .diff-btn[data-diff="All"].active  { border-color: var(--accent);  color: var(--accent);  background: rgba(79,142,247,.12); }
+    .diff-btn[data-diff="Easy"]:hover, .diff-btn[data-diff="Easy"].active { border-color: var(--easy);   color: var(--easy);   background: rgba(52,211,153,.12); }
+    .diff-btn[data-diff="Medium"]:hover,.diff-btn[data-diff="Medium"].active{border-color:var(--medium);color:var(--medium);background:rgba(251,191,36,.12);}
+    .diff-btn[data-diff="Hard"]:hover, .diff-btn[data-diff="Hard"].active { border-color: var(--hard);   color: var(--hard);   background: rgba(248,113,113,.12); }
+    .diff-btn[data-diff="Expert"]:hover,.diff-btn[data-diff="Expert"].active{border-color:var(--expert);color:var(--expert);background:rgba(232,121,249,.12);}
+
+    .count-select {
+      margin-left: auto;
+      padding: .4rem .8rem; border-radius: 8px;
+      border: 1.5px solid var(--border); background: var(--surface2);
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    }
+
+    /* ── Start button ───────────────────────────────────────────── */
+    .start-wrap { text-align: center; margin-top: 1.5rem; }
+    .btn-start {
+      padding: .75rem 2.5rem; border-radius: 100px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(79,142,247,.35);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(79,142,247,.5); }
+    .btn-start:active { transform: translateY(0); }
+
+    /* ── Quiz container ─────────────────────────────────────────── */
+    #quiz-area { max-width: 820px; margin: 2.5rem auto 4rem; padding: 0 1.5rem; }
+
+    /* Progress bar */
+    .progress-wrap { margin-bottom: 1.5rem; }
+    .progress-meta { display: flex; justify-content: space-between;
+                     font-size: .82rem; color: var(--muted); margin-bottom: .4rem; }
+    .progress-bar  { height: 5px; border-radius: 99px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; width: 0%;
+                     background: linear-gradient(90deg, var(--accent), var(--accent2));
+                     transition: width .4s ease; }
+
+    /* Timer */
+    .timer {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .95rem;
+      color: var(--accent); background: rgba(79,142,247,.1);
+      border: 1px solid rgba(79,142,247,.25);
+      padding: .3rem .75rem; border-radius: 8px;
+      float: right; margin-top: -.1rem;
+    }
+
+    /* Question card */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow);
+      animation: slideUp .3s ease both;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-header {
+      display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem;
+    }
+    .q-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem; color: var(--muted);
+    }
+    .badge {
+      font-size: .72rem; font-weight: 600; padding: .2rem .65rem;
+      border-radius: 100px; letter-spacing: .03em; text-transform: uppercase;
+    }
+    .badge-easy   { background: rgba(52,211,153,.15); color: var(--easy); }
+    .badge-medium { background: rgba(251,191,36,.15);  color: var(--medium); }
+    .badge-hard   { background: rgba(248,113,113,.15); color: var(--hard); }
+    .badge-expert { background: rgba(232,121,249,.15); color: var(--expert); }
+
+    .q-text { font-size: 1.05rem; line-height: 1.65; }
+
+    /* Code signature */
+    .q-sig {
+      margin-top: 1rem;
+      padding: .75rem 1rem;
+      background: #090d14;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .85rem; color: #7dd3fc;
+      word-break: break-all;
+    }
+
+    /* Hint */
+    .q-hint {
+      margin-top: .9rem; display: flex; gap: .5rem; align-items: flex-start;
+      font-size: .88rem; color: var(--muted);
+    }
+    .q-hint span { color: var(--medium); font-weight: 600; }
+
+    /* Self-grade buttons */
+    .grade-row {
+      display: flex; gap: .75rem; margin-top: 1.2rem;
+    }
+    .grade-btn {
+      flex: 1; padding: .65rem; border-radius: 10px;
+      border: 1.5px solid var(--border); background: transparent;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem;
+      cursor: pointer; transition: all .2s;
+    }
+    .grade-btn.correct  { border-color: var(--easy);   color: var(--easy);  }
+    .grade-btn.incorrect{ border-color: var(--hard);   color: var(--hard);  }
+    .grade-btn.selected { font-weight: 600; }
+    .grade-btn.correct.selected  { background: rgba(52,211,153,.15); }
+    .grade-btn.incorrect.selected{ background: rgba(248,113,113,.15); }
+
+    /* Rules chips */
+    .rules-row {
+      display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem;
+    }
+    .rule-chip {
+      font-size: .72rem; padding: .2rem .55rem; border-radius: 5px;
+      background: var(--surface2); color: var(--muted); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .rule-chip.on { background: rgba(79,142,247,.12); color: var(--accent); border-color: rgba(79,142,247,.3); }
+
+    /* Submit row */
+    .submit-row { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; }
+    .btn-submit {
+      padding: .7rem 2rem; border-radius: 100px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: .95rem; font-weight: 600; cursor: pointer;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-submit:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-submit:not(:disabled):hover { transform: translateY(-1px); }
+
+    /* ── Results panel ──────────────────────────────────────────── */
+    #results-panel {
+      max-width: 700px; margin: 3rem auto 5rem; padding: 0 1.5rem;
+      text-align: center; display: none;
+      animation: slideUp .4s ease both;
+    }
+    .score-circle {
+      width: 150px; height: 150px; border-radius: 50%;
+      background: conic-gradient(var(--accent) var(--pct, 0%), var(--border) 0);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem; position: relative;
+    }
+    .score-circle::before {
+      content: ''; position: absolute; inset: 12px;
+      border-radius: 50%; background: var(--surface);
+    }
+    .score-circle-inner {
+      position: relative; z-index: 1;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem;
+      color: var(--text);
+    }
+    .results-title {
+      font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+    }
+    .results-sub { color: var(--muted); margin-top: .4rem; }
+    .stat-row {
+      display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-val { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; }
+    .stat-lbl { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
+    .btn-retry {
+      margin-top: 1.5rem; padding: .65rem 2rem; border-radius: 100px;
+      border: 1.5px solid var(--accent); background: transparent;
+      color: var(--accent); font-family: 'DM Sans', sans-serif;
+      font-size: .95rem; font-weight: 600; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn-retry:hover { background: var(--accent); color: #fff; }
+
+    /* ── Loading / empty state ──────────────────────────────────── */
+    .state-msg {
+      text-align: center; padding: 3rem; color: var(--muted); font-size: 1rem;
+    }
+    .spinner {
+      width: 36px; height: 36px; border: 3px solid var(--border);
+      border-top-color: var(--accent); border-radius: 50%;
+      animation: spin .7s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Difficulty badge colour helper ─────────────────────────── */
+    .diff-color-easy   { color: var(--easy); }
+    .diff-color-medium { color: var(--medium); }
+    .diff-color-hard   { color: var(--hard); }
+    .diff-color-expert { color: var(--expert); }
+  </style>
+</head>
+ <body>
+<nav class="nav">
+  <a class="nav-logo" href="/">⬡ QuizMaster</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/technical">Technical</a>
+    <a href="/quiz">Quizzes</a>
+    <a href="/leaderboard">Leaderboard</a>
+  </div>
+</nav> 
+<!-- Hero -->
+<div class="hero">
+  <h1>OOPS Java <span>Coding Quiz</span></h1>
+  <p>Practice object-oriented design problems — classes, patterns, and real-world modelling</p>
+</div>
+
+<!-- Filter bar -->
+<div class="filter-bar">
+  <span class="filter-label">Difficulty:</span>
+  <div class="diff-btns">
+    <button class="diff-btn active" data-diff="All">All</button>
+    <button class="diff-btn" data-diff="Easy">Easy</button>
+    <button class="diff-btn" data-diff="Medium">Medium</button>
+    <button class="diff-btn" data-diff="Hard">Hard</button>
+    <button class="diff-btn" data-diff="Expert">Expert</button>
+  </div>
+
+  <label class="filter-label" for="q-count" style="margin-left:auto;">Questions:</label>
+  <select class="count-select" id="q-count">
+    <option value="5">5</option>
+    <option value="10" selected>10</option>
+    <option value="15">15</option>
+    <option value="20">20</option>
+  </select>
+</div>
+
+<div class="start-wrap">
+  <button class="btn-start" id="btn-start">Start Quiz →</button>
+</div>
+
+<!-- Quiz area -->
+<div id="quiz-area"></div>
+
+<!-- Results -->
+<div id="results-panel">
+  <div class="score-circle" id="score-circle">
+    <div class="score-circle-inner" id="score-pct">0%</div>
+  </div>
+  <div class="results-title" id="results-title">Quiz Complete!</div>
+  <div class="results-sub" id="results-sub"></div>
+  <div class="stat-row" id="stat-row"></div>
+  <button class="btn-retry" id="btn-retry">Try Again</button>
+</div>
+
+<script>
+/* ── State ───────────────────────────────────────────────────── */
+let currentDifficulty = 'All';
+let questions         = [];
+let answers           = {};     // question_id → true | false
+let startTime         = null;
+let timerInterval     = null;
+
+/* ── Util ────────────────────────────────────────────────────── */
+const qs  = id => document.getElementById(id);
+const area = () => qs('quiz-area');
+
+function diffBadge(d) {
+  const map = { Easy: 'easy', Medium: 'medium', Hard: 'hard', Expert: 'expert' };
+  return `<span class="badge badge-${map[d]||'easy'}">${d}</span>`;
+}
+
+function escHtml(s = '') {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function ruleChips(rules = {}) {
+  if (!rules || !Object.keys(rules).length) return '';
+  const chips = Object.entries(rules)
+    .map(([k, v]) => {
+      const on  = v === true || (typeof v === 'string' && v.length > 1);
+      const lbl = k.replace(/_/g,' ');
+      const val = typeof v === 'boolean' ? '' : `: ${v}`;
+      return `<span class="rule-chip ${on?'on':''}">${lbl}${escHtml(val)}</span>`;
+    })
+    .join('');
+  return `<div class="rules-row">${chips}</div>`;
+}
+
+/* ── Timer ───────────────────────────────────────────────────── */
+function startTimer() {
+  startTime = Date.now();
+  timerInterval = setInterval(() => {
+    const el = document.querySelector('.timer span');
+    if (!el) return;
+    const s  = Math.floor((Date.now() - startTime) / 1000);
+    const m  = String(Math.floor(s / 60)).padStart(2,'0');
+    const ss = String(s % 60).padStart(2,'0');
+    el.textContent = `${m}:${ss}`;
+  }, 1000);
+}
+function stopTimer() {
+  clearInterval(timerInterval);
+  return startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
+}
+
+/* ── Fetch questions ─────────────────────────────────────────── */
+async function fetchQuestions() {
+  const count = qs('q-count').value;
+  const diff  = currentDifficulty === 'All' ? '' : `&difficulty=${currentDifficulty}`;
+  const url   = `/api/oops-java/questions/random?count=${count}${diff}`;
+
+  area().innerHTML = `<div class="state-msg"><div class="spinner"></div>Loading questions…</div>`;
+  qs('results-panel').style.display = 'none';
+
+  const res  = await fetch(url);
+  const data = await res.json();
+
+  if (!data.success || !data.questions?.length) {
+    area().innerHTML = `<div class="state-msg">No questions found for this filter.</div>`;
+    return;
+  }
+  questions = data.questions;
+  answers   = {};
+  renderQuestions();
+}
+
+/* ── Render ──────────────────────────────────────────────────── */
+function renderQuestions() {
+  const total = questions.length;
+  let html = `
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>0 / ${total} answered</span>
+        <div class="timer">⏱ <span>00:00</span></div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>`;
+
+  questions.forEach((q, i) => {
+    html += `
+    <div class="question-card" id="qcard-${q.id}">
+      <div class="q-header">
+        <span class="q-num">Q${i+1} · #${q.question_no}</span>
+        ${diffBadge(q.difficulty)}
+      </div>
+      <div class="q-text">${escHtml(q.question_text)}</div>
+      ${q.expected_function_signature
+          ? `<div class="q-sig">${escHtml(q.expected_function_signature)}</div>` : ''}
+      ${ruleChips(q.rules)}
+      ${q.hint ? `<div class="q-hint"><span>Hint:</span> ${escHtml(q.hint)}</div>` : ''}
+      <div class="grade-row">
+        <button class="grade-btn correct"   onclick="markAnswer(${q.id}, true,  this)">✓ I Got It</button>
+        <button class="grade-btn incorrect" onclick="markAnswer(${q.id}, false, this)">✗ Need Practice</button>
+      </div>
+    </div>`;
+  });
+
+  html += `
+    <div class="submit-row">
+      <button class="btn-submit" id="btn-submit" disabled onclick="submitQuiz()">
+        Submit Quiz
+      </button>
+    </div>`;
+
+  area().innerHTML = html;
+  startTimer();
+}
+
+/* ── Mark answer ─────────────────────────────────────────────── */
+function markAnswer(qid, correct, btn) {
+  answers[qid] = correct;
+
+  // Highlight selected button in the pair
+  const row = btn.closest('.grade-row');
+  row.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const done  = Object.keys(answers).length;
+  const total = questions.length;
+  const pct   = Math.round((done / total) * 100);
+
+  const fill  = qs('prog-fill');
+  if (fill) fill.style.width = pct + '%';
+
+  const meta  = document.querySelector('.progress-meta span');
+  if (meta) meta.textContent = `${done} / ${total} answered`;
+
+  const btn = qs('btn-submit');
+  if (btn) btn.disabled = done < total;
+}
+
+/* ── Submit ──────────────────────────────────────────────────── */
+async function submitQuiz() {
+  const timeTaken = stopTimer();
+
+  const payload = {
+    difficulty: currentDifficulty,
+    time_taken: timeTaken,
+    answers: Object.entries(answers).map(([id, ok]) => ({
+      question_id:  parseInt(id),
+      mark_correct: ok,
+    })),
+  };
+
+  const btn = qs('btn-submit');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  try {
+    const res  = await fetch('/api/oops-java/quiz/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if (data.success) showResults(data);
+    else alert('Submission error: ' + (data.error || 'Unknown'));
+  } catch (e) {
+    console.error(e);
+    alert('Network error. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Submit Quiz';
+  }
+}
+
+/* ── Show results ────────────────────────────────────────────── */
+function showResults(data) {
+  area().style.display = 'none';
+
+  const pct = Math.round(data.percentage);
+  const pctDeg = `${pct * 3.6}deg`;
+
+  // Colour the conic gradient dynamically
+  const circle = qs('score-circle');
+  const colour = pct >= 80 ? 'var(--easy)'
+               : pct >= 50 ? 'var(--medium)'
+               : 'var(--hard)';
+  circle.style.background = `conic-gradient(${colour} ${pctDeg}, var(--border) 0)`;
+
+  qs('score-pct').textContent = pct + '%';
+
+  const title = pct >= 90 ? '🏆 Outstanding!'
+              : pct >= 70 ? '🎉 Great Work!'
+              : pct >= 50 ? '👍 Keep Going!'
+              : '📚 Keep Practising';
+  qs('results-title').textContent = title;
+  qs('results-sub').textContent   = `${currentDifficulty} · ${data.total} questions`;
+
+  qs('stat-row').innerHTML = `
+    <div class="stat"><div class="stat-val diff-color-easy">${data.score}</div><div class="stat-lbl">Correct</div></div>
+    <div class="stat"><div class="stat-val diff-color-hard">${data.total - data.score}</div><div class="stat-lbl">Needs Practice</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--accent)">${pct}%</div><div class="stat-lbl">Score</div></div>`;
+
+  const panel = qs('results-panel');
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ── Event wiring ────────────────────────────────────────────── */
+document.querySelectorAll('.diff-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentDifficulty = btn.dataset.diff;
+  });
+});
+
+qs('btn-start').addEventListener('click', () => {
+  area().style.display = 'block';
+  fetchQuestions();
+});
+
+qs('btn-retry').addEventListener('click', () => {
+  area().style.display = 'block';
+  qs('results-panel').style.display = 'none';
+  fetchQuestions();
+});
+</script>
+</body>
+</html>

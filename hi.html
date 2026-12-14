@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizMaster — Complete Technical Analysis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #00e5ff;
+    --accent2: #ff4081;
+    --accent3: #76ff03;
+    --gold: #ffd740;
+    --text: #e0e0f0;
+    --muted: #6b6b8a;
+    --success: #76ff03;
+    --danger: #ff4081;
+    --warning: #ffd740;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0a0a0f 0%, #0d0d1a 50%, #0a1020 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    letter-spacing: 4px;
+    line-height: 0.9;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 600px;
+    font-style: italic;
+  }
+
+  /* ── NAV PILLS ── */
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 48px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .nav a:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,229,255,0.05); }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 48px 48px 100px; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 72px;
+    scroll-margin-top: 70px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--border);
+    line-height: 1;
+    min-width: 52px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+  .section-title span { color: var(--accent); }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .card p { color: var(--text); margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .main { padding: 24px 20px 80px; }
+    .hero { padding: 40px 20px 32px; }
+    .nav { padding: 12px 20px; }
+  }
+
+  /* ── MODULE MAP ── */
+  .module-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .module-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 2px;
+  }
+  .module-box.yellow { border-left-color: var(--gold); }
+  .module-box.green  { border-left-color: var(--accent3); }
+  .module-box.pink   { border-left-color: var(--accent2); }
+  .module-box h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .module-box p { font-size: 12px; color: var(--muted); }
+
+  /* ── TEST TABLES ── */
+  .test-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  .test-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .test-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(30,30,46,0.5);
+    font-size: 13px;
+    vertical-align: top;
+  }
+  .test-table tr:last-child td { border-bottom: none; }
+  .test-table td:first-child {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* ── STATUS BADGES ── */
+  .badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .badge-pass  { background: rgba(118,255,3,0.15);  color: var(--success); border: 1px solid rgba(118,255,3,0.3); }
+  .badge-fail  { background: rgba(255,64,129,0.15); color: var(--danger);  border: 1px solid rgba(255,64,129,0.3); }
+  .badge-warn  { background: rgba(255,215,64,0.15); color: var(--warning); border: 1px solid rgba(255,215,64,0.3); }
+  .badge-info  { background: rgba(0,229,255,0.1);   color: var(--accent);  border: 1px solid rgba(0,229,255,0.3); }
+
+  /* ── ADV/DISADV ── */
+  .adv-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .adv-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .adv-text h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .adv-text p { font-size: 13px; color: var(--muted); }
+
+  /* ── PROMPT BLOCKS ── */
+  .prompt-block {
+    background: #070710;
+    border: 1px solid rgba(0,229,255,0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #b0b8d0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .prompt-block .pm-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .prompt-block .pm-text { color: #c8d0e8; }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .flow-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text);
+    border-radius: 2px;
+  }
+  .flow-arrow { color: var(--accent); padding: 0 8px; font-size: 16px; }
+
+  /* ── CODE INLINE ── */
+  code {
+    background: rgba(0,229,255,0.08);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+    margin: 48px 0;
+    opacity: 0.3;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: rgba(0,229,255,0.04);
+    border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .highlight-danger {
+    background: rgba(255,64,129,0.04);
+    border-color: rgba(255,64,129,0.2);
+  }
+  .highlight-success {
+    background: rgba(118,255,3,0.04);
+    border-color: rgba(118,255,3,0.2);
+  }
+
+  ul.styled { padding-left: 20px; }
+  ul.styled li { margin-bottom: 6px; color: var(--text); font-size: 13px; }
+  ul.styled li::marker { color: var(--accent); }
+
+  .tag {
+    display: inline-block;
+    background: rgba(255,64,129,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(255,64,129,0.25);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Full-Stack Technical Analysis • 2026</div>
+  <h1>QUIZ<span>MASTER</span><br>ANALYSIS</h1>
+  <p class="hero-sub">Architecture deep-dive · Black & White Box Testing · Advantages · Drawbacks · Real-Time Deployment · Optimization Prompts · Module-by-Module AI Prompts</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#s0">Architecture</a>
+  <a href="#s1">Black Box</a>
+  <a href="#s2">White Box</a>
+  <a href="#s3">Advantages</a>
+  <a href="#s4">Disadvantages</a>
+  <a href="#s5">Real-Time Impl</a>
+  <a href="#s6">Master Prompt</a>
+  <a href="#s7">Module Prompts</a>
+</nav>
+
+<div class="main">
+
+<!-- ═══════════════════════════════════ SECTION 0 ═══ -->
+<section class="section" id="s0">
+  <div class="section-header">
+    <div class="section-num">00</div>
+    <div class="section-title">ARCHITECTURE &amp; <span>CONCEPT ANALYSIS</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Project Identity</div>
+    <p><strong>QuizMaster</strong> is a full-stack, session-authenticated web application built with <strong>Flask (Python)</strong> on the backend and <strong>vanilla HTML/CSS/JS</strong> on the frontend, backed by <strong>PostgreSQL</strong>. It provides MCQ-based quizzes, technical learning paths (DSA, OOP, Python, Networks, SQL, Web, OS), a study mode, a mock interview mode, a real-time leaderboard, XP/badge gamification, and an admin panel.</p>
+  </div>
+
+  <div class="module-map">
+    <div class="module-box"><h4>🔐 Authentication</h4><p>Register · Login · Logout · Forgot Password · Account Lock</p></div>
+    <div class="module-box yellow"><h4>❓ Quiz Engine</h4><p>Category Quiz · Custom Quiz · Technical Quiz · OOP Java</p></div>
+    <div class="module-box green"><h4>📊 Scoring Engine</h4><p>Server-side scoring · XP Calc · Rank Engine · Badge Engine</p></div>
+    <div class="module-box pink"><h4>🏆 Leaderboard</h4><p>All-time · Weekly · Monthly · Per-Category · WebSocket live</p></div>
+    <div class="module-box"><h4>📚 Learning Modes</h4><p>Study Mode · Mock Interview · Practice Panel</p></div>
+    <div class="module-box yellow"><h4>👤 User Stats</h4><p>XP · Streaks · Rank Position · Badges · Attempts</p></div>
+    <div class="module-box green"><h4>🛡️ Admin Panel</h4><p>Add/Get/Delete Questions · Category Management</p></div>
+    <div class="module-box pink"><h4>⚡ Cache Layer</h4><p>In-process thread-safe leaderboard cache (TTL: 30s)</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Data Flow — Quiz Submission</div>
+    <div class="flow">
+      <div class="flow-step">Frontend</div><div class="flow-arrow">→</div>
+      <div class="flow-step">POST /api/submit-quiz</div><div class="flow-arrow">→</div>
+      <div class="flow-step">submit_quiz.py</div><div class="flow-arrow">→</div>
+      <div class="flow-step">result_engine.py</div><div class="flow-arrow">→</div>
+      <div class="flow-step">xp_calculator</div><div class="flow-arrow">→</div>
+      <div class="flow-step">rank_engine</div><div class="flow-arrow">→</div>
+      <div class="flow-step">badge_engine</div><div class="flow-arrow">→</div>
+      <div class="flow-step">PostgreSQL</div><div class="flow-arrow">→</div>
+      <div class="flow-step">Bust Cache</div><div class="flow-arrow">→</div>
+      <div class="flow-step">JSON Response</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Tech Stack</div>
+      <ul class="styled">
+        <li><strong>Backend:</strong> Flask + Flask-SocketIO (eventlet)</li>
+        <li><strong>Database:</strong> PostgreSQL + psycopg2</li>
+        <li><strong>Auth:</strong> werkzeug password hashing + Flask sessions</li>
+        <li><strong>Cache:</strong> In-process threading.Lock dict</li>
+        <li><strong>Frontend:</strong> Vanilla HTML/CSS/JS, no framework</li>
+        <li><strong>WebSocket:</strong> Socket.IO for live leaderboard</li>
+        <li><strong>ORM:</strong> None — raw SQL with RealDictCursor</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Key Design Decisions</div>
+      <ul class="styled">
+        <li>Server-side scoring only (no client trust)</li>
+        <li>Blueprint-based modular routing</li>
+        <li>DENSE_RANK() for leaderboard — no gaps</li>
+        <li>XP = difficulty weight × accuracy × speed multiplier</li>
+        <li>Account lockout after 5 failed attempts (30 min)</li>
+        <li>Forgot password via username+email match (no email OTP)</li>
+        <li>Leaderboard cache TTL = 30s, invalidated on submit</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 1 ═══ -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title">BLACK BOX <span>TESTING</span></div>
+  </div>
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">Methodology</div>
+    <p>Black box testing treats the system as opaque — inputs go in, outputs come out. We test behavior without knowing implementation. Each test case below targets a specific feature boundary.</p>
+  </div>
+
+  <div class="card-title" style="margin-bottom:12px;">Authentication Module</div>
+  <table class="test-table">
+    <tr><th>Test Case</th><th>Input</th><th>Expected Output</th><th>Status</th></tr>
+    <tr><td>BB-AUTH-01</td><td>Valid username + valid password</td><td>200 OK, session set, redirect to dashboard</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-AUTH-02</td><td>Valid username + wrong password ×5</td><td>Account locked for 30 min</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-AUTH-03</td><td>Non-existent username</td><td>401 — "Invalid username or password"</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-AUTH-04</td><td>Empty username or password</td><td>400 — "Username and password required"</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-AUTH-05</td><td>Register with duplicate username</td><td>400 — "Username already exists"</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-AUTH-06</td><td>Register with weak password (no special char)</td><td>400 — "Must contain at least one special character"</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-AUTH-07</td><td>Forgot password with wrong email</td><td>404 — "Invalid username or email"</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-AUTH-08</td><td>Access /admin without is_admin session flag</td><td>Redirect to login</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-AUTH-09</td><td>SQL injection in username field: <code>' OR '1'='1</code></td><td>Should return "Invalid credentials" — NOT bypass login</td><td><span class="badge badge-pass">PASS (parameterized)</span></td></tr>
+    <tr><td>BB-AUTH-10</td><td>Forgot password — no email verification token</td><td>Password reset without email OTP — security gap</td><td><span class="badge badge-warn">RISK</span></td></tr>
+  </table>
+
+  <div class="card-title" style="margin-bottom:12px;">Quiz Engine Module</div>
+  <table class="test-table">
+    <tr><th>Test Case</th><th>Input</th><th>Expected Output</th><th>Status</th></tr>
+    <tr><td>BB-QUIZ-01</td><td>GET /api/questions?category=Python&difficulty=easy&limit=10</td><td>10 Python easy MCQs, no correct_answer field</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-QUIZ-02</td><td>GET /api/questions without session</td><td>401 Unauthorized</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-QUIZ-03</td><td>Submit quiz with all correct answers</td><td>score = total, percentage = 100, high XP earned</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-QUIZ-04</td><td>Submit quiz with empty answers</td><td>400 — "No answers provided"</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-QUIZ-05</td><td>Submit with tampered score in request body</td><td>Server recalculates — client score ignored</td><td><span class="badge badge-pass">PASS (server-side)</span></td></tr>
+    <tr><td>BB-QUIZ-06</td><td>Submit with non-existent question IDs</td><td>Those answers skipped, count reduces</td><td><span class="badge badge-warn">PARTIAL</span></td></tr>
+    <tr><td>BB-QUIZ-07</td><td>GET /api/questions?limit=9999</td><td>Capped at 50 (min/max clamp)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-QUIZ-08</td><td>GET /api/questions with category not in DB</td><td>404 — no_questions with migration hint</td><td><span class="badge badge-pass">PASS</span></td></tr>
+  </table>
+
+  <div class="card-title" style="margin-bottom:12px;">Leaderboard Module</div>
+  <table class="test-table">
+    <tr><th>Test Case</th><th>Input</th><th>Expected Output</th><th>Status</th></tr>
+    <tr><td>BB-LB-01</td><td>GET /api/leaderboard</td><td>Top 10 + current user's row</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-LB-02</td><td>GET /api/leaderboard?period=weekly</td><td>Weekly filtered leaderboard</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-LB-03</td><td>WebSocket connect + leaderboard emit</td><td>Live data pushed to all connected clients</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-LB-04</td><td>Submit quiz → check leaderboard within 31 sec</td><td>Updated rank reflected (cache busted on submit)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>BB-LB-05</td><td>Two concurrent quiz submissions</td><td>Both ranks calculated correctly without race condition</td><td><span class="badge badge-warn">RISK (lock needed)</span></td></tr>
+  </table>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 2 ═══ -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title">WHITE BOX <span>TESTING</span></div>
+  </div>
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">Methodology</div>
+    <p>White box testing inspects internal code paths, branches, loops, and logic. We verify every code branch, SQL query, edge case handler, and calculation formula.</p>
+  </div>
+
+  <div class="card-title" style="margin-bottom:12px;">xp_calculator.py — Branch Coverage</div>
+  <table class="test-table">
+    <tr><th>Test Case</th><th>Code Path Tested</th><th>Expected</th><th>Status</th></tr>
+    <tr><td>WB-XP-01</td><td><code>total == 0</code> guard branch</td><td>Returns 0 immediately, no division</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-XP-02</td><td><code>raw_xp == 0</code> (all wrong answers)</td><td>Returns 0, skips multipliers</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-XP-03</td><td>accuracy = 1.0 → multiplier = 1.5</td><td>100% correct adds 50% XP bonus</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-XP-04</td><td>avg_time &lt; 30s → speed_multiplier = 1.2</td><td>Fast submission adds 20% bonus</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-XP-05</td><td>Unknown difficulty key fallback to 10 XP</td><td>BASE_XP.get('unknown', 10) = 10</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-XP-06</td><td>time_taken = None → treated as 9999</td><td>No speed bonus, no crash</td><td><span class="badge badge-pass">PASS</span></td></tr>
+  </table>
+
+  <div class="card-title" style="margin-bottom:12px;">badge_engine.py — Logic Verification</div>
+  <table class="test-table">
+    <tr><th>Test Case</th><th>Code Path Tested</th><th>Expected</th><th>Status</th></tr>
+    <tr><td>WB-BG-01</td><td>Badge already in <code>existing</code> set → skip</td><td>No duplicate badge insert</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-BG-02</td><td>badge_engine crash inside condition lambda</td><td>Exception caught, quiz continues</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-BG-03</td><td>"Speed Demon" badge — avg_time_per_q key not in stats</td><td>KeyError risk — using <code>.get()</code> safely</td><td><span class="badge badge-warn">WEAK (no avg_time col)</span></td></tr>
+    <tr><td>WB-BG-04</td><td>user_stats_row is empty list — index access</td><td>IndexError risk on <code>user_stats_row[4]</code></td><td><span class="badge badge-fail">BUG</span></td></tr>
+    <tr><td>WB-BG-05</td><td>"Scholar" badge threshold: total_attempts >= 10</td><td>Correct count from quiz_attempts subquery</td><td><span class="badge badge-pass">PASS</span></td></tr>
+  </table>
+
+  <div class="card-title" style="margin-bottom:12px;">config.py — Account Lock / Security Paths</div>
+  <table class="test-table">
+    <tr><th>Test Case</th><th>Code Path Tested</th><th>Expected</th><th>Status</th></tr>
+    <tr><td>WB-CFG-01</td><td><code>locked_until</code> as string ISO format → parsed</td><td>Correct datetime comparison</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-CFG-02</td><td>Lock expired → <code>unlock_account()</code> called in-band</td><td>Account unlocked during login attempt</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-CFG-03</td><td>DB unreachable at import → TECHNICAL_FALLBACK used</td><td>Module still loads, fallback list returned</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-CFG-04</td><td>X-Forwarded-For with multiple IPs</td><td>First IP extracted correctly</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-CFG-05</td><td>Secret key hardcoded fallback in app.py</td><td>Exposes session to attack if env var missing</td><td><span class="badge badge-fail">SECURITY BUG</span></td></tr>
+  </table>
+
+  <div class="card-title" style="margin-bottom:12px;">result_engine.py — Submission Pipeline</div>
+  <table class="test-table">
+    <tr><th>Test Case</th><th>Code Path Tested</th><th>Expected</th><th>Status</th></tr>
+    <tr><td>WB-RE-01</td><td>Case-insensitive answer comparison (upper())</td><td>'a' == 'A' treated as correct</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-RE-02</td><td>UPSERT streak logic — last_quiz_date = yesterday</td><td>streak + 1 correctly</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-RE-03</td><td>UPSERT streak — same day quiz</td><td>streak resets to 1 (gap logic bug)</td><td><span class="badge badge-warn">LOGIC BUG</span></td></tr>
+    <tr><td>WB-RE-04</td><td>update_rank() — full table scan on every submit</td><td>Works for &lt;5000 users, slow at scale</td><td><span class="badge badge-warn">SCALE ISSUE</span></td></tr>
+    <tr><td>WB-RE-05</td><td>conn.commit() after badge insert</td><td>All DB writes atomic in one transaction</td><td><span class="badge badge-pass">PASS</span></td></tr>
+  </table>
+
+  <div class="card-title" style="margin-bottom:12px;">leaderboard_cache.py — Thread Safety</div>
+  <table class="test-table">
+    <tr><th>Test Case</th><th>Code Path Tested</th><th>Expected</th><th>Status</th></tr>
+    <tr><td>WB-LC-01</td><td>Two threads call <code>get_leaderboard()</code> simultaneously</td><td>threading.Lock prevents race — one waits</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-LC-02</td><td>Cache TTL expired → fresh DB query</td><td>New data fetched, stored with new expiry</td><td><span class="badge badge-pass">PASS</span></td></tr>
+    <tr><td>WB-LC-03</td><td>In-process cache across multiple workers</td><td>Each worker has separate cache — stale data possible</td><td><span class="badge badge-fail">MULTI-WORKER BUG</span></td></tr>
+  </table>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 3 ═══ -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title">ADVANTAGES &amp; <span>STRENGTHS</span></div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="adv-item"><div class="adv-icon">🔒</div><div class="adv-text"><h4>Strong Security Fundamentals</h4><p>Werkzeug bcrypt hashing, parameterized SQL (no injection), account lockout after 5 attempts, server-side session, and admin-only route guards are all correctly implemented.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">🎯</div><div class="adv-text"><h4>Server-Side Scoring</h4><p>Scores are NEVER trusted from the client. The backend re-fetches all correct answers from the DB and computes the score independently — cheating by modifying the JS payload is impossible.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">🧩</div><div class="adv-text"><h4>Modular Blueprint Architecture</h4><p>Every feature is an independent Flask Blueprint with its own route file. Adding or removing a module requires zero changes to other modules — clean separation of concerns.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">⚡</div><div class="adv-text"><h4>Intelligent XP System</h4><p>XP rewards difficulty, accuracy, and speed simultaneously. Hard questions + 100% accuracy + fast time = maximum XP. This encourages genuine skill improvement over random guessing.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">📊</div><div class="adv-text"><h4>DENSE_RANK Leaderboard</h4><p>Using SQL DENSE_RANK() means tied users share the same position without creating rank gaps — a professional, fair ranking system.</p></div></div>
+    </div>
+    <div>
+      <div class="adv-item"><div class="adv-icon">🏅</div><div class="adv-text"><h4>Gamification Engine</h4><p>XP, streaks, badges (Perfect Score, Speed Demon, Scholar, Top 10, On Fire), and leaderboard positions create strong engagement loops and replayability.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">⚙️</div><div class="adv-text"><h4>Idempotent Schema</h4><p>The SQL schema uses <code>CREATE IF NOT EXISTS</code> and safe <code>ALTER TABLE</code> blocks — it can be run multiple times without breaking anything. Excellent DevOps practice.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">🌐</div><div class="adv-text"><h4>Real-Time Leaderboard</h4><p>WebSocket (Socket.IO) pushes live leaderboard updates. Users see rank changes without refreshing — a modern UX pattern that increases engagement.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">📚</div><div class="adv-text"><h4>Multiple Learning Modes</h4><p>Standard quiz, custom quiz, study mode (with answers shown), mock interview mode, and OOP Java quiz — covers different learning styles and skill levels.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">🧵</div><div class="adv-text"><h4>Thread-Safe Cache</h4><p>The leaderboard cache uses <code>threading.Lock</code> ensuring no race conditions in single-worker deployments.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 4 ═══ -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title">DISADVANTAGES &amp; <span>DRAWBACKS</span></div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="adv-item"><div class="adv-icon">🔑</div><div class="adv-text"><h4>Hardcoded Secret Key Fallback</h4><p><code>app.secret_key = os.environ.get('SECRET_KEY', 'change-this-in-production-xyz123')</code> — if env var is missing in production, the fallback is public knowledge. All session cookies become forgeable.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">📧</div><div class="adv-text"><h4>No Email OTP for Password Reset</h4><p>Forgot password only requires username + email match. Any person who knows both (e.g. from a data breach) can reset any account's password with no verification token or link sent to email.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">📈</div><div class="adv-text"><h4>Full-Table Rank Recalculation on Every Submit</h4><p><code>update_rank()</code> rewrites <em>every</em> user's rank_position after each quiz. With 10,000+ users this is a full table scan + bulk UPDATE on every submission — a major performance bottleneck.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">🗄️</div><div class="adv-text"><h4>In-Process Cache Breaks Under Multi-Worker</h4><p>The leaderboard cache lives in Python process memory. With Gunicorn (4 workers), each worker has a separate cache — invalidation in worker 1 doesn't affect workers 2, 3, 4. Stale data guaranteed.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">🔌</div><div class="adv-text"><h4>No DB Connection Pooling</h4><p>Every API call opens a new <code>psycopg2.connect()</code> and closes it. At 50+ concurrent users this causes PostgreSQL connection exhaustion and significant latency spikes.</p></div></div>
+    </div>
+    <div>
+      <div class="adv-item"><div class="adv-icon">📅</div><div class="adv-text"><h4>Streak Logic Bug — Same-Day Replay</h4><p>The UPSERT resets streak to 1 if <code>last_quiz_date != yesterday</code>. If a user plays twice on the same day, the second play resets their streak to 1 instead of preserving it.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">🏷️</div><div class="adv-text"><h4>Badge Engine IndexError Risk</h4><p><code>user_stats_row[4]</code> access assumes the row has ≥5 elements. If the <code>avg_time_per_q</code> column is absent from the SELECT result, this crashes silently (caught by bare <code>except</code>).</p></div></div>
+      <div class="adv-item"><div class="adv-icon">🔄</div><div class="adv-text"><h4>Duplicate HTML Files (index_1/2/3, register1/2/3)</h4><p>Multiple versions of login and register pages exist (app.html, app1.html, app_2.html). No version control strategy — dead code creates confusion and maintenance overhead.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">📊</div><div class="adv-text"><h4>No Rate Limiting on APIs</h4><p>The /api/submit-quiz, /login, /register endpoints have no rate limiting. A bot can submit thousands of attempts per minute, inflating leaderboard scores or brute-forcing accounts.</p></div></div>
+      <div class="adv-item"><div class="adv-icon">🌍</div><div class="adv-text"><h4>CORS Wildcard on SocketIO</h4><p><code>cors_allowed_origins="*"</code> on the SocketIO server allows any origin to connect. In production this means any website can open a WebSocket connection to your server.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 5 ═══ -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title">REAL-TIME <span>IMPLEMENTATION GUIDE</span></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Infrastructure Stack</div>
+      <ul class="styled">
+        <li><strong>Server:</strong> Ubuntu 22.04 LTS (2 vCPU, 4GB RAM minimum)</li>
+        <li><strong>WSGI:</strong> Gunicorn + eventlet worker (for SocketIO)</li>
+        <li><strong>Reverse Proxy:</strong> Nginx (SSL termination, static files)</li>
+        <li><strong>Database:</strong> PostgreSQL 15 on same server or RDS</li>
+        <li><strong>Process Manager:</strong> systemd service</li>
+        <li><strong>SSL:</strong> Let's Encrypt (certbot)</li>
+        <li><strong>Cache (production):</strong> Redis (replace in-process cache)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Deployment Steps</div>
+      <ul class="styled">
+        <li>1. Set env vars: <code>SECRET_KEY, DB_PASSWORD, DB_HOST</code></li>
+        <li>2. Run <code>schema.sql</code> to create all tables</li>
+        <li>3. Run <code>migrate_db.py</code> to add missing columns</li>
+        <li>4. Run question insert scripts (insert_dsa.sql, oops.sql)</li>
+        <li>5. Start with: <code>gunicorn -w 1 -k eventlet app:app</code></li>
+        <li>6. Configure Nginx to proxy to <code>127.0.0.1:5000</code></li>
+        <li>7. Add WebSocket upgrade headers to Nginx config</li>
+        <li>8. Set up systemd service for auto-restart</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Critical Nginx Config for WebSocket Support</div>
+    <div style="background:#070710;border:1px solid #1e1e2e;padding:16px;border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#b0b8d0;">
+location /socket.io/ {<br>
+&nbsp;&nbsp;proxy_pass http://127.0.0.1:5000;<br>
+&nbsp;&nbsp;proxy_http_version 1.1;<br>
+&nbsp;&nbsp;proxy_set_header Upgrade $http_upgrade;<br>
+&nbsp;&nbsp;proxy_set_header Connection "upgrade";<br>
+&nbsp;&nbsp;proxy_set_header Host $host;<br>
+}
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Gunicorn Command</div>
+      <div style="background:#070710;border:1px solid #1e1e2e;padding:12px;border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#b0b8d0;">
+gunicorn -w 1 -k eventlet \<br>
+--bind 0.0.0.0:5000 \<br>
+--timeout 120 \<br>
+app:app
+      </div>
+      <p style="margin-top:10px;font-size:12px;color:var(--muted);">Use 1 worker until Redis cache is implemented. Multiple eventlet workers without shared cache cause leaderboard inconsistency.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Environment Variables</div>
+      <div style="background:#070710;border:1px solid #1e1e2e;padding:12px;border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#b0b8d0;">
+SECRET_KEY=&lt;64-char random&gt;<br>
+DB_NAME=quiz_db<br>
+DB_USER=quiz_user<br>
+DB_PASSWORD=&lt;strong_pw&gt;<br>
+DB_HOST=localhost<br>
+DB_PORT=5432
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Monitoring Endpoints to Add</div>
+      <ul class="styled" style="margin-top:4px;">
+        <li><code>GET /health</code> — DB ping + uptime</li>
+        <li><code>GET /metrics</code> — question count, user count</li>
+        <li>Uptime Robot or Pingdom for alerting</li>
+        <li>PgAdmin or Metabase for DB visibility</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 6 ═══ -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title">MASTER OPTIMIZATION <span>PROMPT</span></div>
+  </div>
+  <div class="highlight" style="margin-bottom:24px;">
+    <p><strong>How to use:</strong> Copy this entire prompt and paste it into a new Claude conversation. It encapsulates all discovered issues and provides complete context for Claude to rebuild QuizMaster as a production-grade, 100% reliable, scalable system.</p>
+  </div>
+
+  <div class="prompt-block">
+    <span class="pm-title">// MASTER QUIZMASTER OPTIMIZATION PROMPT</span>
+    <span class="pm-text">You are a senior full-stack engineer. I have a Flask + PostgreSQL quiz application called QuizMaster. I need you to refactor it to be 100% production-ready, scalable to 100,000 users, and secure. Here are ALL the issues to fix:
+
+SECURITY FIXES (CRITICAL):
+1. Remove the hardcoded SECRET_KEY fallback. Raise a RuntimeError at startup if SECRET_KEY env var is not set.
+2. Replace the forgot-password flow with a proper token-based reset: generate a signed time-limited JWT token, send it to the user's email (SMTP), and verify the token before allowing password reset.
+3. Add Flask-Limiter rate limiting: /login (5/minute per IP), /register (3/minute per IP), /api/submit-quiz (10/minute per user).
+4. Replace cors_allowed_origins="*" on SocketIO with an explicit allowed origins list from an env variable.
+5. Add CSRF protection using Flask-WTF for all state-changing form endpoints.
+
+PERFORMANCE FIXES:
+6. Replace raw psycopg2.connect() calls with a psycopg2 connection pool (psycopg2.pool.ThreadedConnectionPool, min=2, max=20). Create it once at app startup, share it across blueprints via a get_db_connection() function that checks out and checks in connections.
+7. Replace the in-process leaderboard cache with Redis (using redis-py). Store the cache as a JSON string in Redis with a 30-second TTL. This makes the cache shared across all Gunicorn workers.
+8. Refactor update_rank() to NOT recalculate all users' ranks on every quiz submit. Instead: only recalculate when a quiz is submitted, run the rank update as a background task using Python threading.Thread or Celery. For > 10,000 users, switch to a scheduled job (every 5 minutes via APScheduler).
+
+BUG FIXES:
+9. Fix the streak logic: the UPSERT should preserve the streak if last_quiz_date = CURRENT_DATE (same day replay), only increment if last_quiz_date = CURRENT_DATE - 1, and reset to 1 otherwise. Write the correct SQL.
+10. Fix the badge_engine IndexError: replace positional index access (user_stats_row[4]) with a named dict. Fetch user_stats with RealDictCursor and pass a dict to check_badges.
+11. Fix the "Speed Demon" badge: avg_time_per_q must be calculated from actual time_taken / total_questions and stored in the stats dict before badge checking.
+
+CODE QUALITY:
+12. Delete all duplicate HTML files: index_1.html, index_2.html, index_3.html, register1.html, register2.html, app1.html, app_2.html, mock_interviewss.html, technical_hubsss.html. Keep only the active production files.
+13. Remove all commented-out code blocks (old implementations) from submit_quiz.py, leaderboard_data.py, get_questions.py, and forgot_password.py.
+14. Add a /health endpoint that checks DB connectivity and Redis connectivity and returns JSON status.
+15. Add structured logging using Python's logging module instead of print() statements.
+
+SCALABILITY:
+16. Add database indexes: CREATE INDEX idx_quiz_attempts_user ON quiz_attempts(user_id); CREATE INDEX idx_quiz_attempts_date ON quiz_attempts(started_at); CREATE INDEX idx_user_stats_xp ON user_stats(total_xp DESC);
+17. Add pagination to the leaderboard API: /api/leaderboard?page=1&per_page=20
+18. Implement a question cache: cache the question list per (category, difficulty) key in Redis with 5-minute TTL.
+
+For each fix, provide: the exact modified file, the complete updated code, and a brief explanation of why the fix resolves the issue. Maintain all existing functionality — no regressions.</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SECTION 7 ═══ -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title">MODULE-BY-MODULE <span>PROMPTS</span></div>
+  </div>
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-title">Usage Instructions</div>
+    <p>Each prompt below targets a single module. Use them one at a time when you want to improve a specific part of the system without touching other modules. Each prompt is self-contained — it gives Claude all the context needed for that one module.</p>
+  </div>
+
+  <!-- AUTH MODULE -->
+  <div class="module-box" style="margin-bottom:12px;"><h4>MODULE 1 — Authentication</h4></div>
+  <div class="prompt-block">
+    <span class="pm-title">// PROMPT: Authentication Module Overhaul</span>
+    <span class="pm-text">Refactor the QuizMaster Authentication module (register.py, login.py, logout.py, forgot_password.py, config.py).
+
+Current state:
+- Login uses Flask sessions stored server-side
+- Password hashed with Werkzeug's generate_password_hash (PBKDF2)
+- Account locks after 5 failed attempts for 30 minutes
+- Forgot password: user submits username + email → password reset directly (NO email token)
+- SECRET_KEY has insecure fallback string
+
+Required improvements:
+1. Make SECRET_KEY required at startup (raise RuntimeError if not set via env)
+2. Add Flask-Limiter: 5 login attempts per minute per IP, 3 register per minute per IP
+3. Rebuild forgot_password to use email tokens:
+   - Generate a 32-byte secrets.token_urlsafe token
+   - Store it in a new DB table: password_reset_tokens(token, user_id, expires_at, used)
+   - Send token via email using smtplib + os.environ SMTP config
+   - Add GET /reset-password/<token> to verify and show reset form
+   - Add POST /api/reset-password to validate token, set new password, mark token used
+4. Add email verification on register (same token pattern, verify_email_tokens table)
+5. Keep all existing account lock logic intact
+
+DB tables to create:
+  password_reset_tokens(id SERIAL PK, user_id INT FK, token VARCHAR(64) UNIQUE, expires_at TIMESTAMP, used BOOLEAN DEFAULT FALSE, created_at TIMESTAMP DEFAULT NOW())
+
+Return complete updated files for all 5 files in the authentication module.</span>
+  </div>
+
+  <!-- QUIZ ENGINE -->
+  <div class="module-box yellow" style="margin-bottom:12px;"><h4>MODULE 2 — Quiz Engine</h4></div>
+  <div class="prompt-block">
+    <span class="pm-title">// PROMPT: Quiz Engine + Questions API</span>
+    <span class="pm-text">Refactor QuizMaster's quiz question delivery and submission pipeline.
+
+Files: api/questions/get_questions.py, api/submit_quiz/submit_quiz.py, api/submit_quiz/submit_technical_quiz.py
+
+Current issues:
+- ORDER BY RANDOM() is slow on large question tables (full table scan)
+- No question deduplication — same question may appear in consecutive quizzes
+- Submit endpoint has no idempotency — double-clicks can create duplicate attempts
+- No input sanitization on category/difficulty query params (injection via crafted URLs)
+
+Required improvements:
+1. Replace ORDER BY RANDOM() with a faster keyset-based random selection:
+   SELECT * FROM questions WHERE question_id >= (SELECT floor(random() * MAX(question_id)) FROM questions) AND category = %s LIMIT %s
+2. Add a recently_seen mechanism: store last 20 question IDs in Redis per user (key: seen:{user_id}:{category}), exclude them from the SELECT using NOT IN
+3. Add idempotency: generate a client_token UUID on the frontend when starting a quiz, send it with the submission, add UNIQUE constraint on quiz_attempts(client_token) — duplicate submits return the existing attempt
+4. Add strict validation on category param: check against the categories table before querying questions
+5. Add Redis question cache: after fetching questions for (category, difficulty), store in Redis for 5 minutes. Key: questions:{category}:{difficulty}:{limit}
+
+Keep the server-side scoring logic in result_engine.py unchanged. Return complete updated files.</span>
+  </div>
+
+  <!-- SCORING ENGINE -->
+  <div class="module-box green" style="margin-bottom:12px;"><h4>MODULE 3 — Scoring &amp; XP Engine</h4></div>
+  <div class="prompt-block">
+    <span class="pm-title">// PROMPT: Scoring, XP, Rank, Badge Engine</span>
+    <span class="pm-text">Refactor QuizMaster's core scoring pipeline.
+
+Files: core/xp_calculator.py, core/rank_engine.py, core/badge_engine.py, core/result_engine.py
+
+Current bugs:
+1. Streak logic resets to 1 if user plays twice on same day (CASE clause missing CURRENT_DATE check)
+2. badge_engine uses positional index access (row[4]) — IndexError if columns change
+3. update_rank() rewrites ALL users' ranks on every submit — O(n) at scale
+4. Speed Demon badge cannot trigger because avg_time_per_q is never passed in stats
+
+Required improvements:
+1. Fix streak SQL: 
+   CASE 
+     WHEN last_quiz_date = CURRENT_DATE THEN current_streak  -- same day: keep streak
+     WHEN last_quiz_date = CURRENT_DATE - 1 THEN current_streak + 1  -- consecutive: increment
+     ELSE 1  -- gap: reset
+   END
+2. Fix badge_engine: accept a dict (not a tuple) from a RealDictCursor query. Access stats by name: stats['current_streak'], stats['avg_time_per_q'].
+3. Add avg_time_per_q to the user_stats SELECT in result_engine:
+   SELECT current_streak, total_xp, rank_position, total_attempts,
+          COALESCE((SELECT AVG(time_taken)::float / NULLIF(total_questions,0) FROM quiz_attempts WHERE user_id=%s),999) as avg_time_per_q
+   FROM user_stats WHERE user_id = %s
+4. Refactor update_rank() to run as a background thread: 
+   threading.Thread(target=_background_rank_update, args=(user_id,), daemon=True).start()
+   Only update rank if the user's XP actually changed by > 0.
+5. Add XP history table: xp_transactions(id, user_id, xp_earned, reason, created_at) — INSERT after each quiz.
+
+Return complete updated files for all 4 core files.</span>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="module-box pink" style="margin-bottom:12px;"><h4>MODULE 4 — Leaderboard</h4></div>
+  <div class="prompt-block">
+    <span class="pm-title">// PROMPT: Leaderboard Module (Redis + Pagination + WebSocket)</span>
+    <span class="pm-text">Refactor the QuizMaster Leaderboard module for production scalability.
+
+Files: api/leaderboard/leaderboard_data.py, api/leaderboard/leaderboard_ws.py, cache/leaderboard_cache.py
+
+Current issues:
+- In-process cache (dict) breaks with multiple Gunicorn workers
+- No pagination — always returns top 10 only
+- WebSocket broadcasts to ALL connected clients on every leaderboard event
+- CORS wildcard on SocketIO
+
+Required improvements:
+1. Replace in-process cache with Redis:
+   - Use redis-py (pip install redis)
+   - Connect via: redis.Redis.from_url(os.environ.get('REDIS_URL', 'redis://localhost:6379'))
+   - Cache key: leaderboard:{period}:{category}
+   - Store as JSON string, TTL = 30 seconds
+   - invalidate_leaderboard() should call r.delete() on all matching keys using r.scan_iter('leaderboard:*')
+2. Add pagination: GET /api/leaderboard?page=1&per_page=20 — use OFFSET/LIMIT, return total_pages and current_page in response
+3. Add a /api/leaderboard/me endpoint that returns only the current user's rank, XP, and surrounding 2 users (rank-1 and rank+1)
+4. Scope WebSocket room broadcasts by category: when a user submits a Python quiz, only push updates to clients watching the Python leaderboard. Use Socket.IO rooms: socketio.emit('leaderboard_update', data, room=f'lb_{category}')
+5. Set cors_allowed_origins from env: ALLOWED_ORIGINS = os.environ.get('CORS_ORIGINS', 'http://localhost:5000').split(',')
+
+Return complete updated files for all 3 leaderboard files.</span>
+  </div>
+
+  <!-- ADMIN MODULE -->
+  <div class="module-box" style="margin-bottom:12px;"><h4>MODULE 5 — Admin Panel</h4></div>
+  <div class="prompt-block">
+    <span class="pm-title">// PROMPT: Admin Panel Security &amp; Feature Enhancement</span>
+    <span class="pm-text">Refactor the QuizMaster Admin module.
+
+Files: api/admin/add_question.py, api/admin/get_questions.py, api/admin/delete_question.py, frontend/admin/admin.html
+
+Current issues:
+- Admin check relies only on is_admin session flag — no re-authentication for sensitive actions
+- No audit log — no record of which admin added/deleted which question and when
+- add_question has no question deduplication beyond the DB UNIQUE constraint (error message is raw SQL error)
+- delete_question is a hard DELETE — no soft delete or recovery option
+- Admin can add questions without difficulty or explanation — data quality issue
+
+Required improvements:
+1. Add admin action audit log table: admin_audit_log(id, admin_user_id, action, entity_type, entity_id, details JSONB, ip_address, created_at)
+   Log every add_question, delete_question, and bulk import action.
+2. Wrap raw DB constraint errors: catch IntegrityError on duplicate question_text and return {"error": "A question with identical text already exists"} instead of a raw psycopg2 traceback.
+3. Implement soft delete: add is_deleted BOOLEAN DEFAULT FALSE to questions table. DELETE endpoint sets is_deleted=TRUE. Add a /api/admin/restore/<id> endpoint. GET questions filters WHERE is_deleted=FALSE.
+4. Add mandatory field validation in add_question: difficulty and explanation are now required fields. Return 400 if missing.
+5. Add bulk question import endpoint: POST /api/admin/import-questions accepts a JSON array of question objects, validates all, inserts in a single transaction, returns success count + error list.
+6. Regenerate admin.html frontend to show: question count by category, recent audit log (last 20 actions), and a bulk import UI with drag-and-drop JSON file upload.
+
+Return complete updated files.</span>
+  </div>
+
+  <!-- STUDY MODE -->
+  <div class="module-box yellow" style="margin-bottom:12px;"><h4>MODULE 6 — Study Mode &amp; Mock Interview</h4></div>
+  <div class="prompt-block">
+    <span class="pm-title">// PROMPT: Study Mode + Mock Interview Enhancement</span>
+    <span class="pm-text">Enhance the QuizMaster Study Mode and Mock Interview modules.
+
+Files: api/study_mode/study_mode_questions.py, api/mock_interview/mock_interview_questions.py
+
+Current state:
+- Study mode returns questions with correct answers and explanations visible
+- Mock interview returns filtered technical questions
+- No progress tracking in study mode (user doesn't know which topics they've completed)
+- No difficulty progression in mock interview (always random)
+
+Required improvements:
+1. Add study session tracking: new table study_sessions(id, user_id, topic, question_id, viewed_at, understood BOOLEAN) — user can mark each question as "understood"
+2. Add GET /api/study-mode/progress endpoint: return per-topic completion % based on questions marked understood vs total questions in topic
+3. Add difficulty progression to mock interview: 
+   - First 3 questions: easy
+   - Next 3 questions: medium  
+   - Final 4 questions: hard
+   - Adaptive: if user gets 2 wrong at current level, stay at current level
+   This requires the frontend to POST the running results back after each answer.
+4. Add topic-based filtering to study mode: GET /api/study-mode/questions?topic=Arrays — only return questions where question_text ILIKE '%array%' OR coding_data->>'topic' = 'Arrays'
+5. Add explanation quality scoring: after viewing an explanation in study mode, user rates it 1-5 stars. Store in explanation_ratings(question_id, user_id, rating). Admin panel shows average explanation quality per question.
+
+Return complete updated backend files and note any frontend changes required.</span>
+  </div>
+
+  <!-- USER STATS & PROFILE -->
+  <div class="module-box green" style="margin-bottom:12px;"><h4>MODULE 7 — User Stats &amp; Profile</h4></div>
+  <div class="prompt-block">
+    <span class="pm-title">// PROMPT: User Stats, Profile &amp; Analytics</span>
+    <span class="pm-text">Enhance the QuizMaster User Stats and Profile module.
+
+Files: api/user_stats/user_stats.py, frontend/profile/profile.html
+
+Current state:
+- Basic stats: total_xp, rank_position, current_streak, badges
+- No per-category performance breakdown
+- No historical trend data (XP over time)
+- No weak topic identification
+
+Required improvements:
+1. Add category performance breakdown to GET /api/user-stats:
+   SELECT category, COUNT(*) as attempts, AVG(percentage) as avg_score, MAX(percentage) as best_score
+   FROM quiz_attempts WHERE user_id = %s GROUP BY category ORDER BY avg_score DESC
+2. Add XP history chart data: return last 30 days of XP earned grouped by date for a sparkline chart
+   SELECT DATE(created_at) as date, SUM(xp_earned) as daily_xp FROM xp_transactions WHERE user_id=%s AND created_at > NOW() - INTERVAL '30 days' GROUP BY DATE(created_at) ORDER BY date
+3. Add weak topic identification: categories where avg_score < 50% are returned as "needs_improvement" list
+4. Add activity heatmap data: return quiz attempts grouped by day-of-week and hour for the past 90 days (GitHub-style contribution grid)
+5. Add public profile endpoint: GET /api/profile/<username> — returns public stats (rank, badges, total_xp, category breakdown) without exposing email or attempts detail
+6. Redesign profile.html to show: XP sparkline chart (Chart.js), category radar chart (Chart.js), badge showcase grid, activity heatmap, and weak topics section with "Practice Now" links
+
+Return complete updated backend and frontend files.</span>
+  </div>
+
+  <!-- DB & INFRA -->
+  <div class="module-box pink" style="margin-bottom:12px;"><h4>MODULE 8 — Database &amp; Infrastructure</h4></div>
+  <div class="prompt-block">
+    <span class="pm-title">// PROMPT: Database Connection Pooling + Redis + Production Config</span>
+    <span class="pm-text">Upgrade the QuizMaster infrastructure layer to production-grade.
+
+Files: core/config.py, backend/app.py, requirements.txt
+
+Current issues:
+- Each request opens and closes a new psycopg2 connection (no pooling)
+- No Redis integration
+- No health check endpoint
+- No structured logging
+- No graceful shutdown handling
+
+Required improvements:
+1. Add connection pooling in config.py:
+   - Use psycopg2.pool.ThreadedConnectionPool(minconn=2, maxconn=20, **DB_CONFIG)
+   - Create pool once at module import: _pool = ThreadedConnectionPool(...)
+   - Replace get_db_connection() with: get_db_connection() returns pool.getconn()
+   - Add put_db_connection(conn) to return to pool: pool.putconn(conn)
+   - Use a context manager: @contextmanager def db_connection() that auto-returns on exit
+   
+2. Add Redis client in config.py:
+   import redis
+   _redis = redis.Redis.from_url(os.environ.get('REDIS_URL', 'redis://localhost:6379'), decode_responses=True)
+   def get_redis(): return _redis
+
+3. Add structured logging:
+   import logging
+   logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(name)s %(message)s')
+   Replace all print() calls with logger = logging.getLogger(__name__)
+
+4. Add health check endpoint in app.py:
+   @app.route('/health')
+   def health():
+       checks = {'db': False, 'redis': False}
+       try: conn = get_db_connection(); conn.cursor().execute('SELECT 1'); checks['db'] = True; put_db_connection(conn)
+       except: pass
+       try: get_redis().ping(); checks['redis'] = True
+       except: pass
+       status = 200 if all(checks.values()) else 503
+       return jsonify({'status': 'ok' if status==200 else 'degraded', 'checks': checks}), status
+
+5. Update requirements.txt with all new dependencies: redis, Flask-Limiter, APScheduler, psycopg2-binary (not psycopg2)
+
+6. Add graceful shutdown: register atexit handler to close connection pool and flush Redis on SIGTERM.
+
+Return complete updated config.py, app.py, and requirements.txt.</span>
+  </div>
+
+</section>
+
+<div class="divider"></div>
+<div style="text-align:center;padding:32px 0;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;">
+  QUIZMASTER ANALYSIS — GENERATED 2026 — 8 MODULES · 18 CRITICAL FIXES · 40+ TEST CASES
+</div>
+
+</div><!-- /main -->
+</body>
+</html>

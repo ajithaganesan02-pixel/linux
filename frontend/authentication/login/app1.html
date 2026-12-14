@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - QuizMaster</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .warning-message {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+            font-size: 0.95rem;
+        }
+        
+        .forgot-password-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .forgot-password-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🎓 QuizMaster</h1>
+            <div class="nav-links">
+                <a href="/register">Register</a>
+            </div>
+        </div>
+    </nav> 
+
+   
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Welcome Back!</h2>
+            <p class="auth-subtitle">Login to continue your learning journey</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">🎯 Select Quiz Category/Tech Skill</label>
+                    <select id="category" name="category" class="category-select" required>
+                        <option value="">Loading categories...</option>
+                    </select>
+                    <small>Choose your area of interest to start with focused quizzes</small>
+                </div>
+                
+                <div id="message" class="message"></div>
+                <div id="warningMessage" class="warning-message" style="display: none;"></div>
+                <div id="forgotPasswordContainer" style="display: none; text-align: center;">
+                    <a href="/forgot-password" class="forgot-password-link">🔒 Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full" id="loginButton">Login & Start Quiz</button>
+            </form>
+            
+            <div class="auth-footer">
+                Don't have an account? <a href="/register">Register here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load categories on page load
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/categories');
+                const categories = await response.json();
+                
+                const select = document.getElementById('category');
+                select.innerHTML = '<option value="all">All Categories (Mixed Quiz)</option>';
+                
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.category;
+                    option.textContent = `${cat.category} (${cat.question_count} questions)`;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                const select = document.getElementById('category');
+                select.innerHTML = '<option value="all">All Categories</option>';
+            }
+        }
+
+        // Check login status when username is entered
+        document.getElementById('username').addEventListener('blur', async function() {
+            const username = this.value.trim();
+            if (!username) return;
+            
+            try {
+                const response = await fetch(`/api/check-login-status/${encodeURIComponent(username)}`);
+                const data = await response.json();
+                
+                if (data.exists && data.is_locked) {
+                    showWarning(`⚠️ Account is locked. Please try again in ${data.minutes_remaining} minutes or reset your password.`);
+                    document.getElementById('forgotPasswordContainer').style.display = 'block';
+                } else if (data.exists && data.failed_attempts > 0) {
+                    if (data.attempts_remaining <= 2) {
+                        showWarning(`⚠️ Warning: ${data.attempts_remaining} login attempt(s) remaining before account lockout.`);
+                        if (data.failed_attempts >= 2) {
+                            document.getElementById('forgotPasswordContainer').style.display = 'block';
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking login status:', error);
+            }
+        });
+
+        // Handle login form submission
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const category = document.getElementById('category').value;
+            
+            if (!category) {
+                showMessage('Please select a quiz category', 'error');
+                return;
+            }
+            
+            const messageDiv = document.getElementById('message');
+            const warningDiv = document.getElementById('warningMessage');
+            const loginButton = document.getElementById('loginButton');
+            
+            messageDiv.style.display = 'none';
+            warningDiv.style.display = 'none';
+            loginButton.disabled = true;
+            loginButton.textContent = 'Logging in...';
+            
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password, category })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('Login successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        if (data.is_admin) {
+                            window.location.href = '/admin';
+                        } else {
+                            window.location.href = '/quiz';
+                        }
+                    }, 1000);
+                } else {
+                    loginButton.disabled = false;
+                    loginButton.textContent = 'Login & Start Quiz';
+                    
+                    if (data.locked) {
+                        // Account is locked
+                        showMessage(data.error, 'error');
+                        document.getElementById('forgotPasswordContainer').style.display = 'block';
+                        document.getElementById('password').disabled = true;
+                        loginButton.disabled = true;
+                        loginButton.textContent = 'Account Locked';
+                    } else {
+                        // Failed login but not locked yet
+                        showMessage(data.error, 'error');
+                        
+                        if (data.show_forgot_password) {
+                            document.getElementById('forgotPasswordContainer').style.display = 'block';
+                        }
+                        
+                        if (data.attempts_remaining && data.attempts_remaining <= 2) {
+                            showWarning(`⚠️ Warning: ${data.attempts_remaining} attempt(s) remaining before account lockout.`);
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage('An error occurred. Please try again.', 'error');
+                loginButton.disabled = false;
+                loginButton.textContent = 'Login & Start Quiz';
+            }
+        });
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+        }
+        
+        function showWarning(text) {
+            const warningDiv = document.getElementById('warningMessage');
+            warningDiv.innerHTML = text;
+            warningDiv.style.display = 'block';
+        }
+
+        // Load categories when page loads
+        loadCategories();
+    </script>
+</body>
+</html>
